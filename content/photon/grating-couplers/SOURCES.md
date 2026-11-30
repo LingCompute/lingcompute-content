@@ -66,12 +66,12 @@
 | 第 3 篇素材 | 来源、制作与授权 |
 | --- | --- |
 | `figures/10-apodized-principle.svg` | 沿用本项目 matplotlib 原创建模示意，保留 MiSans 可编辑文字，按 CC BY-NC 4.0。几何未按实际比例。 |
-| `figures/12-apodized-field.png` | 沿用本项目 1550 nm FDTD 入耦合结果的俯视与剖面电场幅值图。对数色标与坐标沿用既有导出，保留原生栅格。 |
-| `video/FocusedApodGC-GUI-3D-crop.gif` | 本项目入耦合结果的 Tidy3D GUI 原生 3D Carpet 导出并裁去界面边缘。固定 z 的 `field_xy` 单频 Re(Ey) 随相位变化，产品界面及其标识保留原有权利。 |
+| `figures/12-apodized-field.png` | 用本项目既有 1550 nm FDTD 入耦合结果重绘俯视与剖面电场幅值图。Matplotlib 按监视器真实坐标绘制，两面板共用 `jet` 对数色标及原有范围下限和上限。文字使用小米 MiSans，输出原生栅格 PNG。 |
+| `video/FocusedApodGC-GUI-3D-crop.gif` | 本项目入耦合结果的 Tidy3D GUI 原生 3D Carpet 导出并裁去界面边缘。固定 z 的 `field_xy` 单频 Re(Ey) 随相位变化。画面呈现带正负号的瞬时场值，沿用 GUI 原生配色。产品界面及其标识保留原有权利。 |
 | `figures/11-apodized-spectrum.svg` | 沿用本项目 matplotlib 原创数据图，保留 MiSans 可编辑文字；左为模式功率，右为通量监视器结果，数据来自同一次 3D 入耦合求解。 |
 | `qr/03-apodized.png` | 本项目预制案例二维码，已解码核对到灵算学习中心的 FocusedApodGC 页面。二维码和品牌标识保留相应权利。 |
 
-第 3 篇沿用本地原稿随附图件及动图。SVG 字体使用小米 [MiSans](https://hyperos.mi.com/font/en/download/)，随文图未嵌入字库。论文只引用设计方法，未复制原图。原始仿真资料由维护者按需提供审核。
+第 3 篇沿用本地原稿的示意图、光谱图和动图，场幅值图由原始仿真结果重绘。SVG 字体使用小米 [MiSans](https://hyperos.mi.com/font/en/download/)，随文图未嵌入字库。论文只引用设计方法，未复制原图。原始仿真资料由维护者按需提供审核。
 
 ## 权利范围
 
