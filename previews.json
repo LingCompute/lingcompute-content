@@ -3,6 +3,13 @@
   "renderer": "7d54b4ddef0831662e39e3a0a2baafb97a14c49f",
   "pulls": [
     {
+      "number": 60,
+      "sha": "a79beadcd2ac1cb10379102afc40ab80e583e7c4",
+      "path": "previews/60/a79beadcd2ac1cb10379102afc40ab80e583e7c4/",
+      "state": "success",
+      "articles": 4
+    },
+    {
       "number": 59,
       "sha": "14ebd3131eb6249fbf983d8294211aaf03e1a159",
       "path": "previews/59/14ebd3131eb6249fbf983d8294211aaf03e1a159/",
