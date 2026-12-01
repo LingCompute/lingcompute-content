@@ -1,6 +1,6 @@
 {
-  "main": "7d54b4ddef0831662e39e3a0a2baafb97a14c49f",
-  "renderer": "7d54b4ddef0831662e39e3a0a2baafb97a14c49f",
+  "main": "8e27549018e09f2a53a3ce2c2ff32a1263e62b67",
+  "renderer": "8e27549018e09f2a53a3ce2c2ff32a1263e62b67",
   "pulls": [
     {
       "number": 60,
@@ -13,13 +13,6 @@
       "number": 59,
       "sha": "14ebd3131eb6249fbf983d8294211aaf03e1a159",
       "path": "previews/59/14ebd3131eb6249fbf983d8294211aaf03e1a159/",
-      "state": "success",
-      "articles": 2
-    },
-    {
-      "number": 57,
-      "sha": "e2b427df08332d567a5eeea33addc67500858553",
-      "path": "previews/57/e2b427df08332d567a5eeea33addc67500858553/",
       "state": "success",
       "articles": 2
     }
