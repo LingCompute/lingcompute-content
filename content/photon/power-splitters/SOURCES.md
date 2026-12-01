@@ -56,6 +56,8 @@
 
 示意图与数据图以 SVG 为随文源图，由本地 matplotlib 脚本生成：导出后去掉 DOCTYPE、`metadata` 与全局样式表，把 `*{stroke-linejoin…}` 提升为根元素展示属性，样式写成展示属性，文字保留为 `<text>` 而不转轮廓。第 3 篇的 `16-mmi-phase.svg`、`18-mmi-ruler.svg`、`19-mmi-spectrum.svg` 同样为可编辑 SVG，文字使用小米 MiSans（Regular / Medium / Semibold）；字体文件不入库、不随图分发。公众号上传副本由构建从 SVG 渲染生成，不单独维护。仿真场图与模式场图（`04-y-junction.png`、`05-directional-coupler.png`、`06-mmi.png`、`20-mmi-vector-modes.png`）是原生栅格：场按监视器真实网格重采样后绘制，避免非均匀网格被线性拉伸而与器件轮廓错位；场图不做 PNG 套壳成 SVG。
 
+第 4 篇的 `07-comparison.svg`、`08-spectra.svg`、`09-variants.svg`、`10-workflow.svg` 调整了标题与蓝色装饰线、图表或卡片之间的距离；对照表加大行间留白，四种做法的两排卡片加大间隔，数据、图形与文献标注口径未变；`09-variants.svg` 的 50∶50 和 100 nm 标注移到对应卡片说明中，避免遮挡图形。图内小字明确使用 MiSans Regular，并优先引用本机字体的 `MiSans-Regular` PostScript 名称；主标题优先引用 `MiSans-Semibold`，同时保留 `MiSans` 字族作为构建时的回退。SVG 不内嵌字体，源图仍保留可编辑文字。
+
 两类 GIF 不同：`YJunction-` 与 `DirectionalCoupler-` 及 `MMIPowerSplitter2x2-` 开头的裁剪版来自 GUI 原生 3D Carpet 单频场导出，起伏表示场值，不是器件形变或脉冲传播，裁剪版不保证完整底部色标；`MMI-modes-FDTD-comparison.gif` 是本项目三项 FDTD 结果的渲染转码，前段是真实时域记录、后段是单频场相位循环，两段的口径在正文图注中分开写出。定量读数以正文及静态结果为准。没有把第三方现成 PNG 当成本项目重绘。
 
 ## 权利范围
