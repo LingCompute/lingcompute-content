@@ -1,13 +1,5 @@
 {
-  "main": "74e17233c3d59552d1cd7a8c1ccd380d3c88bf22",
-  "renderer": "74e17233c3d59552d1cd7a8c1ccd380d3c88bf22",
-  "pulls": [
-    {
-      "number": 60,
-      "sha": "918cbd05b99bc915ee9da877d8db695d33567fc8",
-      "path": "previews/60/918cbd05b99bc915ee9da877d8db695d33567fc8/",
-      "state": "success",
-      "articles": 4
-    }
-  ]
+  "main": "91e9f952364008a55115684d28b18b391a41aed3",
+  "renderer": "91e9f952364008a55115684d28b18b391a41aed3",
+  "pulls": []
 }
