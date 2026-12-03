@@ -50,7 +50,7 @@
       "authors": [
         "Frank-DingYC"
       ],
-      "summary": "按工作机制筛选候选结构，结合基线光谱与端口定义，明确带宽、容差和损耗的评估方法。",
+      "summary": "图解三种分光结构的机制与基线光谱，结合端口定义，明确带宽、容差和损耗的评估方法。",
       "sources": [
         "https://www.lingcompute.com/photon/learning-center/example-library",
         "https://tidy3d.fangzhen.cloud/",

@@ -54,7 +54,7 @@
 
    预计阅读 **9–17 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/power-splitters/SOURCES.md)。
 
-4. [三种分光器，到底怎么选](content/photon/power-splitters/04-comparison.md) — 按工作机制筛选候选结构，结合基线光谱与端口定义，明确带宽、容差和损耗的评估方法。
+4. [三种分光器，到底怎么选](content/photon/power-splitters/04-comparison.md) — 图解三种分光结构的机制与基线光谱，结合端口定义，明确带宽、容差和损耗的评估方法。
 
    预计阅读 **8–14 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/power-splitters/SOURCES.md)。
 
