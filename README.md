@@ -27,6 +27,14 @@
 
    预计阅读 **9–17 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/grating-couplers/SOURCES.md)。
 
+2. [一排齿，怎么把光拐进波导？](content/photon/grating-couplers/02-uniform.md) — 2D 扫描定周期，3D 动图从硅层内看光场沿锥形收进窄波导，再追踪 −4.2 dB 背后的功率去路。
+
+   预计阅读 **8–15 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/grating-couplers/SOURCES.md)。
+
+3. [聚焦切趾光栅耦合器怎么设计？从逐齿计算到 3D 验证](content/photon/grating-couplers/03-apodized.md) — 给有波导或 FDTD 基础的读者：从 PDK 和相位匹配式算出逐齿尺寸，画成聚焦版图，再用 2D、3D 仿真检查效率与工艺余量。
+
+   预计阅读 **6–11 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/grating-couplers/SOURCES.md)。
+
 
 <a id="series-photon-power-splitters"></a>
 
