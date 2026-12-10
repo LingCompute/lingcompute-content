@@ -125,3 +125,8 @@
 - 成本数字取自 `sources/cost-estimate.json` 的估算，不是账单；若平台调价或改用自适应网格，27 倍这个量级需要复核。
 - 07-uniform-sweep 的色标与等高线来自原脚本，重绘时须保持 −9…−2 dB 的固定色标，避免颜色放大差异。
 
+
+
+### 2026-12-10 发布排版更新
+
+第三篇正文完成 humanizer-zh 审改，保留公式、数值、引用和比较条件。`10-apodized-principle.svg` 与 `11-apodized-spectrum.svg` 采用作者在 Illustrator 中修改的排版，转换类样式为 SVG 展示属性，保留文字及矢量对象；MiSans 字体继续使用既有官方来源与许可。HTML 中的 SVG 导出为白底 JPG。
