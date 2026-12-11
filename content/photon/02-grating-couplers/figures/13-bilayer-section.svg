@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 358" width="480" height="358">
+  <title>双层光栅耦合器的 x–z 剖面</title>
+  <rect x="0" y="0" width="480" height="358" fill="#ffffff" />
+  <text x="16" y="26" font-family="MiSans, sans-serif" font-size="23" fill="#192e41">双层光栅的 x–z 剖面</text>
+  <rect x="16" y="95" width="448" height="198" fill="#eaf3f4" />
+  <rect x="16" y="293" width="448" height="32" fill="#354966" />
+  <text x="30" y="316" font-family="MiSans, sans-serif" font-size="17" fill="white">硅衬底</text>
+  <text x="25" y="119" font-family="MiSans, sans-serif" font-size="18" fill="#192e41">SiO₂ 上包层 · 750 nm</text>
+  <rect x="16" y="141" width="88" height="22" fill="#24789b" />
+  <rect x="121" y="141" width="23" height="22" fill="#24789b" />
+  <rect x="161" y="141" width="23" height="22" fill="#24789b" />
+  <rect x="201" y="141" width="23" height="22" fill="#24789b" />
+  <rect x="241" y="141" width="23" height="22" fill="#24789b" />
+  <rect x="281" y="141" width="23" height="22" fill="#24789b" />
+  <rect x="321" y="141" width="23" height="22" fill="#24789b" />
+  <rect x="361" y="141" width="23" height="22" fill="#24789b" />
+  <rect x="401" y="141" width="23" height="22" fill="#24789b" />
+  <line x1="52" y1="129" x2="52" y2="174" stroke="#a64716" stroke-width="2" stroke-dasharray="4 3" />
+  <text x="20" y="199" font-family="MiSans, sans-serif" font-size="16" fill="#192e41">模式监视器</text>
+  <line x1="284" y1="47" x2="284" y2="130" stroke="#8a9eaa" stroke-width="2" stroke-dasharray="4 4" />
+  <line x1="296" y1="47" x2="284" y2="130" stroke="#a64716" stroke-width="2" stroke-dasharray="none" />
+  <polygon points="280,119 284,132 291,121" fill="#a64716" />
+  <text x="306" y="75" font-family="MiSans, sans-serif" font-size="18" fill="#a64716">高斯束 · 8°</text>
+  <rect x="22" y="216" width="16" height="12" fill="#354966" />
+  <rect x="54" y="216" width="16" height="12" fill="#354966" />
+  <rect x="86" y="216" width="16" height="12" fill="#354966" />
+  <rect x="118" y="216" width="16" height="12" fill="#354966" />
+  <rect x="150" y="216" width="16" height="12" fill="#354966" />
+  <rect x="182" y="216" width="16" height="12" fill="#354966" />
+  <rect x="214" y="216" width="16" height="12" fill="#354966" />
+  <rect x="246" y="216" width="16" height="12" fill="#354966" />
+  <rect x="278" y="216" width="16" height="12" fill="#354966" />
+  <rect x="310" y="216" width="16" height="12" fill="#354966" />
+  <rect x="342" y="216" width="16" height="12" fill="#354966" />
+  <rect x="374" y="216" width="16" height="12" fill="#354966" />
+  <rect x="406" y="216" width="16" height="12" fill="#354966" />
+  <rect x="438" y="216" width="16" height="12" fill="#354966" />
+  <text x="24" y="258" font-family="MiSans, sans-serif" font-size="18" fill="#192e41">埋氧层（BOX）· 2 μm</text>
+  <line x1="362" y1="163" x2="420" y2="163" stroke="#a64716" stroke-width="2" stroke-dasharray="4 3" />
+  <line x1="362" y1="228" x2="420" y2="228" stroke="#a64716" stroke-width="2" stroke-dasharray="4 3" />
+  <line x1="413" y1="163" x2="413" y2="228" stroke="#a64716" stroke-width="2" stroke-dasharray="none" />
+  <text x="246" y="195" font-family="MiSans, sans-serif" font-size="18" fill="#a64716">底面间距 1.10 μm</text>
+  <text x="16" y="349" font-family="MiSans, sans-serif" font-size="17" fill="#192e41">蓝色 SiN · 400 nm　　深色 Si 齿 · 220 nm</text>
+</svg>

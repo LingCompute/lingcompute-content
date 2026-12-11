@@ -48,6 +48,24 @@
         "qr": "qr/03-apodized.png",
         "url": "https://www.lingcompute.com/photon/learning-center/examples/notebooks/FocusedApodGC"
       }
+    },
+    {
+      "slug": "04-bilayer",
+      "authors": [
+        "Frank-DingYC"
+      ],
+      "summary": "按案例四步走：SiN 光栅扫描、硅反射光栅、层间距，最后伴随优化把效率压到 1 dB 以内。",
+      "sources": [
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/BilayerSiNSiGC",
+        "https://www.lingcompute.com/photon/learning-center/example-library",
+        "https://doi.org/10.1364/OE.23.026305",
+        "https://tidy3d.fangzhen.cloud/"
+      ],
+      "case": {
+        "title": "双层 SiN/Si 光栅耦合器",
+        "qr": "qr/04-bilayer.png",
+        "url": "https://www.lingcompute.com/photon/learning-center/examples/notebooks/BilayerSiNSiGC"
+      }
     }
   ]
 }
