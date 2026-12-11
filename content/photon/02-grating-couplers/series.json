@@ -66,6 +66,23 @@
         "qr": "qr/04-bilayer.png",
         "url": "https://www.lingcompute.com/photon/learning-center/examples/notebooks/BilayerSiNSiGC"
       }
+    },
+    {
+      "slug": "05-comparison",
+      "authors": [
+        "Frank-DingYC"
+      ],
+      "summary": "三条路线的效率、带宽与工艺放在一张表里；标清二维、三维口径，给一套能照着走的选型顺序，也说清哪些数字不能排名。",
+      "sources": [
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/GratingCoupler",
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/FocusedApodGC",
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/BilayerSiNSiGC",
+        "https://tidy3d.fangzhen.cloud/",
+        "https://doi.org/10.1038/s41598-017-16505-z",
+        "https://doi.org/10.1364/OE.23.026305",
+        "https://docs.flexcompute.com/projects/tidy3d/en/latest/notebooks/docs/index.html",
+        "https://docs.flexcompute.com/projects/tidy3d/en/stable/api/monitors.html"
+      ]
     }
   ]
 }
