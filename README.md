@@ -62,6 +62,10 @@
 
    预计阅读 **7–13 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/02-grating-couplers/SOURCES.md)。
 
+5. [三条路线怎么选：一张表说清](content/photon/02-grating-couplers/05-comparison.md) — 三条路线的效率、带宽与工艺放在一张表里；标清二维、三维口径，给一套能照着走的选型顺序，也说清哪些数字不能排名。
+
+   预计阅读 **6–10 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/02-grating-couplers/SOURCES.md)。
+
 阅读时长为编辑模型估计；参考视口为390×844 CSS像素，不同设备会有差异。
 
 <!-- END GENERATED CATALOG -->
