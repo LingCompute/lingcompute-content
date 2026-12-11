@@ -1,0 +1,1786 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>SiN 效率低？在下面埋一面镜子</title><link rel="stylesheet" href="../../../../../assets/18c77b82e131d1122ae49e96cd85d7aa80be653e3a1c822ce796329ed8ba7f71.css"><meta name="robots" content="noindex,nofollow"></head><body><article><aside class="meta"><p><strong>待审预览 · PR #64</strong> · <a href="https://github.com/LingCompute/lingcompute-content/pull/64">GitHub 记录</a></p><p>此版本尚待人审，不能作为发布批准。</p><details><summary>版本信息 · 源稿 bafd89b</summary><p>源稿版本：<code>bafd89b0e95c9fd0dd9ac97bf8f052c3891111db</code></p><p>排版工具版本：<code>1e1598af3d5e338777af5d92529fd7d8688c9a19</code>。工具改动合并后生效。</p></details></aside><header class="meta"><p>构建预览 · 正式收录以主分支及PR审核记录为准</p><p>灵算光子 · 图解无源光子器件 · 光栅耦合器</p><p>适合：具有光学基础、需要理解和选择集成光子器件的工程师与科研人员</p><p>本文解决：按案例四步走：SiN 光栅扫描、硅反射光栅、层间距，最后伴随优化把效率压到 1 dB 以内。</p><p>预计阅读 7–13 分钟，实操另计 · 7.7 参考屏</p><p>阅读时长为编辑模型估计；参考视口390×844 CSS像素，不同设备会有差异。</p></header><main id="article-body"><h1>SiN 效率低？在下面埋一面镜子</h1>
+<p>氮化硅（SiN）的被动特性很好：损耗低、透明窗口宽、可见光不吸收，激光雷达、生物传感、非线性光学都在用它。但它和硅光一样，绕不开光纤与芯片之间那一段耦合；而常规 SiN 光栅因为折射率对比低，耦合效率一直上不去。</p>
+<p>这篇介绍的做法是：在 SiN 光栅下面埋一层高对比度的硅光栅，把漏向衬底的光反射回来。方法出自 <a href="https://doi.org/10.1364/OE.23.026305">Zou 等人的论文</a>（<em>Opt. Express</em> 23, 26305–26312, 2015），学习中心把它做成了可运行的案例。案例没有停在结构图，而是走完四步：先扫 SiN 光栅，再单独设计硅反射光栅，然后定两层间距，最后用伴随法做逆向设计，把效率压到 1 dB 以内。</p>
+<p>先看结构。SiN 层 400 nm，硅波导层 220 nm，上包层 750 nm，埋氧层（BOX）2 μm，SiN 光栅 14 个齿，光纤相对法线倾斜 8°，模场直径 10.4 μm。材料按非色散常数代入：SiN 1.97、Si 3.47、SiO₂ 1.44——案例为了省算力没有拟合色散。工作波长 1550 nm，光谱扫描取 1500–1600 nm 共 101 点。</p>
+<p>案例所有求解都是 2D：y 方向用周期边界，等效于一条无限宽的光栅；z 方向是 PML，x 方向用 80 层吸收边界。网格按每波长至少 20 步自动划分，单次运行 3 ps。耦合效率由波导端的模式监视器读出，监视器放在光栅左侧 λ/2 处，只取 −x 方向、单个模式的振幅。</p>
+<p>案例开篇就交代了为什么用光栅反射器：底部反射器可以是分布式布拉格反射器（DBR）、金属镜，也可以是高对比度光栅。这里选第三种——硅光栅的反射幅度、相位和衍射方向都能设计，而且不额外引入材料层。</p>
+<figure><svg viewBox="0 0 480 358" width="480" height="358" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 1：双层光栅的 x–z 剖面。光束相对法线倾斜 8°，左端监视器读取耦入波导的光。层间距从 SiN 底面量到硅齿底面。图中仅画局部齿列，尺寸示意。" font-family="MiSans, sans-serif">
+  <title>双层光栅耦合器的 x–z 剖面</title>
+  <rect x="0" y="0" width="480" height="358" fill="#ffffff"></rect>
+  <text x="16" y="26" font-family="MiSans, sans-serif" font-size="23" fill="#192e41">双层光栅的 x–z 剖面</text>
+  <rect x="16" y="95" width="448" height="198" fill="#eaf3f4"></rect>
+  <rect x="16" y="293" width="448" height="32" fill="#354966"></rect>
+  <text x="30" y="316" font-family="MiSans, sans-serif" font-size="17" fill="white">硅衬底</text>
+  <text x="25" y="119" font-family="MiSans, sans-serif" font-size="18" fill="#192e41">SiO₂ 上包层 · 750 nm</text>
+  <rect x="16" y="141" width="88" height="22" fill="#24789b"></rect>
+  <rect x="121" y="141" width="23" height="22" fill="#24789b"></rect>
+  <rect x="161" y="141" width="23" height="22" fill="#24789b"></rect>
+  <rect x="201" y="141" width="23" height="22" fill="#24789b"></rect>
+  <rect x="241" y="141" width="23" height="22" fill="#24789b"></rect>
+  <rect x="281" y="141" width="23" height="22" fill="#24789b"></rect>
+  <rect x="321" y="141" width="23" height="22" fill="#24789b"></rect>
+  <rect x="361" y="141" width="23" height="22" fill="#24789b"></rect>
+  <rect x="401" y="141" width="23" height="22" fill="#24789b"></rect>
+  <line x1="52" y1="129" x2="52" y2="174" stroke="#a64716" stroke-width="2" stroke-dasharray="4 3"></line>
+  <text x="20" y="199" font-family="MiSans, sans-serif" font-size="16" fill="#192e41">模式监视器</text>
+  <line x1="284" y1="47" x2="284" y2="130" stroke="#8a9eaa" stroke-width="2" stroke-dasharray="4 4"></line>
+  <line x1="296" y1="47" x2="284" y2="130" stroke="#a64716" stroke-width="2" stroke-dasharray="none"></line>
+  <polygon points="280,119 284,132 291,121" fill="#a64716"></polygon>
+  <text x="306" y="75" font-family="MiSans, sans-serif" font-size="18" fill="#a64716">高斯束 · 8°</text>
+  <rect x="22" y="216" width="16" height="12" fill="#354966"></rect>
+  <rect x="54" y="216" width="16" height="12" fill="#354966"></rect>
+  <rect x="86" y="216" width="16" height="12" fill="#354966"></rect>
+  <rect x="118" y="216" width="16" height="12" fill="#354966"></rect>
+  <rect x="150" y="216" width="16" height="12" fill="#354966"></rect>
+  <rect x="182" y="216" width="16" height="12" fill="#354966"></rect>
+  <rect x="214" y="216" width="16" height="12" fill="#354966"></rect>
+  <rect x="246" y="216" width="16" height="12" fill="#354966"></rect>
+  <rect x="278" y="216" width="16" height="12" fill="#354966"></rect>
+  <rect x="310" y="216" width="16" height="12" fill="#354966"></rect>
+  <rect x="342" y="216" width="16" height="12" fill="#354966"></rect>
+  <rect x="374" y="216" width="16" height="12" fill="#354966"></rect>
+  <rect x="406" y="216" width="16" height="12" fill="#354966"></rect>
+  <rect x="438" y="216" width="16" height="12" fill="#354966"></rect>
+  <text x="24" y="258" font-family="MiSans, sans-serif" font-size="18" fill="#192e41">埋氧层（BOX）· 2 μm</text>
+  <line x1="362" y1="163" x2="420" y2="163" stroke="#a64716" stroke-width="2" stroke-dasharray="4 3"></line>
+  <line x1="362" y1="228" x2="420" y2="228" stroke="#a64716" stroke-width="2" stroke-dasharray="4 3"></line>
+  <line x1="413" y1="163" x2="413" y2="228" stroke="#a64716" stroke-width="2" stroke-dasharray="none"></line>
+  <text x="246" y="195" font-family="MiSans, sans-serif" font-size="18" fill="#a64716">底面间距 1.10 μm</text>
+  <text x="16" y="349" font-family="MiSans, sans-serif" font-size="17" fill="#192e41">蓝色 SiN · 400 nm　　深色 Si 齿 · 220 nm</text>
+</svg><figcaption><span class="fig-tag">图 1</span>双层光栅的 x–z 剖面。光束相对法线倾斜 8°，左端监视器读取耦入波导的光。层间距从 SiN 底面量到硅齿底面。图中仅画局部齿列，尺寸示意。</figcaption></figure>
+<h2>第一步：先把 SiN 光栅本身调好</h2>
+<p>第一步只看 SiN 光栅，硅层和衬底暂时不管。扫三个量：刻蚀宽度 w_gc 从 0.4 到 0.5 μm 取六档，周期 p_gc 从 1.0 到 1.2 μm 取六档，光纤位置 x_fiber 从 4.8 到 5.2 μm 取五档，一共 180 个 2D 仿真。</p>
+<figure><svg stroke-linejoin="round" stroke-linecap="butt" width="342.408281pt" height="180.383497pt" viewBox="0 0 342.408281 180.383497" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 2：上层 SiN 光栅。横向标尺量刻蚀槽宽和周期，左侧模式监视器读取耦入波导的基模。图中取扫描最优点，光束中心位于 x = 5.0 μm。" font-family="MiSans, sans-serif">
+
+ <defs>
+
+ </defs>
+ <g id="figure-f71ff602784b-2-figure_1">
+  <g id="figure-f71ff602784b-2-patch_1">
+   <path d="M 0 180.383497 L 342.408281 180.383497 L 342.408281 0 L 0 0 z " fill="#ffffff"></path>
+  </g>
+  <g id="figure-f71ff602784b-2-axes_1">
+   <g id="figure-f71ff602784b-2-patch_2">
+    <path d="M 55.811406 140.183497 L 323.651406 140.183497 L 323.651406 7.2 L 55.811406 7.2 z " fill="#ffffff"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-PathCollection_1">
+    <path d="M 881.014141 48.406154 L 881.014141 173.197988 L -75.299083 173.197988 L -75.299083 48.406154 L 881.014141 48.406154 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#689dbc"></path>
+    <path d="M 139.347518 91.485315 L 139.347518 76.501259 L 116.122231 76.501259 L 116.122231 91.485315 L 139.347518 91.485315 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#d0698e"></path>
+    <path d="M 179.804469 91.485315 L 179.804469 76.501259 L 156.579182 76.501259 L 156.579182 91.485315 L 179.804469 91.485315 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#d0698e"></path>
+    <path d="M 220.26142 91.485315 L 220.26142 76.501259 L 197.036134 76.501259 L 197.036134 91.485315 L 220.26142 91.485315 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#d0698e"></path>
+    <path d="M 260.718371 91.485315 L 260.718371 76.501259 L 237.493085 76.501259 L 237.493085 91.485315 L 260.718371 91.485315 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#d0698e"></path>
+    <path d="M 301.175322 91.485315 L 301.175322 76.501259 L 277.950036 76.501259 L 277.950036 91.485315 L 301.175322 91.485315 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#d0698e"></path>
+    <path d="M 341.632273 91.485315 L 341.632273 76.501259 L 318.406987 76.501259 L 318.406987 91.485315 L 341.632273 91.485315 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#d0698e"></path>
+    <path d="M 382.089224 91.485315 L 382.089224 76.501259 L 358.863938 76.501259 L 358.863938 91.485315 L 382.089224 91.485315 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#d0698e"></path>
+    <path d="M 422.546175 91.485315 L 422.546175 76.501259 L 399.320889 76.501259 L 399.320889 91.485315 L 422.546175 91.485315 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#d0698e"></path>
+    <path d="M 463.003127 91.485315 L 463.003127 76.501259 L 439.77784 76.501259 L 439.77784 91.485315 L 463.003127 91.485315 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#d0698e"></path>
+    <path d="M 503.460078 91.485315 L 503.460078 76.501259 L 480.234791 76.501259 L 480.234791 91.485315 L 503.460078 91.485315 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#d0698e"></path>
+    <path d="M 543.917029 91.485315 L 543.917029 76.501259 L 520.691742 76.501259 L 520.691742 91.485315 L 543.917029 91.485315 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#d0698e"></path>
+    <path d="M 584.37398 91.485315 L 584.37398 76.501259 L 561.148693 76.501259 L 561.148693 91.485315 L 584.37398 91.485315 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#d0698e"></path>
+    <path d="M 624.830931 91.485315 L 624.830931 76.501259 L 601.605644 76.501259 L 601.605644 91.485315 L 624.830931 91.485315 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#d0698e"></path>
+    <path d="M 665.287882 91.485315 L 665.287882 76.501259 L 642.062595 76.501259 L 642.062595 91.485315 L 665.287882 91.485315 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#d0698e"></path>
+    <path d="M 98.890567 76.501259 L 98.890567 91.485315 L -75.299083 91.485315 L -75.299083 76.501259 L 98.890567 76.501259 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#d0698e"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_3">
+    <path d="M 675.776721 33.89035 L 675.776721 33.89035 L -103.394188 33.89035 L -103.394188 33.89035 L 675.776721 33.89035 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#32cd32" opacity="0.4" stroke="#32cd32" stroke-width="3" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_4">
+    <path d="M 69.858959 121.453427 L 69.858959 46.533147 L 69.858959 46.533147 L 69.858959 121.453427 L 69.858959 121.453427 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#ffa500" opacity="0.4" stroke="#ffa500" stroke-width="3" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_5">
+    <path clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="none" opacity="0"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_6">
+    <path clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="none" opacity="0"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_7">
+    <path d="M -1 179.400134 L 343.408281 179.400134 M 343.408281 173.197988 L -1 173.197988 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="none" opacity="0"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_8">
+    <path clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="none" opacity="0"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-matplotlib.axis_1">
+    <g id="figure-f71ff602784b-2-xtick_1">
+     <g id="figure-f71ff602784b-2-line2d_1">
+      <defs>
+       <path id="figure-f71ff602784b-2-m1262a64612" d="M 0 0 L 0 3.5 " stroke="#000000" stroke-width="0.8"></path>
+      </defs>
+      <g>
+       <use href="#figure-f71ff602784b-2-m1262a64612" x="61.430427" y="140.183497" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f71ff602784b-2-text_1">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="61.430427" y="155.323497" transform="rotate(-0 61.430427 155.323497)">-1.00</text>
+     </g>
+    </g>
+    <g id="figure-f71ff602784b-2-xtick_2">
+     <g id="figure-f71ff602784b-2-line2d_2">
+      <g>
+       <use href="#figure-f71ff602784b-2-m1262a64612" x="98.890567" y="140.183497" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f71ff602784b-2-text_2">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="98.890567" y="155.323497" transform="rotate(-0 98.890567 155.323497)">0.00</text>
+     </g>
+    </g>
+    <g id="figure-f71ff602784b-2-xtick_3">
+     <g id="figure-f71ff602784b-2-line2d_3">
+      <g>
+       <use href="#figure-f71ff602784b-2-m1262a64612" x="136.350707" y="140.183497" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f71ff602784b-2-text_3">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="136.350707" y="155.323497" transform="rotate(-0 136.350707 155.323497)">1.00</text>
+     </g>
+    </g>
+    <g id="figure-f71ff602784b-2-xtick_4">
+     <g id="figure-f71ff602784b-2-line2d_4">
+      <g>
+       <use href="#figure-f71ff602784b-2-m1262a64612" x="173.810847" y="140.183497" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f71ff602784b-2-text_4">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="173.810847" y="155.323497" transform="rotate(-0 173.810847 155.323497)">2.00</text>
+     </g>
+    </g>
+    <g id="figure-f71ff602784b-2-xtick_5">
+     <g id="figure-f71ff602784b-2-line2d_5">
+      <g>
+       <use href="#figure-f71ff602784b-2-m1262a64612" x="211.270987" y="140.183497" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f71ff602784b-2-text_5">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="211.270987" y="155.323497" transform="rotate(-0 211.270987 155.323497)">3.00</text>
+     </g>
+    </g>
+    <g id="figure-f71ff602784b-2-xtick_6">
+     <g id="figure-f71ff602784b-2-line2d_6">
+      <g>
+       <use href="#figure-f71ff602784b-2-m1262a64612" x="248.731127" y="140.183497" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f71ff602784b-2-text_6">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="248.731127" y="155.323497" transform="rotate(-0 248.731127 155.323497)">4.00</text>
+     </g>
+    </g>
+    <g id="figure-f71ff602784b-2-xtick_7">
+     <g id="figure-f71ff602784b-2-line2d_7">
+      <g>
+       <use href="#figure-f71ff602784b-2-m1262a64612" x="286.191266" y="140.183497" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f71ff602784b-2-text_7">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="286.191266" y="155.323497" transform="rotate(-0 286.191266 155.323497)">5.00</text>
+     </g>
+    </g>
+    <g id="figure-f71ff602784b-2-xtick_8">
+     <g id="figure-f71ff602784b-2-line2d_8">
+      <g>
+       <use href="#figure-f71ff602784b-2-m1262a64612" x="323.651406" y="140.183497" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f71ff602784b-2-text_8">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="323.651406" y="155.323497" transform="rotate(-0 323.651406 155.323497)">6.00</text>
+     </g>
+    </g>
+    <g id="figure-f71ff602784b-2-text_9">
+     <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="189.731406" y="170.873497" transform="rotate(-0 189.731406 170.873497)">x（μm）</text>
+    </g>
+   </g>
+   <g id="figure-f71ff602784b-2-matplotlib.axis_2">
+    <g id="figure-f71ff602784b-2-ytick_1">
+     <g id="figure-f71ff602784b-2-line2d_9">
+      <defs>
+       <path id="figure-f71ff602784b-2-m5c4a839894" d="M 0 0 L -3.5 0 " stroke="#000000" stroke-width="0.8"></path>
+      </defs>
+      <g>
+       <use href="#figure-f71ff602784b-2-m5c4a839894" x="55.811406" y="128.945455" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f71ff602784b-2-text_10">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="48.811406" y="133.015455" transform="rotate(-0 48.811406 133.015455)">-1.00</text>
+     </g>
+    </g>
+    <g id="figure-f71ff602784b-2-ytick_2">
+     <g id="figure-f71ff602784b-2-line2d_10">
+      <g>
+       <use href="#figure-f71ff602784b-2-m5c4a839894" x="55.811406" y="91.485315" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f71ff602784b-2-text_11">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="48.811406" y="95.555315" transform="rotate(-0 48.811406 95.555315)">0.00</text>
+     </g>
+    </g>
+    <g id="figure-f71ff602784b-2-ytick_3">
+     <g id="figure-f71ff602784b-2-line2d_11">
+      <g>
+       <use href="#figure-f71ff602784b-2-m5c4a839894" x="55.811406" y="54.025175" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f71ff602784b-2-text_12">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="48.811406" y="58.095175" transform="rotate(-0 48.811406 58.095175)">1.00</text>
+     </g>
+    </g>
+    <g id="figure-f71ff602784b-2-ytick_4">
+     <g id="figure-f71ff602784b-2-line2d_12">
+      <g>
+       <use href="#figure-f71ff602784b-2-m5c4a839894" x="55.811406" y="16.565035" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f71ff602784b-2-text_13">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="48.811406" y="20.635035" transform="rotate(-0 48.811406 20.635035)">2.00</text>
+     </g>
+    </g>
+    <g id="figure-f71ff602784b-2-text_14">
+     <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="16.44" y="73.691748" transform="rotate(-90 16.44 73.691748)">z（μm）</text>
+    </g>
+   </g>
+   <g id="figure-f71ff602784b-2-line2d_13">
+    <path d="M 220.26142 63.015608 L 237.493085 63.015608 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="none" stroke="#643b12" stroke-width="1.4" stroke-linecap="square"></path>
+    <defs>
+     <path id="figure-f71ff602784b-2-m8a6f7ee86c" d="M 0 3 L 0 -3 " stroke="#643b12"></path>
+    </defs>
+    <g clip-path="url(#figure-f71ff602784b-2-p6a709e7249)">
+     <use href="#figure-f71ff602784b-2-m8a6f7ee86c" x="220.26142" y="63.015608" fill="#643b12" stroke="#643b12"></use>
+     <use href="#figure-f71ff602784b-2-m8a6f7ee86c" x="237.493085" y="63.015608" fill="#643b12" stroke="#643b12"></use>
+    </g>
+   </g>
+   <g id="figure-f71ff602784b-2-line2d_14">
+    <path d="M 220.26142 109.466182 L 260.718371 109.466182 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="none" stroke="#643b12" stroke-width="1.4" stroke-linecap="square"></path>
+    <g clip-path="url(#figure-f71ff602784b-2-p6a709e7249)">
+     <use href="#figure-f71ff602784b-2-m8a6f7ee86c" x="220.26142" y="109.466182" fill="#643b12" stroke="#643b12"></use>
+     <use href="#figure-f71ff602784b-2-m8a6f7ee86c" x="260.718371" y="109.466182" fill="#643b12" stroke="#643b12"></use>
+    </g>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_9">
+    <path d="M 55.811406 140.183497 L 55.811406 7.2 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_10">
+    <path d="M 323.651406 140.183497 L 323.651406 7.2 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_11">
+    <path d="M 55.811406 140.183497 L 323.651406 140.183497 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_12">
+    <path d="M 55.811406 7.2 L 323.651406 7.2 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-text_15">
+    <g id="figure-f71ff602784b-2-patch_13">
+     <path d="M 240.239099 68.765608 L 265.887536 68.765608 L 265.887536 57.265608 L 240.239099 57.265608 z " fill="#ffffff"></path>
+    </g>
+    <text font-size="10px" font-family="'MiSans'" text-anchor="start" fill="#643b12" x="241.239099" y="65.524983" transform="rotate(-0 241.239099 65.524983)">w_gc</text>
+   </g>
+   <g id="figure-f71ff602784b-2-text_16">
+    <g id="figure-f71ff602784b-2-patch_14">
+     <path d="M 263.464385 115.216182 L 287.133135 115.216182 L 287.133135 103.716182 L 263.464385 103.716182 z " fill="#ffffff"></path>
+    </g>
+    <text font-size="10px" font-family="'MiSans'" text-anchor="start" fill="#643b12" x="264.464385" y="111.975557" transform="rotate(-0 264.464385 111.975557)">p_gc</text>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_15">
+    <path d="M 94.206482 27.494579 Q 82.428754 54.824932 71.181988 80.923182 " fill="none" stroke="#853515" stroke-width="1.2" stroke-linecap="round"></path>
+    <path d="M 74.943696 77.753079 L 71.181988 80.923182 L 70.902931 76.011754 " fill="none" stroke="#853515" stroke-width="1.2" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-text_17">
+    <g id="figure-f71ff602784b-2-patch_16">
+     <path d="M 59.890427 25.659455 L 135.934802 25.659455 L 135.934802 12.129455 L 59.890427 12.129455 z " fill="#ffffff"></path>
+    </g>
+    <text font-size="11px" font-family="'MiSans'" text-anchor="start" fill="#853515" x="61.430427" y="21.809455" transform="rotate(-0 61.430427 21.809455)">mode_monitor</text>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_17">
+    <path d="M 275.55766 25.406545 Q 280.09174 29.023968 283.577066 31.804664 " fill="none" stroke="#853515" stroke-width="1.2" stroke-linecap="round"></path>
+    <path d="M 281.509656 27.340829 L 283.577066 31.804664 L 278.765553 30.780291 " fill="none" stroke="#853515" stroke-width="1.2" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-text_18">
+    <g id="figure-f71ff602784b-2-patch_18">
+     <path d="M 247.191127 24.161049 L 283.84347 24.161049 L 283.84347 10.631049 L 247.191127 10.631049 z " fill="#ffffff"></path>
+    </g>
+    <text font-size="11px" font-family="'MiSans'" text-anchor="start" fill="#853515" x="248.731127" y="20.311049" transform="rotate(-0 248.731127 20.311049)">x_fiber</text>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_19">
+    <path d="M 287.89328 36.150489 Q 287.433619 39.421142 286.973959 42.691795 L 289.449629 43.039728 Q 286.456223 48.172003 283.462817 53.304277 Q 282.000017 47.545724 280.537217 41.78717 L 283.012887 42.135103 Q 283.472547 38.86445 283.932207 35.593797 L 287.89328 36.150489 z " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#00643c" opacity="0.8" stroke="#00643c" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_20">
+    <path d="M 71.860228 81.993287 Q 75.163024 81.993287 78.46582 81.993287 L 78.46582 79.493287 Q 83.964749 81.743287 89.463678 83.993287 Q 83.964749 86.243287 78.46582 88.493287 L 78.46582 85.993287 Q 75.163024 85.993287 71.860228 85.993287 L 71.860228 81.993287 z " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#fc7a4c" opacity="0.8" stroke="#fc7a4c" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_21">
+    <path d="M 67.857689 85.993287 Q 64.554894 85.993287 61.252098 85.993287 L 61.252098 88.493287 Q 55.753169 86.243287 50.25424 83.993287 Q 55.753169 81.743287 61.252098 79.493287 L 61.252098 81.993287 Q 64.554894 81.993287 67.857689 81.993287 L 67.857689 85.993287 z " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="#fc7a4c" opacity="0.8" stroke="#fc7a4c" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_22">
+    <path d="M 40.82735 173.197988 L 40.82735 -43.877131 L -75.299083 -43.877131 L -75.299083 173.197988 L 40.82735 173.197988 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="url(#figure-f71ff602784b-2-h1e3f8748a3)" opacity="0.7" stroke="#808080" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_23">
+    <path d="M 881.014141 173.197988 L 881.014141 -43.877131 L 723.351099 -43.877131 L 723.351099 173.197988 L 881.014141 173.197988 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="url(#figure-f71ff602784b-2-h1e3f8748a3)" opacity="0.7" stroke="#808080" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_24">
+    <path d="M 881.014141 173.197988 L 881.014141 149.548531 L -75.299083 149.548531 L -75.299083 173.197988 L 881.014141 173.197988 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="url(#figure-f71ff602784b-2-h1e3f8748a3)" opacity="0.7" stroke="#808080" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-f71ff602784b-2-patch_25">
+    <path d="M 881.014141 -9.657063 L 881.014141 -43.877131 L -75.299083 -43.877131 L -75.299083 -9.657063 L 881.014141 -9.657063 " clip-path="url(#figure-f71ff602784b-2-p6a709e7249)" fill="url(#figure-f71ff602784b-2-h1e3f8748a3)" opacity="0.7" stroke="#808080" stroke-linejoin="miter"></path>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="figure-f71ff602784b-2-p6a709e7249">
+   <rect x="55.811406" y="7.2" width="267.84" height="132.983497"></rect>
+  </clipPath>
+ </defs>
+ <defs>
+  <pattern id="figure-f71ff602784b-2-h1e3f8748a3" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="#808080"></rect>
+   <path d="M -36 36 L 36 -36 M -24 48 L 48 -24 M -12 60 L 60 -12 M 0 72 L 72 0 M 12 84 L 84 12 M 24 96 L 96 24 M 36 108 L 108 36 M -36 36 L 36 108 M -24 24 L 48 96 M -12 12 L 60 84 M 0 0 L 72 72 M 12 -12 L 84 60 M 24 -24 L 96 48 M 36 -36 L 108 36 " fill="#808080" stroke="#808080" stroke-width="1.0" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="0.7"></path>
+  </pattern>
+ </defs>
+</svg><figcaption><span class="fig-tag">图 2</span>上层 SiN 光栅。横向标尺量刻蚀槽宽和周期，左侧模式监视器读取耦入波导的基模。图中取扫描最优点，光束中心位于 x = 5.0 μm。</figcaption></figure>
+<p>最优的一组是 w_gc = 0.46 μm、p_gc = 1.08 μm、x_fiber = 5.0 μm，耦合效率 <strong>−5.88 dB</strong>。这就是纯 SiN 光栅的水平，也是后面要靠反射层改善的起点。</p>
+<h2>第二步：单独设计硅反射光栅</h2>
+<p>这一步只关心反射率，不关心耦合。在硅层放一排 50 个齿的反射光栅——齿厚就是硅层那 220 nm，第一周期从 x = −2 μm 开始，向 +x 排列。扫刻蚀槽宽 w_gr 0.3–0.5 μm、周期 p_gr 0.7–1.0 μm，各 11 档，121 个 2D 仿真。反射率由光源上方的通量监视器读出，所以它只看到反射回来的部分。</p>
+<figure><svg stroke-linejoin="round" stroke-linecap="butt" width="211.920469pt" height="213.72pt" viewBox="0 0 211.920469 213.72" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 3：单独建模的硅反射光栅。槽宽和周期取 0.44 μm 与 0.88 μm。紫色虚线是反射通量监视器 flux_monitor（z = 1.925 μm），下方绿色实线是光源 gaussian_beam。" font-family="MiSans, sans-serif">
+
+ <defs>
+
+ </defs>
+ <g id="figure-f51101d47c76-3-figure_1">
+  <g id="figure-f51101d47c76-3-patch_1">
+   <path d="M 0 213.72 L 211.920469 213.72 L 211.920469 0 L 0 0 z " fill="#ffffff"></path>
+  </g>
+  <g id="figure-f51101d47c76-3-axes_1">
+   <g id="figure-f51101d47c76-3-patch_2">
+    <path d="M 57.891094 173.52 L 204.720469 173.52 L 204.720469 7.2 L 57.891094 7.2 z " fill="#ffffff"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-PathCollection_1">
+    <path d="M 631.861616 51.37875 L 631.861616 206.41275 L 1.071822 206.41275 L 1.071822 51.37875 L 631.861616 51.37875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#689dbc"></path>
+    <path d="M 58.670719 107.251875 L 58.670719 101.534625 L 47.236219 101.534625 L 47.236219 107.251875 L 58.670719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 81.539719 107.251875 L 81.539719 101.534625 L 70.105219 101.534625 L 70.105219 107.251875 L 81.539719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 104.408719 107.251875 L 104.408719 101.534625 L 92.974219 101.534625 L 92.974219 107.251875 L 104.408719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 127.277719 107.251875 L 127.277719 101.534625 L 115.843219 101.534625 L 115.843219 107.251875 L 127.277719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 150.146719 107.251875 L 150.146719 101.534625 L 138.712219 101.534625 L 138.712219 107.251875 L 150.146719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 173.015719 107.251875 L 173.015719 101.534625 L 161.581219 101.534625 L 161.581219 107.251875 L 173.015719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 195.884719 107.251875 L 195.884719 101.534625 L 184.450219 101.534625 L 184.450219 107.251875 L 195.884719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 218.753719 107.251875 L 218.753719 101.534625 L 207.319219 101.534625 L 207.319219 107.251875 L 218.753719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 241.622719 107.251875 L 241.622719 101.534625 L 230.188219 101.534625 L 230.188219 107.251875 L 241.622719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 264.491719 107.251875 L 264.491719 101.534625 L 253.057219 101.534625 L 253.057219 107.251875 L 264.491719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 287.360719 107.251875 L 287.360719 101.534625 L 275.926219 101.534625 L 275.926219 107.251875 L 287.360719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 310.229719 107.251875 L 310.229719 101.534625 L 298.795219 101.534625 L 298.795219 107.251875 L 310.229719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 333.098719 107.251875 L 333.098719 101.534625 L 321.664219 101.534625 L 321.664219 107.251875 L 333.098719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 355.967719 107.251875 L 355.967719 101.534625 L 344.533219 101.534625 L 344.533219 107.251875 L 355.967719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 378.836719 107.251875 L 378.836719 101.534625 L 367.402219 101.534625 L 367.402219 107.251875 L 378.836719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 401.705719 107.251875 L 401.705719 101.534625 L 390.271219 101.534625 L 390.271219 107.251875 L 401.705719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 424.574719 107.251875 L 424.574719 101.534625 L 413.140219 101.534625 L 413.140219 107.251875 L 424.574719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 447.443719 107.251875 L 447.443719 101.534625 L 436.009219 101.534625 L 436.009219 107.251875 L 447.443719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 470.312719 107.251875 L 470.312719 101.534625 L 458.878219 101.534625 L 458.878219 107.251875 L 470.312719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 493.181719 107.251875 L 493.181719 101.534625 L 481.747219 101.534625 L 481.747219 107.251875 L 493.181719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 516.050719 107.251875 L 516.050719 101.534625 L 504.616219 101.534625 L 504.616219 107.251875 L 516.050719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 538.919719 107.251875 L 538.919719 101.534625 L 527.485219 101.534625 L 527.485219 107.251875 L 538.919719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 561.788719 107.251875 L 561.788719 101.534625 L 550.354219 101.534625 L 550.354219 107.251875 L 561.788719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 584.657719 107.251875 L 584.657719 101.534625 L 573.223219 101.534625 L 573.223219 107.251875 L 584.657719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 607.526719 107.251875 L 607.526719 101.534625 L 596.092219 101.534625 L 596.092219 107.251875 L 607.526719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 630.395719 107.251875 L 630.395719 101.534625 L 618.961219 101.534625 L 618.961219 107.251875 L 630.395719 107.251875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+    <path d="M 631.861616 159.226875 L 631.861616 206.41275 L 1.071822 206.41275 L 1.071822 159.226875 L 631.861616 159.226875 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#d0698e"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-patch_3">
+    <path d="M 487.984219 41.308594 L 487.984219 41.308594 L -52.555781 41.308594 L -52.555781 41.308594 L 487.984219 41.308594 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#32cd32" opacity="0.4" stroke="#32cd32" stroke-width="3" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-patch_4">
+    <path d="M 259875000087.776764 31.238438 L 259875000087.776764 31.238438 L -259874999912.223297 31.238438 L -259874999912.223297 31.238438 L 259875000087.776764 31.238438 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#ffa500" opacity="0.4" stroke="#ffa500" stroke-width="3" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-patch_5">
+    <path d="M -1 206.41275 L 1.071822 206.41275 L 1.071822 -1 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="none" opacity="0"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-patch_6">
+    <path clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="none" opacity="0"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-patch_7">
+    <path d="M 1.071822 212.671446 L 212.920469 212.671446 M 212.920469 206.41275 L 1.071822 206.41275 L 1.071822 212.671446 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="none" opacity="0"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-patch_8">
+    <path clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="none" opacity="0"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-matplotlib.axis_1">
+    <g id="figure-f51101d47c76-3-xtick_1">
+     <g id="figure-f51101d47c76-3-line2d_1">
+      <defs>
+       <path id="figure-f51101d47c76-3-m444c8b1884" d="M 0 0 L 0 3.5 " stroke="#000000" stroke-width="0.8"></path>
+      </defs>
+      <g>
+       <use href="#figure-f51101d47c76-3-m444c8b1884" x="87.776719" y="173.52" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f51101d47c76-3-text_1">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="87.776719" y="188.66" transform="rotate(-0 87.776719 188.66)">0.00</text>
+     </g>
+    </g>
+    <g id="figure-f51101d47c76-3-xtick_2">
+     <g id="figure-f51101d47c76-3-line2d_2">
+      <g>
+       <use href="#figure-f51101d47c76-3-m444c8b1884" x="139.751719" y="173.52" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f51101d47c76-3-text_2">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="139.751719" y="188.66" transform="rotate(-0 139.751719 188.66)">2.00</text>
+     </g>
+    </g>
+    <g id="figure-f51101d47c76-3-xtick_3">
+     <g id="figure-f51101d47c76-3-line2d_3">
+      <g>
+       <use href="#figure-f51101d47c76-3-m444c8b1884" x="191.726719" y="173.52" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f51101d47c76-3-text_3">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="191.726719" y="188.66" transform="rotate(-0 191.726719 188.66)">4.00</text>
+     </g>
+    </g>
+    <g id="figure-f51101d47c76-3-text_4">
+     <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="131.305781" y="204.21" transform="rotate(-0 131.305781 204.21)">x（μm）</text>
+    </g>
+   </g>
+   <g id="figure-f51101d47c76-3-matplotlib.axis_2">
+    <g id="figure-f51101d47c76-3-ytick_1">
+     <g id="figure-f51101d47c76-3-line2d_4">
+      <defs>
+       <path id="figure-f51101d47c76-3-m90fdf74fa7" d="M 0 0 L -3.5 0 " stroke="#000000" stroke-width="0.8"></path>
+      </defs>
+      <g>
+       <use href="#figure-f51101d47c76-3-m90fdf74fa7" x="57.891094" y="159.226875" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f51101d47c76-3-text_5">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="50.891094" y="163.296875" transform="rotate(-0 50.891094 163.296875)">-3.00</text>
+     </g>
+    </g>
+    <g id="figure-f51101d47c76-3-ytick_2">
+     <g id="figure-f51101d47c76-3-line2d_5">
+      <g>
+       <use href="#figure-f51101d47c76-3-m90fdf74fa7" x="57.891094" y="133.239375" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f51101d47c76-3-text_6">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="50.891094" y="137.309375" transform="rotate(-0 50.891094 137.309375)">-2.00</text>
+     </g>
+    </g>
+    <g id="figure-f51101d47c76-3-ytick_3">
+     <g id="figure-f51101d47c76-3-line2d_6">
+      <g>
+       <use href="#figure-f51101d47c76-3-m90fdf74fa7" x="57.891094" y="107.251875" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f51101d47c76-3-text_7">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="50.891094" y="111.321875" transform="rotate(-0 50.891094 111.321875)">-1.00</text>
+     </g>
+    </g>
+    <g id="figure-f51101d47c76-3-ytick_4">
+     <g id="figure-f51101d47c76-3-line2d_7">
+      <g>
+       <use href="#figure-f51101d47c76-3-m90fdf74fa7" x="57.891094" y="81.264375" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f51101d47c76-3-text_8">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="50.891094" y="85.334375" transform="rotate(-0 50.891094 85.334375)">0.00</text>
+     </g>
+    </g>
+    <g id="figure-f51101d47c76-3-ytick_5">
+     <g id="figure-f51101d47c76-3-line2d_8">
+      <g>
+       <use href="#figure-f51101d47c76-3-m90fdf74fa7" x="57.891094" y="55.276875" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f51101d47c76-3-text_9">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="50.891094" y="59.346875" transform="rotate(-0 50.891094 59.346875)">1.00</text>
+     </g>
+    </g>
+    <g id="figure-f51101d47c76-3-ytick_6">
+     <g id="figure-f51101d47c76-3-line2d_9">
+      <g>
+       <use href="#figure-f51101d47c76-3-m90fdf74fa7" x="57.891094" y="29.289375" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-f51101d47c76-3-text_10">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="50.891094" y="33.359375" transform="rotate(-0 50.891094 33.359375)">2.00</text>
+     </g>
+    </g>
+    <g id="figure-f51101d47c76-3-text_11">
+     <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="16.44" y="90.36" transform="rotate(-90 16.44 90.36)">z（μm）</text>
+    </g>
+   </g>
+   <g id="figure-f51101d47c76-3-line2d_10">
+    <path d="M 150.146719 92.179125 L 161.581219 92.179125 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="none" stroke="#643b12" stroke-width="1.4" stroke-linecap="square"></path>
+    <defs>
+     <path id="figure-f51101d47c76-3-mc02f2bc698" d="M 0 3 L 0 -3 " stroke="#643b12"></path>
+    </defs>
+    <g clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)">
+     <use href="#figure-f51101d47c76-3-mc02f2bc698" x="150.146719" y="92.179125" fill="#643b12" stroke="#643b12"></use>
+     <use href="#figure-f51101d47c76-3-mc02f2bc698" x="161.581219" y="92.179125" fill="#643b12" stroke="#643b12"></use>
+    </g>
+   </g>
+   <g id="figure-f51101d47c76-3-line2d_11">
+    <path d="M 150.146719 124.403625 L 173.015719 124.403625 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="none" stroke="#643b12" stroke-width="1.4" stroke-linecap="square"></path>
+    <g clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)">
+     <use href="#figure-f51101d47c76-3-mc02f2bc698" x="150.146719" y="124.403625" fill="#643b12" stroke="#643b12"></use>
+     <use href="#figure-f51101d47c76-3-mc02f2bc698" x="173.015719" y="124.403625" fill="#643b12" stroke="#643b12"></use>
+    </g>
+   </g>
+   <g id="figure-f51101d47c76-3-patch_9">
+    <path d="M 57.891094 173.52 L 57.891094 7.2 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-patch_10">
+    <path d="M 204.720469 173.52 L 204.720469 7.2 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-patch_11">
+    <path d="M 57.891094 173.52 L 204.720469 173.52 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-patch_12">
+    <path d="M 57.891094 7.2 L 204.720469 7.2 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-text_12">
+    <g id="figure-f51101d47c76-3-patch_13">
+     <path d="M 163.179969 97.929125 L 187.328406 97.929125 L 187.328406 86.429125 L 163.179969 86.429125 z " fill="#ffffff"></path>
+    </g>
+    <text font-size="10px" font-family="'MiSans'" text-anchor="start" fill="#643b12" x="164.179969" y="94.6885" transform="rotate(-0 164.179969 94.6885)">w_gr</text>
+   </g>
+   <g id="figure-f51101d47c76-3-text_13">
+    <g id="figure-f51101d47c76-3-patch_14">
+     <path d="M 174.614469 130.153625 L 196.783219 130.153625 L 196.783219 118.653625 L 174.614469 118.653625 z " fill="#ffffff"></path>
+    </g>
+    <text font-size="10px" font-family="'MiSans'" text-anchor="start" fill="#643b12" x="175.614469" y="126.913" transform="rotate(-0 175.614469 126.913)">p_gr</text>
+   </g>
+   <g id="figure-f51101d47c76-3-line2d_12">
+    <path d="M 57.891094 31.238438 L 204.720469 31.238438 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-line2d_13">
+    <path d="M 57.891094 31.238438 L 204.720469 31.238438 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="none" stroke-dasharray="9.25,4" stroke-dashoffset="0" stroke="#822477" stroke-width="2.5"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-patch_15">
+    <path d="M 91.527034 25.462728 Q 90.196661 27.511582 89.596933 28.435199 " fill="none" stroke="#853515" stroke-width="1.2" stroke-linecap="round"></path>
+    <path d="M 93.838276 25.94301 L 89.596933 28.435199 L 90.147987 23.546811 " fill="none" stroke="#853515" stroke-width="1.2" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-text_14">
+    <g id="figure-f51101d47c76-3-patch_16">
+     <path d="M 64.147344 23.783875 L 129.872344 23.783875 L 129.872344 10.253875 L 64.147344 10.253875 z " fill="#ffffff"></path>
+    </g>
+    <text font-size="11px" font-family="'MiSans'" text-anchor="start" fill="#853515" x="65.687344" y="19.933875" transform="rotate(-0 65.687344 19.933875)">flux_monitor</text>
+   </g>
+   <g id="figure-f51101d47c76-3-patch_17">
+    <path d="M 131.603559 54.227046 Q 118.394561 48.183349 106.405567 42.697856 " fill="none" stroke="#853515" stroke-width="1.2" stroke-linecap="round"></path>
+    <path d="M 109.491312 46.529067 L 106.405567 42.697856 L 111.321982 42.527987 " fill="none" stroke="#853515" stroke-width="1.2" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-text_15">
+    <g id="figure-f51101d47c76-3-patch_18">
+     <path d="M 108.326094 68.896938 L 188.758438 68.896938 L 188.758438 55.057563 L 108.326094 55.057563 z " fill="#ffffff"></path>
+    </g>
+    <text font-size="11px" font-family="'MiSans'" text-anchor="start" fill="#853515" x="109.866094" y="64.89225" transform="rotate(-0 109.866094 64.89225)">gaussian_beam</text>
+   </g>
+   <g id="figure-f51101d47c76-3-patch_19">
+    <path d="M 219.416232 43.568733 Q 218.956572 46.839386 218.496911 50.110039 L 220.972582 50.457972 Q 217.979175 55.590247 214.985769 60.722521 Q 213.522969 54.963968 212.060169 49.205414 L 214.535839 49.553347 Q 214.995499 46.282694 215.45516 43.012041 L 219.416232 43.568733 z " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="#00643c" opacity="0.8" stroke="#00643c" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-patch_20">
+    <path d="M 47.496094 206.41275 L 47.496094 -12.641616 L 1.071822 -12.641616 L 1.071822 206.41275 L 47.496094 206.41275 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="url(#figure-f51101d47c76-3-h688bd41c64)" opacity="0.7" stroke="#808080" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-patch_21">
+    <path d="M 631.861616 206.41275 L 631.861616 -12.641616 L 585.437344 -12.641616 L 585.437344 206.41275 L 631.861616 206.41275 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="url(#figure-f51101d47c76-3-h688bd41c64)" opacity="0.7" stroke="#808080" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-patch_22">
+    <path d="M 631.861616 206.41275 L 631.861616 199.5075 L 1.071822 199.5075 L 1.071822 206.41275 L 631.861616 206.41275 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="url(#figure-f51101d47c76-3-h688bd41c64)" opacity="0.7" stroke="#808080" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-f51101d47c76-3-patch_23">
+    <path d="M 631.861616 11.098125 L 631.861616 -12.641616 L 1.071822 -12.641616 L 1.071822 11.098125 L 631.861616 11.098125 " clip-path="url(#figure-f51101d47c76-3-p33af5c09f0)" fill="url(#figure-f51101d47c76-3-h688bd41c64)" opacity="0.7" stroke="#808080" stroke-linejoin="miter"></path>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="figure-f51101d47c76-3-p33af5c09f0">
+   <rect x="57.891094" y="7.2" width="146.829375" height="166.32"></rect>
+  </clipPath>
+ </defs>
+ <defs>
+  <pattern id="figure-f51101d47c76-3-h688bd41c64" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="#808080"></rect>
+   <path d="M -36 36 L 36 -36 M -24 48 L 48 -24 M -12 60 L 60 -12 M 0 72 L 72 0 M 12 84 L 84 12 M 24 96 L 96 24 M 36 108 L 108 36 M -36 36 L 36 108 M -24 24 L 48 96 M -12 12 L 60 84 M 0 0 L 72 72 M 12 -12 L 84 60 M 24 -24 L 96 48 M 36 -36 L 108 36 " fill="#808080" stroke="#808080" stroke-width="1.0" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="0.7"></path>
+  </pattern>
+ </defs>
+</svg><figcaption><span class="fig-tag">图 3</span>单独建模的硅反射光栅。槽宽和周期取 0.44 μm 与 0.88 μm。紫色虚线是反射通量监视器 flux_monitor（z = 1.925 μm），下方绿色实线是光源 gaussian_beam。</figcaption></figure>
+<p>最优是 w_gr = 0.44 μm、p_gr = 0.88 μm，反射率 <strong>96.4%</strong>。次优的 0.46/0.88 与 0.38/0.85 也都在 95.9% 附近——这组参数周围是一片高原，不是一根针尖，工艺上比单点最优好办。</p>
+<h2>第三步：层间距决定相干叠加</h2>
+<p>第三步把两层放进同一个模型，扫 SiN 底面到硅齿底面的距离 z_gr，从 1.0 到 2.0 μm 共 21 点。结果在 −1.37 dB 和 −20.9 dB 之间来回摆：z_gr = 1.10 μm 是峰，1.40 μm 掉进谷底，1.65 μm 又回到 −1.44 dB。峰与次峰相隔 0.55 μm，正好是往返相位走完一个 2π 所需的距离。</p>
+<figure><svg stroke-linejoin="round" stroke-linecap="butt" width="211.920469pt" height="213.72pt" viewBox="0 0 211.920469 213.72" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 4：两层光栅叠合后的局部剖面。固定两排齿形，扫描两层底面的垂直距离，图中取 1.10 μm。" font-family="MiSans, sans-serif">
+
+ <defs>
+
+ </defs>
+ <g id="figure-6ada36d4ef28-4-figure_1">
+  <g id="figure-6ada36d4ef28-4-patch_1">
+   <path d="M 0 213.72 L 211.920469 213.72 L 211.920469 0 L 0 0 z " fill="#ffffff"></path>
+  </g>
+  <g id="figure-6ada36d4ef28-4-axes_1">
+   <g id="figure-6ada36d4ef28-4-patch_2">
+    <path d="M 57.891094 173.52 L 204.720469 173.52 L 204.720469 7.2 L 57.891094 7.2 z " fill="#ffffff"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-PathCollection_1">
+    <path d="M 567.023344 51.37875 L 567.023344 209.0115 L 1.461094 209.0115 L 1.461094 51.37875 L 567.023344 51.37875 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#689dbc"></path>
+    <path d="M 115.843219 81.264375 L 115.843219 70.869375 L 99.730969 70.869375 L 99.730969 81.264375 L 115.843219 81.264375 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#d0698e"></path>
+    <path d="M 143.909719 81.264375 L 143.909719 70.869375 L 127.797469 70.869375 L 127.797469 81.264375 L 143.909719 81.264375 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#d0698e"></path>
+    <path d="M 171.976219 81.264375 L 171.976219 70.869375 L 155.863969 70.869375 L 155.863969 81.264375 L 171.976219 81.264375 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#d0698e"></path>
+    <path d="M 200.042719 81.264375 L 200.042719 70.869375 L 183.930469 70.869375 L 183.930469 81.264375 L 200.042719 81.264375 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#d0698e"></path>
+    <path d="M 228.109219 81.264375 L 228.109219 70.869375 L 211.996969 70.869375 L 211.996969 81.264375 L 228.109219 81.264375 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#d0698e"></path>
+    <path d="M 256.175719 81.264375 L 256.175719 70.869375 L 240.063469 70.869375 L 240.063469 81.264375 L 256.175719 81.264375 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#d0698e"></path>
+    <path d="M 284.242219 81.264375 L 284.242219 70.869375 L 268.129969 70.869375 L 268.129969 81.264375 L 284.242219 81.264375 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#d0698e"></path>
+    <path d="M 312.308719 81.264375 L 312.308719 70.869375 L 296.196469 70.869375 L 296.196469 81.264375 L 312.308719 81.264375 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#d0698e"></path>
+    <path d="M 340.375219 81.264375 L 340.375219 70.869375 L 324.262969 70.869375 L 324.262969 81.264375 L 340.375219 81.264375 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#d0698e"></path>
+    <path d="M 368.441719 81.264375 L 368.441719 70.869375 L 352.329469 70.869375 L 352.329469 81.264375 L 368.441719 81.264375 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#d0698e"></path>
+    <path d="M 396.508219 81.264375 L 396.508219 70.869375 L 380.395969 70.869375 L 380.395969 81.264375 L 396.508219 81.264375 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#d0698e"></path>
+    <path d="M 424.574719 81.264375 L 424.574719 70.869375 L 408.462469 70.869375 L 408.462469 81.264375 L 424.574719 81.264375 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#d0698e"></path>
+    <path d="M 452.641219 81.264375 L 452.641219 70.869375 L 436.528969 70.869375 L 436.528969 81.264375 L 452.641219 81.264375 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#d0698e"></path>
+    <path d="M 480.707719 81.264375 L 480.707719 70.869375 L 464.595469 70.869375 L 464.595469 81.264375 L 480.707719 81.264375 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#d0698e"></path>
+    <path d="M 58.670719 109.850625 L 58.670719 104.133375 L 47.236219 104.133375 L 47.236219 109.850625 L 58.670719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 81.539719 109.850625 L 81.539719 104.133375 L 70.105219 104.133375 L 70.105219 109.850625 L 81.539719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 104.408719 109.850625 L 104.408719 104.133375 L 92.974219 104.133375 L 92.974219 109.850625 L 104.408719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 127.277719 109.850625 L 127.277719 104.133375 L 115.843219 104.133375 L 115.843219 109.850625 L 127.277719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 150.146719 109.850625 L 150.146719 104.133375 L 138.712219 104.133375 L 138.712219 109.850625 L 150.146719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 173.015719 109.850625 L 173.015719 104.133375 L 161.581219 104.133375 L 161.581219 109.850625 L 173.015719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 195.884719 109.850625 L 195.884719 104.133375 L 184.450219 104.133375 L 184.450219 109.850625 L 195.884719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 218.753719 109.850625 L 218.753719 104.133375 L 207.319219 104.133375 L 207.319219 109.850625 L 218.753719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 241.622719 109.850625 L 241.622719 104.133375 L 230.188219 104.133375 L 230.188219 109.850625 L 241.622719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 264.491719 109.850625 L 264.491719 104.133375 L 253.057219 104.133375 L 253.057219 109.850625 L 264.491719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 287.360719 109.850625 L 287.360719 104.133375 L 275.926219 104.133375 L 275.926219 109.850625 L 287.360719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 310.229719 109.850625 L 310.229719 104.133375 L 298.795219 104.133375 L 298.795219 109.850625 L 310.229719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 333.098719 109.850625 L 333.098719 104.133375 L 321.664219 104.133375 L 321.664219 109.850625 L 333.098719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 355.967719 109.850625 L 355.967719 104.133375 L 344.533219 104.133375 L 344.533219 109.850625 L 355.967719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 378.836719 109.850625 L 378.836719 104.133375 L 367.402219 104.133375 L 367.402219 109.850625 L 378.836719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 401.705719 109.850625 L 401.705719 104.133375 L 390.271219 104.133375 L 390.271219 109.850625 L 401.705719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 424.574719 109.850625 L 424.574719 104.133375 L 413.140219 104.133375 L 413.140219 109.850625 L 424.574719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 447.443719 109.850625 L 447.443719 104.133375 L 436.009219 104.133375 L 436.009219 109.850625 L 447.443719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 470.312719 109.850625 L 470.312719 104.133375 L 458.878219 104.133375 L 458.878219 109.850625 L 470.312719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 493.181719 109.850625 L 493.181719 104.133375 L 481.747219 104.133375 L 481.747219 109.850625 L 493.181719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 516.050719 109.850625 L 516.050719 104.133375 L 504.616219 104.133375 L 504.616219 109.850625 L 516.050719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 538.919719 109.850625 L 538.919719 104.133375 L 527.485219 104.133375 L 527.485219 109.850625 L 538.919719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 561.788719 109.850625 L 561.788719 104.133375 L 550.354219 104.133375 L 550.354219 109.850625 L 561.788719 109.850625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+    <path d="M 87.776719 70.869375 L 87.776719 81.264375 L 1.461094 81.264375 L 1.461094 70.869375 L 87.776719 70.869375 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#d0698e"></path>
+    <path d="M 567.023344 161.825625 L 567.023344 209.0115 L 1.461094 209.0115 L 1.461094 161.825625 L 567.023344 161.825625 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#5e6ead"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_3">
+    <path d="M 487.984219 41.308594 L 487.984219 41.308594 L -52.555781 41.308594 L -52.555781 41.308594 L 487.984219 41.308594 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#32cd32" opacity="0.4" stroke="#32cd32" stroke-width="3" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_4">
+    <path d="M 67.636406 102.054375 L 67.636406 50.079375 L 67.636406 50.079375 L 67.636406 102.054375 L 67.636406 102.054375 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#ffa500" opacity="0.4" stroke="#ffa500" stroke-width="3" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_5">
+    <path d="M -1 209.0115 L 1.461094 209.0115 L 1.461094 -1 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="none" opacity="0"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_6">
+    <path clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="none" opacity="0"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_7">
+    <path d="M 212.920469 209.0115 L 1.461094 209.0115 L 1.461094 214.72 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="none" opacity="0"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_8">
+    <path clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="none" opacity="0"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-matplotlib.axis_1">
+    <g id="figure-6ada36d4ef28-4-xtick_1">
+     <g id="figure-6ada36d4ef28-4-line2d_1">
+      <defs>
+       <path id="figure-6ada36d4ef28-4-mb4837c9636" d="M 0 0 L 0 3.5 " stroke="#000000" stroke-width="0.8"></path>
+      </defs>
+      <g>
+       <use href="#figure-6ada36d4ef28-4-mb4837c9636" x="87.776719" y="173.52" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-6ada36d4ef28-4-text_1">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="87.776719" y="188.66" transform="rotate(-0 87.776719 188.66)">0.00</text>
+     </g>
+    </g>
+    <g id="figure-6ada36d4ef28-4-xtick_2">
+     <g id="figure-6ada36d4ef28-4-line2d_2">
+      <g>
+       <use href="#figure-6ada36d4ef28-4-mb4837c9636" x="139.751719" y="173.52" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-6ada36d4ef28-4-text_2">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="139.751719" y="188.66" transform="rotate(-0 139.751719 188.66)">2.00</text>
+     </g>
+    </g>
+    <g id="figure-6ada36d4ef28-4-xtick_3">
+     <g id="figure-6ada36d4ef28-4-line2d_3">
+      <g>
+       <use href="#figure-6ada36d4ef28-4-mb4837c9636" x="191.726719" y="173.52" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-6ada36d4ef28-4-text_3">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="191.726719" y="188.66" transform="rotate(-0 191.726719 188.66)">4.00</text>
+     </g>
+    </g>
+    <g id="figure-6ada36d4ef28-4-text_4">
+     <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="131.305781" y="204.21" transform="rotate(-0 131.305781 204.21)">x（μm）</text>
+    </g>
+   </g>
+   <g id="figure-6ada36d4ef28-4-matplotlib.axis_2">
+    <g id="figure-6ada36d4ef28-4-ytick_1">
+     <g id="figure-6ada36d4ef28-4-line2d_4">
+      <defs>
+       <path id="figure-6ada36d4ef28-4-mc8794fdf47" d="M 0 0 L -3.5 0 " stroke="#000000" stroke-width="0.8"></path>
+      </defs>
+      <g>
+       <use href="#figure-6ada36d4ef28-4-mc8794fdf47" x="57.891094" y="159.226875" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-6ada36d4ef28-4-text_5">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="50.891094" y="163.296875" transform="rotate(-0 50.891094 163.296875)">-3.00</text>
+     </g>
+    </g>
+    <g id="figure-6ada36d4ef28-4-ytick_2">
+     <g id="figure-6ada36d4ef28-4-line2d_5">
+      <g>
+       <use href="#figure-6ada36d4ef28-4-mc8794fdf47" x="57.891094" y="133.239375" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-6ada36d4ef28-4-text_6">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="50.891094" y="137.309375" transform="rotate(-0 50.891094 137.309375)">-2.00</text>
+     </g>
+    </g>
+    <g id="figure-6ada36d4ef28-4-ytick_3">
+     <g id="figure-6ada36d4ef28-4-line2d_6">
+      <g>
+       <use href="#figure-6ada36d4ef28-4-mc8794fdf47" x="57.891094" y="107.251875" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-6ada36d4ef28-4-text_7">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="50.891094" y="111.321875" transform="rotate(-0 50.891094 111.321875)">-1.00</text>
+     </g>
+    </g>
+    <g id="figure-6ada36d4ef28-4-ytick_4">
+     <g id="figure-6ada36d4ef28-4-line2d_7">
+      <g>
+       <use href="#figure-6ada36d4ef28-4-mc8794fdf47" x="57.891094" y="81.264375" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-6ada36d4ef28-4-text_8">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="50.891094" y="85.334375" transform="rotate(-0 50.891094 85.334375)">0.00</text>
+     </g>
+    </g>
+    <g id="figure-6ada36d4ef28-4-ytick_5">
+     <g id="figure-6ada36d4ef28-4-line2d_8">
+      <g>
+       <use href="#figure-6ada36d4ef28-4-mc8794fdf47" x="57.891094" y="55.276875" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-6ada36d4ef28-4-text_9">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="50.891094" y="59.346875" transform="rotate(-0 50.891094 59.346875)">1.00</text>
+     </g>
+    </g>
+    <g id="figure-6ada36d4ef28-4-ytick_6">
+     <g id="figure-6ada36d4ef28-4-line2d_9">
+      <g>
+       <use href="#figure-6ada36d4ef28-4-mc8794fdf47" x="57.891094" y="29.289375" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-6ada36d4ef28-4-text_10">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="50.891094" y="33.359375" transform="rotate(-0 50.891094 33.359375)">2.00</text>
+     </g>
+    </g>
+    <g id="figure-6ada36d4ef28-4-text_11">
+     <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="16.44" y="90.36" transform="rotate(-90 16.44 90.36)">z（μm）</text>
+    </g>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_9">
+    <path d="M 57.891094 173.52 L 57.891094 7.2 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_10">
+    <path d="M 204.720469 173.52 L 204.720469 7.2 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_11">
+    <path d="M 57.891094 173.52 L 204.720469 173.52 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_12">
+    <path d="M 57.891094 7.2 L 204.720469 7.2 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_13">
+    <path d="M 182.631094 84.381911 Q 182.631094 95.556029 182.631094 106.730147 " fill="none" stroke="#853515" stroke-linecap="round"></path>
+    <path d="M 180.431094 88.781911 L 182.631094 84.381911 L 184.831094 88.781911 " fill="none" stroke="#853515" stroke-linecap="round"></path>
+    <path d="M 184.831094 102.330147 L 182.631094 106.730147 L 180.431094 102.330147 " fill="none" stroke="#853515" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-text_12">
+    <text font-size="10px" font-family="'MiSans'" text-anchor="start" fill="#853515" x="145.468969" y="96.337125" transform="rotate(-0 145.468969 96.337125)">z_gr</text>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_14">
+    <path d="M 110.54919 59.17917 Q 121.814734 69.543742 132.092934 78.999934 " fill="none" stroke="#853515" stroke-width="1.2" stroke-linecap="round"></path>
+    <path d="M 130.344422 74.401814 L 132.092934 78.999934 L 127.365331 77.639872 " fill="none" stroke="#853515" stroke-width="1.2" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-text_13">
+    <g id="figure-6ada36d4ef28-4-patch_15">
+     <path d="M 87.536094 57.8275 L 115.917812 57.8275 L 115.917812 44.2975 L 87.536094 44.2975 z " fill="#ffffff"></path>
+    </g>
+    <text font-size="11px" font-family="'MiSans'" text-anchor="start" fill="#853515" x="89.076094" y="53.9775" transform="rotate(-0 89.076094 53.9775)">z = 0</text>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_16">
+    <path d="M 120.123486 132.137598 Q 121.963262 121.9776 123.563981 113.137774 " fill="none" stroke="#853515" stroke-width="1.2" stroke-linecap="round"></path>
+    <path d="M 120.615183 117.075361 L 123.563981 113.137774 L 124.944772 117.859364 " fill="none" stroke="#853515" stroke-width="1.2" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-text_14">
+    <g id="figure-6ada36d4ef28-4-patch_17">
+     <path d="M 94.032969 147.639062 L 143.05 147.639062 L 143.05 134.109062 L 94.032969 134.109062 z " fill="#ffffff"></path>
+    </g>
+    <text font-size="11px" font-family="'MiSans'" text-anchor="start" fill="#853515" x="95.572969" y="143.634375" transform="rotate(-0 95.572969 143.634375)">z = −z_gr</text>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_18">
+    <path d="M 219.416232 43.568733 Q 218.956572 46.839386 218.496911 50.110039 L 220.972582 50.457972 Q 217.979175 55.590247 214.985769 60.722521 Q 213.522969 54.963968 212.060169 49.205414 L 214.535839 49.553347 Q 214.995499 46.282694 215.45516 43.012041 L 219.416232 43.568733 z " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#00643c" opacity="0.8" stroke="#00643c" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_19">
+    <path d="M 69.637676 74.066875 Q 72.940471 74.066875 76.243267 74.066875 L 76.243267 71.566875 Q 81.742196 73.816875 87.241125 76.066875 Q 81.742196 78.316875 76.243267 80.566875 L 76.243267 78.066875 Q 72.940471 78.066875 69.637676 78.066875 L 69.637676 74.066875 z " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#fc7a4c" opacity="0.8" stroke="#fc7a4c" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_20">
+    <path d="M 65.635137 78.066875 Q 62.332341 78.066875 59.029545 78.066875 L 59.029545 80.566875 Q 53.530616 78.316875 48.031687 76.066875 Q 53.530616 73.816875 59.029545 71.566875 L 59.029545 74.066875 Q 62.332341 74.066875 65.635137 74.066875 L 65.635137 78.066875 z " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="#fc7a4c" opacity="0.8" stroke="#fc7a4c" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_21">
+    <path d="M 47.496094 209.0115 L 47.496094 -12.641616 L 1.461094 -12.641616 L 1.461094 209.0115 L 47.496094 209.0115 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="url(#figure-6ada36d4ef28-4-h0ec67711f8)" opacity="0.7" stroke="#808080" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_22">
+    <path d="M 567.023344 209.0115 L 567.023344 -12.641616 L 520.988344 -12.641616 L 520.988344 209.0115 L 567.023344 209.0115 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="url(#figure-6ada36d4ef28-4-h0ec67711f8)" opacity="0.7" stroke="#808080" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_23">
+    <path d="M 567.023344 209.0115 L 567.023344 202.10625 L 1.461094 202.10625 L 1.461094 209.0115 L 567.023344 209.0115 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="url(#figure-6ada36d4ef28-4-h0ec67711f8)" opacity="0.7" stroke="#808080" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-6ada36d4ef28-4-patch_24">
+    <path d="M 567.023344 11.098125 L 567.023344 -12.641616 L 1.461094 -12.641616 L 1.461094 11.098125 L 567.023344 11.098125 " clip-path="url(#figure-6ada36d4ef28-4-pd71c50ff6b)" fill="url(#figure-6ada36d4ef28-4-h0ec67711f8)" opacity="0.7" stroke="#808080" stroke-linejoin="miter"></path>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="figure-6ada36d4ef28-4-pd71c50ff6b">
+   <rect x="57.891094" y="7.2" width="146.829375" height="166.32"></rect>
+  </clipPath>
+ </defs>
+ <defs>
+  <pattern id="figure-6ada36d4ef28-4-h0ec67711f8" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="#808080"></rect>
+   <path d="M -36 36 L 36 -36 M -24 48 L 48 -24 M -12 60 L 60 -12 M 0 72 L 72 0 M 12 84 L 84 12 M 24 96 L 96 24 M 36 108 L 108 36 M -36 36 L 36 108 M -24 24 L 48 96 M -12 12 L 60 84 M 0 0 L 72 72 M 12 -12 L 84 60 M 24 -24 L 96 48 M 36 -36 L 108 36 " fill="#808080" stroke="#808080" stroke-width="1.0" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="0.7"></path>
+  </pattern>
+ </defs>
+</svg><figcaption><span class="fig-tag">图 4</span>两层光栅叠合后的局部剖面。固定两排齿形，扫描两层底面的垂直距离，图中取 1.10 μm。</figcaption></figure>
+<figure><svg stroke-linejoin="round" stroke-linecap="butt" width="378.473734pt" height="225.155219pt" viewBox="0 0 378.473734 225.155219" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 5：层间距扫描的 21 个点。横轴是硅光栅到 SiN 层的距离，纵轴是耦合效率；三个圈分别标出 1.10 μm 的峰、1.40 μm 的谷和 1.65 μm 的次峰。数据取自案例的扫描结果。" font-family="MiSans, sans-serif">
+
+ <defs>
+
+ </defs>
+ <g id="figure-d139306d8d3f-5-figure_1">
+  <g id="figure-d139306d8d3f-5-patch_1">
+   <path d="M 0 225.155219 L 378.473734 225.155219 L 378.473734 0 L 0 0 z " fill="#ffffff"></path>
+  </g>
+  <g id="figure-d139306d8d3f-5-axes_1">
+   <g id="figure-d139306d8d3f-5-patch_2">
+    <path d="M 57.4085 152.811219 L 355.122692 152.811219 L 355.122692 27.961719 L 57.4085 27.961719 z " fill="#ffffff"></path>
+   </g>
+   <g id="figure-d139306d8d3f-5-matplotlib.axis_1">
+    <g id="figure-d139306d8d3f-5-xtick_1">
+     <g id="figure-d139306d8d3f-5-line2d_1">
+      <path d="M 63.133773 152.811219 L 63.133773 27.961719 " clip-path="url(#figure-d139306d8d3f-5-p4b2cbce18d)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-d139306d8d3f-5-line2d_2">
+      <defs>
+       <path id="figure-d139306d8d3f-5-m30adf9f697" d="M 0 0 L 0 3.5 " stroke="#4a6076" stroke-width="0.8"></path>
+      </defs>
+      <g>
+       <use href="#figure-d139306d8d3f-5-m30adf9f697" x="63.133773" y="152.811219" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-d139306d8d3f-5-text_1">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="middle" fill="#4a6076" x="63.133773" y="168.395219" transform="rotate(-0 63.133773 168.395219)">1.0</text>
+     </g>
+    </g>
+    <g id="figure-d139306d8d3f-5-xtick_2">
+     <g id="figure-d139306d8d3f-5-line2d_3">
+      <path d="M 120.386502 152.811219 L 120.386502 27.961719 " clip-path="url(#figure-d139306d8d3f-5-p4b2cbce18d)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-d139306d8d3f-5-line2d_4">
+      <g>
+       <use href="#figure-d139306d8d3f-5-m30adf9f697" x="120.386502" y="152.811219" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-d139306d8d3f-5-text_2">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="middle" fill="#4a6076" x="120.386502" y="168.395219" transform="rotate(-0 120.386502 168.395219)">1.2</text>
+     </g>
+    </g>
+    <g id="figure-d139306d8d3f-5-xtick_3">
+     <g id="figure-d139306d8d3f-5-line2d_5">
+      <path d="M 177.639232 152.811219 L 177.639232 27.961719 " clip-path="url(#figure-d139306d8d3f-5-p4b2cbce18d)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-d139306d8d3f-5-line2d_6">
+      <g>
+       <use href="#figure-d139306d8d3f-5-m30adf9f697" x="177.639232" y="152.811219" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-d139306d8d3f-5-text_3">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="middle" fill="#4a6076" x="177.639232" y="168.395219" transform="rotate(-0 177.639232 168.395219)">1.4</text>
+     </g>
+    </g>
+    <g id="figure-d139306d8d3f-5-xtick_4">
+     <g id="figure-d139306d8d3f-5-line2d_7">
+      <path d="M 234.891961 152.811219 L 234.891961 27.961719 " clip-path="url(#figure-d139306d8d3f-5-p4b2cbce18d)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-d139306d8d3f-5-line2d_8">
+      <g>
+       <use href="#figure-d139306d8d3f-5-m30adf9f697" x="234.891961" y="152.811219" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-d139306d8d3f-5-text_4">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="middle" fill="#4a6076" x="234.891961" y="168.395219" transform="rotate(-0 234.891961 168.395219)">1.6</text>
+     </g>
+    </g>
+    <g id="figure-d139306d8d3f-5-xtick_5">
+     <g id="figure-d139306d8d3f-5-line2d_9">
+      <path d="M 292.14469 152.811219 L 292.14469 27.961719 " clip-path="url(#figure-d139306d8d3f-5-p4b2cbce18d)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-d139306d8d3f-5-line2d_10">
+      <g>
+       <use href="#figure-d139306d8d3f-5-m30adf9f697" x="292.14469" y="152.811219" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-d139306d8d3f-5-text_5">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="middle" fill="#4a6076" x="292.14469" y="168.395219" transform="rotate(-0 292.14469 168.395219)">1.8</text>
+     </g>
+    </g>
+    <g id="figure-d139306d8d3f-5-xtick_6">
+     <g id="figure-d139306d8d3f-5-line2d_11">
+      <path d="M 349.397419 152.811219 L 349.397419 27.961719 " clip-path="url(#figure-d139306d8d3f-5-p4b2cbce18d)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-d139306d8d3f-5-line2d_12">
+      <g>
+       <use href="#figure-d139306d8d3f-5-m30adf9f697" x="349.397419" y="152.811219" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-d139306d8d3f-5-text_6">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="middle" fill="#4a6076" x="349.397419" y="168.395219" transform="rotate(-0 349.397419 168.395219)">2.0</text>
+     </g>
+    </g>
+    <g id="figure-d139306d8d3f-5-text_7">
+     
+     <g fill="#12263a" transform="translate(159.575596 184.691219)">
+      <text>
+       <tspan x="0" y="-0.8125" font-weight="330" font-size="11.6px" font-family="'MiSans'" fill="#12263a">层</tspan>
+       <tspan x="11.59375" y="-0.8125" font-weight="330" font-size="11.6px" font-family="'MiSans'" fill="#12263a">间</tspan>
+       <tspan x="23.1875" y="-0.8125" font-weight="330" font-size="11.6px" font-family="'MiSans'" fill="#12263a">距</tspan>
+       <tspan x="34.78125" y="-0.8125" font-weight="330" font-size="11.6px" font-family="'MiSans'" fill="#12263a"> </tspan>
+       <tspan x="53.084546" y="-0.8125" font-weight="330" font-size="11.6px" font-family="'MiSans'" fill="#12263a">（</tspan>
+       <tspan x="64.678296" y="-0.8125" font-weight="330" font-size="11.6px" font-family="'MiSans'" fill="#12263a">μ</tspan>
+       <tspan x="71.460645" y="-0.8125" font-weight="330" font-size="11.6px" font-family="'MiSans'" fill="#12263a">m</tspan>
+       <tspan x="81.686337" y="-0.8125" font-weight="330" font-size="11.6px" font-family="'MiSans'" fill="#12263a">）</tspan>
+       <tspan x="38.143433" y="-0.8125" font-style="oblique" font-size="11.6px" font-family="'DejaVu Sans'" fill="#12263a">z</tspan>
+       <tspan x="44.245422" y="1.15625" font-style="oblique" font-size="8.12px" font-family="'DejaVu Sans'" fill="#12263a">g</tspan>
+       <tspan x="49.410828" y="1.15625" font-style="oblique" font-size="8.12px" font-family="'DejaVu Sans'" fill="#12263a">r</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="figure-d139306d8d3f-5-matplotlib.axis_2">
+    <g id="figure-d139306d8d3f-5-ytick_1">
+     <g id="figure-d139306d8d3f-5-line2d_13">
+      <path d="M 57.4085 36.250482 L 355.122692 36.250482 " clip-path="url(#figure-d139306d8d3f-5-p4b2cbce18d)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-d139306d8d3f-5-line2d_14">
+      <defs>
+       <path id="figure-d139306d8d3f-5-m0b531701aa" d="M 0 0 L -3.5 0 " stroke="#4a6076" stroke-width="0.8"></path>
+      </defs>
+      <g>
+       <use href="#figure-d139306d8d3f-5-m0b531701aa" x="57.4085" y="36.250482" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-d139306d8d3f-5-text_8">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="end" fill="#4a6076" x="50.4085" y="40.542482" transform="rotate(-0 50.4085 40.542482)">0</text>
+     </g>
+    </g>
+    <g id="figure-d139306d8d3f-5-ytick_2">
+     <g id="figure-d139306d8d3f-5-line2d_15">
+      <path d="M 57.4085 62.152868 L 355.122692 62.152868 " clip-path="url(#figure-d139306d8d3f-5-p4b2cbce18d)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-d139306d8d3f-5-line2d_16">
+      <g>
+       <use href="#figure-d139306d8d3f-5-m0b531701aa" x="57.4085" y="62.152868" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-d139306d8d3f-5-text_9">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="end" fill="#4a6076" x="50.4085" y="66.444868" transform="rotate(-0 50.4085 66.444868)">-5</text>
+     </g>
+    </g>
+    <g id="figure-d139306d8d3f-5-ytick_3">
+     <g id="figure-d139306d8d3f-5-line2d_17">
+      <path d="M 57.4085 88.055254 L 355.122692 88.055254 " clip-path="url(#figure-d139306d8d3f-5-p4b2cbce18d)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-d139306d8d3f-5-line2d_18">
+      <g>
+       <use href="#figure-d139306d8d3f-5-m0b531701aa" x="57.4085" y="88.055254" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-d139306d8d3f-5-text_10">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="end" fill="#4a6076" x="50.4085" y="92.347254" transform="rotate(-0 50.4085 92.347254)">-10</text>
+     </g>
+    </g>
+    <g id="figure-d139306d8d3f-5-ytick_4">
+     <g id="figure-d139306d8d3f-5-line2d_19">
+      <path d="M 57.4085 113.95764 L 355.122692 113.95764 " clip-path="url(#figure-d139306d8d3f-5-p4b2cbce18d)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-d139306d8d3f-5-line2d_20">
+      <g>
+       <use href="#figure-d139306d8d3f-5-m0b531701aa" x="57.4085" y="113.95764" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-d139306d8d3f-5-text_11">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="end" fill="#4a6076" x="50.4085" y="118.24964" transform="rotate(-0 50.4085 118.24964)">-15</text>
+     </g>
+    </g>
+    <g id="figure-d139306d8d3f-5-ytick_5">
+     <g id="figure-d139306d8d3f-5-line2d_21">
+      <path d="M 57.4085 139.860026 L 355.122692 139.860026 " clip-path="url(#figure-d139306d8d3f-5-p4b2cbce18d)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-d139306d8d3f-5-line2d_22">
+      <g>
+       <use href="#figure-d139306d8d3f-5-m0b531701aa" x="57.4085" y="139.860026" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-d139306d8d3f-5-text_12">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="end" fill="#4a6076" x="50.4085" y="144.152026" transform="rotate(-0 50.4085 144.152026)">-20</text>
+     </g>
+    </g>
+    <g id="figure-d139306d8d3f-5-text_13">
+     <text font-size="11.6px" font-family="'MiSans'" text-anchor="middle" fill="#12263a" x="24.785375" y="90.386469" transform="rotate(-90 24.785375 90.386469)">耦合效率（dB）</text>
+    </g>
+   </g>
+   <g id="figure-d139306d8d3f-5-patch_3">
+    <path d="M 57.4085 152.811219 L 57.4085 27.961719 " fill="none" stroke="#c7d3de" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-d139306d8d3f-5-patch_4">
+    <path d="M 57.4085 152.811219 L 355.122692 152.811219 " fill="none" stroke="#c7d3de" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-d139306d8d3f-5-line2d_23">
+    <path d="M 63.133773 51.868113 L 77.446955 45.285602 L 91.760138 43.355004 L 106.07332 44.345662 L 120.386502 46.754485 L 134.699685 50.794895 L 149.012867 63.008978 L 163.326049 99.957431 L 177.639232 144.478297 L 191.952414 80.023732 L 206.265596 59.897112 L 220.578778 49.789768 L 234.891961 44.827783 L 249.205143 43.696755 L 263.518325 45.328046 L 277.831508 48.607065 L 292.14469 55.106751 L 306.457872 74.681013 L 320.771055 129.66796 L 335.084237 108.319038 L 349.397419 73.530533 " clip-path="url(#figure-d139306d8d3f-5-p4b2cbce18d)" fill="none" stroke="#1f6fd0" stroke-width="2.2" stroke-linecap="square"></path>
+    <defs>
+     <path id="figure-d139306d8d3f-5-m7e17d3392e" d="M 0 2.1 C 0.556927 2.1 1.091118 1.878731 1.484924 1.484924 C 1.878731 1.091118 2.1 0.556927 2.1 0 C 2.1 -0.556927 1.878731 -1.091118 1.484924 -1.484924 C 1.091118 -1.878731 0.556927 -2.1 0 -2.1 C -0.556927 -2.1 -1.091118 -1.878731 -1.484924 -1.484924 C -1.878731 -1.091118 -2.1 -0.556927 -2.1 0 C -2.1 0.556927 -1.878731 1.091118 -1.484924 1.484924 C -1.091118 1.878731 -0.556927 2.1 0 2.1 z " stroke="#1f6fd0" stroke-width="1.4"></path>
+    </defs>
+    <g clip-path="url(#figure-d139306d8d3f-5-p4b2cbce18d)">
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="63.133773" y="51.868113" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="77.446955" y="45.285602" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="91.760138" y="43.355004" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="106.07332" y="44.345662" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="120.386502" y="46.754485" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="134.699685" y="50.794895" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="149.012867" y="63.008978" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="163.326049" y="99.957431" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="177.639232" y="144.478297" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="191.952414" y="80.023732" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="206.265596" y="59.897112" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="220.578778" y="49.789768" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="234.891961" y="44.827783" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="249.205143" y="43.696755" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="263.518325" y="45.328046" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="277.831508" y="48.607065" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="292.14469" y="55.106751" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="306.457872" y="74.681013" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="320.771055" y="129.66796" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="335.084237" y="108.319038" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+     <use href="#figure-d139306d8d3f-5-m7e17d3392e" x="349.397419" y="73.530533" fill="#ffffff" stroke="#1f6fd0" stroke-width="1.4"></use>
+    </g>
+   </g>
+   <g id="figure-d139306d8d3f-5-text_14">
+    <text font-size="11px" font-family="'MiSans'" text-anchor="start" fill="#e8823c" x="197.677687" y="104.439495" transform="rotate(-0 197.677687 104.439495)">峰  z = 1.10：−1.37 dB</text>
+   </g>
+   <g id="figure-d139306d8d3f-5-text_15">
+    <text font-size="11px" font-family="'MiSans'" text-anchor="start" fill="#4a6076" x="197.677687" y="120.498974" transform="rotate(-0 197.677687 120.498974)">谷  z = 1.40：−20.9 dB</text>
+   </g>
+   <g id="figure-d139306d8d3f-5-text_16">
+    <text font-size="11px" font-family="'MiSans'" text-anchor="start" fill="#4a6076" x="197.677687" y="136.558453" transform="rotate(-0 197.677687 136.558453)">峰  z = 1.65：−1.44 dB</text>
+   </g>
+   <g id="figure-d139306d8d3f-5-text_17">
+    <text font-size="12.5px" font-family="'MiSans'" text-anchor="start" fill="#12263a" x="57.4085" y="17.961719" transform="rotate(-0 57.4085 17.961719)">层间距决定相干叠加：两处相邻峰相隔约 0.55 μm</text>
+   </g>
+   <g id="figure-d139306d8d3f-5-PathCollection_1">
+    <path d="M 91.760138 49.476641 C 93.384168 49.476641 94.941901 48.831407 96.090265 47.683043 C 97.238628 46.53468 97.883862 44.976947 97.883862 43.352916 C 97.883862 41.728886 97.238628 40.171153 96.090265 39.022789 C 94.941901 37.874426 93.384168 37.229192 91.760138 37.229192 C 90.136107 37.229192 88.578374 37.874426 87.430011 39.022789 C 86.281647 40.171153 85.636413 41.728886 85.636413 43.352916 C 85.636413 44.976947 86.281647 46.53468 87.430011 47.683043 C 88.578374 48.831407 90.136107 49.476641 91.760138 49.476641 L 91.760138 49.476641 z " clip-path="url(#figure-d139306d8d3f-5-p4b2cbce18d)" fill="none" stroke="#e8823c" stroke-width="1.6"></path>
+   </g>
+   <g id="figure-d139306d8d3f-5-PathCollection_2">
+    <path d="M 177.639232 150.176708 C 179.151122 150.176708 180.601293 149.576028 181.67036 148.50696 C 182.739428 147.437892 183.340109 145.987721 183.340109 144.475831 C 183.340109 142.963941 182.739428 141.51377 181.67036 140.444702 C 180.601293 139.375634 179.151122 138.774954 177.639232 138.774954 C 176.127341 138.774954 174.677171 139.375634 173.608103 140.444702 C 172.539035 141.51377 171.938354 142.963941 171.938354 144.475831 C 171.938354 145.987721 172.539035 147.437892 173.608103 148.50696 C 174.677171 149.576028 176.127341 150.176708 177.639232 150.176708 L 177.639232 150.176708 z " clip-path="url(#figure-d139306d8d3f-5-p4b2cbce18d)" fill="none" stroke="#4a6076" stroke-width="1.6"></path>
+   </g>
+   <g id="figure-d139306d8d3f-5-PathCollection_3">
+    <path d="M 249.205143 48.938872 C 250.59588 48.938872 251.929843 48.386327 252.913242 47.402927 C 253.896642 46.419528 254.449187 45.085565 254.449187 43.694828 C 254.449187 42.304091 253.896642 40.970128 252.913242 39.986729 C 251.929843 39.003329 250.59588 38.450784 249.205143 38.450784 C 247.814406 38.450784 246.480443 39.003329 245.497044 39.986729 C 244.513644 40.970128 243.961099 42.304091 243.961099 43.694828 C 243.961099 45.085565 244.513644 46.419528 245.497044 47.402927 C 246.480443 48.386327 247.814406 48.938872 249.205143 48.938872 L 249.205143 48.938872 z " clip-path="url(#figure-d139306d8d3f-5-p4b2cbce18d)" fill="none" stroke="#4a6076" stroke-width="1.6"></path>
+   </g>
+  </g>
+  <g id="figure-d139306d8d3f-5-text_18">
+   <text font-size="9.6px" font-family="'MiSans'" text-anchor="start" fill="#8a9bab" x="7.2" y="215.939219" transform="rotate(-0 7.2 215.939219)">21 点扫描，数据取自案例 notebook 的层间距优化结果</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="figure-d139306d8d3f-5-p4b2cbce18d">
+   <rect x="57.4085" y="27.961719" width="297.714192" height="124.8495"></rect>
+  </clipPath>
+ </defs>
+</svg><figcaption><span class="fig-tag">图 5</span>层间距扫描的 21 个点。横轴是硅光栅到 SiN 层的距离，纵轴是耦合效率；三个圈分别标出 1.10 μm 的峰、1.40 μm 的谷和 1.65 μm 的次峰。数据取自案例的扫描结果。</figcaption></figure>
+<p>这也是整套设计最脆的地方：间距偏半个周期，效率就从 −1.4 dB 掉到 −20.9 dB。案例只用 21 点、0.05 μm 的步长扫了这一维，没有做膜厚容差分析。真上工艺，得按自己的膜厚统计把工作点附近再扫细。</p>
+<p>把最优那组参数做一次光谱扫描，案例给出的峰值约 −1.5 dB（原文写作“~1.5 dB”）。这说明光靠扫描还差一点，剩下的交给逆向设计。</p>
+<h2>第四步：用伴随法补上最后一步</h2>
+<p>前三步确定了上下光栅的周期、槽宽和层间距。第四步以这个均匀双层设计为初值，固定下层反射光栅和层间距，只调整上层 14 个槽宽与 14 个齿宽。每一对宽度都从 0.46 μm 和 0.62 μm 开始，随后可以独立变化。目标函数取 1550 nm 单点的耦合效率（|a|²），用 Adam 迭代 80 步，学习率 0.005，每次更新后把尺寸钳在 0.1 μm 以上。</p>
+<figure><svg stroke-linejoin="round" stroke-linecap="butt" width="236.955094pt" height="219.264pt" viewBox="0 0 236.955094 219.264" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 6：伴随优化的起始几何。箭头标出第一个刻蚀槽和相邻 SiN 齿，初始宽度分别为 0.46 和 0.62 μm。14 对宽度可独立更新，下方硅反射齿固定。" font-family="MiSans, sans-serif">
+
+ <defs>
+
+ </defs>
+ <g id="figure-2edd752c4c00-6-figure_1">
+  <g id="figure-2edd752c4c00-6-patch_1">
+   <path d="M 0 219.264 L 236.955094 219.264 L 236.955094 0 L 0 0 z " fill="#ffffff"></path>
+  </g>
+  <g id="figure-2edd752c4c00-6-axes_1">
+   <g id="figure-2edd752c4c00-6-patch_2">
+    <path d="M 57.891094 179.064 L 229.755094 179.064 L 229.755094 7.2 L 57.891094 7.2 z " fill="#ffffff"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-PathCollection_1">
+    <path d="M 1272.201479 19.476 L 1272.201479 391.789543 L -118.357192 391.789543 L -118.357192 19.476 L 1272.201479 19.476 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#689dbc"></path>
+    <path d="M 151.802494 90.063 L 151.802494 65.511 L 113.746894 65.511 L 113.746894 90.063 L 151.802494 90.063 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#d0698e"></path>
+    <path d="M 218.092894 90.063 L 218.092894 65.511 L 180.037294 65.511 L 180.037294 90.063 L 218.092894 90.063 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#d0698e"></path>
+    <path d="M 284.383294 90.063 L 284.383294 65.511 L 246.327694 65.511 L 246.327694 90.063 L 284.383294 90.063 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#d0698e"></path>
+    <path d="M 350.673694 90.063 L 350.673694 65.511 L 312.618094 65.511 L 312.618094 90.063 L 350.673694 90.063 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#d0698e"></path>
+    <path d="M 416.964094 90.063 L 416.964094 65.511 L 378.908494 65.511 L 378.908494 90.063 L 416.964094 90.063 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#d0698e"></path>
+    <path d="M 483.254494 90.063 L 483.254494 65.511 L 445.198894 65.511 L 445.198894 90.063 L 483.254494 90.063 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#d0698e"></path>
+    <path d="M 549.544894 90.063 L 549.544894 65.511 L 511.489294 65.511 L 511.489294 90.063 L 549.544894 90.063 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#d0698e"></path>
+    <path d="M 615.835294 90.063 L 615.835294 65.511 L 577.779694 65.511 L 577.779694 90.063 L 615.835294 90.063 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#d0698e"></path>
+    <path d="M 682.125694 90.063 L 682.125694 65.511 L 644.070094 65.511 L 644.070094 90.063 L 682.125694 90.063 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#d0698e"></path>
+    <path d="M 748.416094 90.063 L 748.416094 65.511 L 710.360494 65.511 L 710.360494 90.063 L 748.416094 90.063 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#d0698e"></path>
+    <path d="M 814.706494 90.063 L 814.706494 65.511 L 776.650894 65.511 L 776.650894 90.063 L 814.706494 90.063 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#d0698e"></path>
+    <path d="M 880.996894 90.063 L 880.996894 65.511 L 842.941294 65.511 L 842.941294 90.063 L 880.996894 90.063 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#d0698e"></path>
+    <path d="M 947.287294 90.063 L 947.287294 65.511 L 909.231694 65.511 L 909.231694 90.063 L 947.287294 90.063 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#d0698e"></path>
+    <path d="M 1013.577694 90.063 L 1013.577694 65.511 L 975.522094 65.511 L 975.522094 90.063 L 1013.577694 90.063 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#d0698e"></path>
+    <path d="M 16.766494 157.581 L 16.766494 144.0774 L -10.240706 144.0774 L -10.240706 157.581 L 16.766494 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 70.780894 157.581 L 70.780894 144.0774 L 43.773694 144.0774 L 43.773694 157.581 L 70.780894 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 124.795294 157.581 L 124.795294 144.0774 L 97.788094 144.0774 L 97.788094 157.581 L 124.795294 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 178.809694 157.581 L 178.809694 144.0774 L 151.802494 144.0774 L 151.802494 157.581 L 178.809694 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 232.824094 157.581 L 232.824094 144.0774 L 205.816894 144.0774 L 205.816894 157.581 L 232.824094 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 286.838494 157.581 L 286.838494 144.0774 L 259.831294 144.0774 L 259.831294 157.581 L 286.838494 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 340.852894 157.581 L 340.852894 144.0774 L 313.845694 144.0774 L 313.845694 157.581 L 340.852894 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 394.867294 157.581 L 394.867294 144.0774 L 367.860094 144.0774 L 367.860094 157.581 L 394.867294 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 448.881694 157.581 L 448.881694 144.0774 L 421.874494 144.0774 L 421.874494 157.581 L 448.881694 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 502.896094 157.581 L 502.896094 144.0774 L 475.888894 144.0774 L 475.888894 157.581 L 502.896094 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 556.910494 157.581 L 556.910494 144.0774 L 529.903294 144.0774 L 529.903294 157.581 L 556.910494 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 610.924894 157.581 L 610.924894 144.0774 L 583.917694 144.0774 L 583.917694 157.581 L 610.924894 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 664.939294 157.581 L 664.939294 144.0774 L 637.932094 144.0774 L 637.932094 157.581 L 664.939294 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 718.953694 157.581 L 718.953694 144.0774 L 691.946494 144.0774 L 691.946494 157.581 L 718.953694 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 772.968094 157.581 L 772.968094 144.0774 L 745.960894 144.0774 L 745.960894 157.581 L 772.968094 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 826.982494 157.581 L 826.982494 144.0774 L 799.975294 144.0774 L 799.975294 157.581 L 826.982494 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 880.996894 157.581 L 880.996894 144.0774 L 853.989694 144.0774 L 853.989694 157.581 L 880.996894 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 935.011294 157.581 L 935.011294 144.0774 L 908.004094 144.0774 L 908.004094 157.581 L 935.011294 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 989.025694 157.581 L 989.025694 144.0774 L 962.018494 144.0774 L 962.018494 157.581 L 989.025694 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 1043.040094 157.581 L 1043.040094 144.0774 L 1016.032894 144.0774 L 1016.032894 157.581 L 1043.040094 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 1097.054494 157.581 L 1097.054494 144.0774 L 1070.047294 144.0774 L 1070.047294 157.581 L 1097.054494 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 1151.068894 157.581 L 1151.068894 144.0774 L 1124.061694 144.0774 L 1124.061694 157.581 L 1151.068894 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 1205.083294 157.581 L 1205.083294 144.0774 L 1178.076094 144.0774 L 1178.076094 157.581 L 1205.083294 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 1259.097694 157.581 L 1259.097694 144.0774 L 1232.090494 144.0774 L 1232.090494 157.581 L 1259.097694 157.581 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+    <path d="M 85.512094 65.511 L 85.512094 90.063 L -118.357192 90.063 L -118.357192 65.511 L 85.512094 65.511 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#d0698e"></path>
+    <path d="M 1272.201479 280.341 L 1272.201479 391.789543 L -118.357192 391.789543 L -118.357192 280.341 L 1272.201479 280.341 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#5e6ead"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_3">
+    <path d="M 1030.764094 -4.30875 L 1030.764094 -4.30875 L -245.939906 -4.30875 L -245.939906 -4.30875 L 1030.764094 -4.30875 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#32cd32" opacity="0.4" stroke="#32cd32" stroke-width="3" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_4">
+    <path d="M 37.942594 139.167 L 37.942594 16.407 L 37.942594 16.407 L 37.942594 139.167 L 37.942594 139.167 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#ffa500" opacity="0.4" stroke="#ffa500" stroke-width="3" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_5">
+    <path clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="none" opacity="0"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_6">
+    <path clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="none" opacity="0"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_7">
+    <path clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="none" opacity="0"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_8">
+    <path clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="none" opacity="0"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-matplotlib.axis_1">
+    <g id="figure-2edd752c4c00-6-xtick_1">
+     <g id="figure-2edd752c4c00-6-line2d_1">
+      <defs>
+       <path id="figure-2edd752c4c00-6-m9b2f446bfa" d="M 0 0 L 0 3.5 " stroke="#000000" stroke-width="0.8"></path>
+      </defs>
+      <g>
+       <use href="#figure-2edd752c4c00-6-m9b2f446bfa" x="85.512094" y="179.064" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-2edd752c4c00-6-text_1">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="85.512094" y="194.204" transform="rotate(-0 85.512094 194.204)">0.00</text>
+     </g>
+    </g>
+    <g id="figure-2edd752c4c00-6-xtick_2">
+     <g id="figure-2edd752c4c00-6-line2d_2">
+      <g>
+       <use href="#figure-2edd752c4c00-6-m9b2f446bfa" x="146.892094" y="179.064" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-2edd752c4c00-6-text_2">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="146.892094" y="194.204" transform="rotate(-0 146.892094 194.204)">1.00</text>
+     </g>
+    </g>
+    <g id="figure-2edd752c4c00-6-xtick_3">
+     <g id="figure-2edd752c4c00-6-line2d_3">
+      <g>
+       <use href="#figure-2edd752c4c00-6-m9b2f446bfa" x="208.272094" y="179.064" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-2edd752c4c00-6-text_3">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="208.272094" y="194.204" transform="rotate(-0 208.272094 194.204)">2.00</text>
+     </g>
+    </g>
+    <g id="figure-2edd752c4c00-6-text_4">
+     <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="143.823094" y="209.754" transform="rotate(-0 143.823094 209.754)">x（μm）</text>
+    </g>
+   </g>
+   <g id="figure-2edd752c4c00-6-matplotlib.axis_2">
+    <g id="figure-2edd752c4c00-6-ytick_1">
+     <g id="figure-2edd752c4c00-6-line2d_4">
+      <defs>
+       <path id="figure-2edd752c4c00-6-m7cb6789cc0" d="M 0 0 L -3.5 0 " stroke="#000000" stroke-width="0.8"></path>
+      </defs>
+      <g>
+       <use href="#figure-2edd752c4c00-6-m7cb6789cc0" x="57.891094" y="151.443" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-2edd752c4c00-6-text_5">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="50.891094" y="155.513" transform="rotate(-0 50.891094 155.513)">-1.00</text>
+     </g>
+    </g>
+    <g id="figure-2edd752c4c00-6-ytick_2">
+     <g id="figure-2edd752c4c00-6-line2d_5">
+      <g>
+       <use href="#figure-2edd752c4c00-6-m7cb6789cc0" x="57.891094" y="120.753" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-2edd752c4c00-6-text_6">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="50.891094" y="124.823" transform="rotate(-0 50.891094 124.823)">-0.50</text>
+     </g>
+    </g>
+    <g id="figure-2edd752c4c00-6-ytick_3">
+     <g id="figure-2edd752c4c00-6-line2d_6">
+      <g>
+       <use href="#figure-2edd752c4c00-6-m7cb6789cc0" x="57.891094" y="90.063" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-2edd752c4c00-6-text_7">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="50.891094" y="94.133" transform="rotate(-0 50.891094 94.133)">0.00</text>
+     </g>
+    </g>
+    <g id="figure-2edd752c4c00-6-ytick_4">
+     <g id="figure-2edd752c4c00-6-line2d_7">
+      <g>
+       <use href="#figure-2edd752c4c00-6-m7cb6789cc0" x="57.891094" y="59.373" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-2edd752c4c00-6-text_8">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="50.891094" y="63.443" transform="rotate(-0 50.891094 63.443)">0.50</text>
+     </g>
+    </g>
+    <g id="figure-2edd752c4c00-6-ytick_5">
+     <g id="figure-2edd752c4c00-6-line2d_8">
+      <g>
+       <use href="#figure-2edd752c4c00-6-m7cb6789cc0" x="57.891094" y="28.683" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-2edd752c4c00-6-text_9">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="50.891094" y="32.753" transform="rotate(-0 50.891094 32.753)">1.00</text>
+     </g>
+    </g>
+    <g id="figure-2edd752c4c00-6-text_10">
+     <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="16.44" y="93.132" transform="rotate(-90 16.44 93.132)">z（μm）</text>
+    </g>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_9">
+    <path d="M 57.891094 179.064 L 57.891094 7.2 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_10">
+    <path d="M 229.755094 179.064 L 229.755094 7.2 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_11">
+    <path d="M 57.891094 179.064 L 229.755094 179.064 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_12">
+    <path d="M 57.891094 7.2 L 229.755094 7.2 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_13">
+    <path d="M 100.043035 28.961227 Q 99.844732 52.374294 99.65874 74.333968 " fill="none" stroke="#813d19" stroke-width="1.3" stroke-linecap="round"></path>
+    <path d="M 101.895927 69.952759 L 99.65874 74.333968 L 97.496084 69.915494 " fill="none" stroke="#813d19" stroke-width="1.3" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-text_11">
+    <g id="figure-2edd752c4c00-6-patch_14">
+     <path d="M 61.067014 26.95776 L 139.179045 26.95776 L 139.179045 12.075104 L 61.067014 12.075104 z " fill="#ffffff"></path>
+    </g>
+    <text font-size="11px" font-family="'MiSans'" text-anchor="start" fill="#813d19" x="63.047014" y="22.66776" transform="rotate(-0 63.047014 22.66776)">widths_void[0]</text>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_15">
+    <path d="M 177.282093 135.949605 Q 155.635535 107.661719 134.872248 80.5281 " fill="none" stroke="#813d19" stroke-width="1.3" stroke-linecap="round"></path>
+    <path d="M 135.79902 85.359362 L 134.872248 80.5281 L 139.293321 82.68544 " fill="none" stroke="#813d19" stroke-width="1.3" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-text_12">
+    <g id="figure-2edd752c4c00-6-patch_16">
+     <path d="M 146.999014 152.41848 L 221.381357 152.41848 L 221.381357 137.535824 L 146.999014 137.535824 z " fill="#ffffff"></path>
+    </g>
+    <text font-size="11px" font-family="'MiSans'" text-anchor="start" fill="#813d19" x="148.979014" y="148.12848" transform="rotate(-0 148.979014 148.12848)">widths_SiN[0]</text>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_17">
+    <path d="M 394.114107 -2.04861 Q 393.654447 1.222043 393.194786 4.492696 L 395.670457 4.840628 Q 392.67705 9.972903 389.683644 15.105177 Q 388.220844 9.346624 386.758044 3.588071 L 389.233714 3.936003 Q 389.693374 0.66535 390.153035 -2.605303 L 394.114107 -2.04861 z " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#00643c" opacity="0.8" stroke="#00643c" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_18">
+    <path d="M 39.943863 75.787 Q 43.246659 75.787 46.549455 75.787 L 46.549455 73.287 Q 52.048384 75.537 57.547313 77.787 Q 52.048384 80.037 46.549455 82.287 L 46.549455 79.787 Q 43.246659 79.787 39.943863 79.787 L 39.943863 75.787 z " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#fc7a4c" opacity="0.8" stroke="#fc7a4c" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_19">
+    <path d="M 35.941324 79.787 Q 32.638529 79.787 29.335733 79.787 L 29.335733 82.287 Q 23.836804 80.037 18.337875 77.787 Q 23.836804 75.537 29.335733 73.287 L 29.335733 75.787 Q 32.638529 75.787 35.941324 75.787 L 35.941324 79.787 z " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="#fc7a4c" opacity="0.8" stroke="#fc7a4c" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_20">
+    <path d="M -9.626906 391.789543 L -9.626906 -131.734007 L -118.357192 -131.734007 L -118.357192 391.789543 L -9.626906 391.789543 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="url(#figure-2edd752c4c00-6-h583eec4fcc)" opacity="0.7" stroke="#808080" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_21">
+    <path d="M 1272.201479 391.789543 L 1272.201479 -131.734007 L 1162.731094 -131.734007 L 1162.731094 391.789543 L 1272.201479 391.789543 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="url(#figure-2edd752c4c00-6-h583eec4fcc)" opacity="0.7" stroke="#808080" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_22">
+    <path d="M 1272.201479 391.789543 L 1272.201479 375.48 L -118.357192 375.48 L -118.357192 391.789543 L 1272.201479 391.789543 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="url(#figure-2edd752c4c00-6-h583eec4fcc)" opacity="0.7" stroke="#808080" stroke-linejoin="miter"></path>
+   </g>
+   <g id="figure-2edd752c4c00-6-patch_23">
+    <path d="M 1272.201479 -75.663 L 1272.201479 -131.734007 L -118.357192 -131.734007 L -118.357192 -75.663 L 1272.201479 -75.663 " clip-path="url(#figure-2edd752c4c00-6-pcf28a72c09)" fill="url(#figure-2edd752c4c00-6-h583eec4fcc)" opacity="0.7" stroke="#808080" stroke-linejoin="miter"></path>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="figure-2edd752c4c00-6-pcf28a72c09">
+   <rect x="57.891094" y="7.2" width="171.864" height="171.864"></rect>
+  </clipPath>
+ </defs>
+ <defs>
+  <pattern id="figure-2edd752c4c00-6-h583eec4fcc" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="#808080"></rect>
+   <path d="M -36 36 L 36 -36 M -24 48 L 48 -24 M -12 60 L 60 -12 M 0 72 L 72 0 M 12 84 L 84 12 M 24 96 L 96 24 M 36 108 L 108 36 M -36 36 L 36 108 M -24 24 L 48 96 M -12 12 L 60 84 M 0 0 L 72 72 M 12 -12 L 84 60 M 24 -24 L 96 48 M 36 -36 L 108 36 " fill="#808080" stroke="#808080" stroke-width="1.0" stroke-linecap="butt" stroke-linejoin="miter" stroke-opacity="0.7"></path>
+  </pattern>
+ </defs>
+</svg><figcaption><span class="fig-tag">图 6</span>伴随优化的起始几何。箭头标出第一个刻蚀槽和相邻 SiN 齿，初始宽度分别为 0.46 和 0.62 μm。14 对宽度可独立更新，下方硅反射齿固定。</figcaption></figure>
+<p>在 193.4 THz（1550 nm），耦入波导基模的功率占比从 72.9% 升至 81.4%，增加 8.5 个百分点，折合约 0.48 dB。图 7 记录这一个频点的迭代过程，图 8 比较同一对设计在整个频段的表现。</p>
+<figure><svg stroke-linejoin="round" stroke-linecap="butt" width="370.842615pt" height="219.18925pt" viewBox="0 0 370.842615 219.18925" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 7：伴随优化的目标函数曲线，80 步从 0.729 到 0.814，虚线是终值。第 5–6 步有一次回落，之后基本单调上升。数据取自案例的迭代记录。" font-family="MiSans, sans-serif">
+
+ <defs>
+
+ </defs>
+ <g id="figure-b07a16a72959-7-figure_1">
+  <g id="figure-b07a16a72959-7-patch_1">
+   <path d="M 0 219.18925 L 370.842615 219.18925 L 370.842615 0 L 0 0 z " fill="#ffffff"></path>
+  </g>
+  <g id="figure-b07a16a72959-7-axes_1">
+   <g id="figure-b07a16a72959-7-patch_2">
+    <path d="M 64.6285 150.46325 L 333.396818 150.46325 L 333.396818 25.228 L 64.6285 25.228 z " fill="#ffffff"></path>
+   </g>
+   <g id="figure-b07a16a72959-7-matplotlib.axis_1">
+    <g id="figure-b07a16a72959-7-xtick_1">
+     <g id="figure-b07a16a72959-7-line2d_1">
+      <path d="M 67.682685 150.46325 L 67.682685 25.228 " clip-path="url(#figure-b07a16a72959-7-p8fdc90e1c8)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-b07a16a72959-7-line2d_2">
+      <defs>
+       <path id="figure-b07a16a72959-7-m12cfc06a1b" d="M 0 0 L 0 3.5 " stroke="#4a6076" stroke-width="0.8"></path>
+      </defs>
+      <g>
+       <use href="#figure-b07a16a72959-7-m12cfc06a1b" x="67.682685" y="150.46325" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-b07a16a72959-7-text_1">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="middle" fill="#4a6076" x="67.682685" y="166.04725" transform="rotate(-0 67.682685 166.04725)">1</text>
+     </g>
+    </g>
+    <g id="figure-b07a16a72959-7-xtick_2">
+     <g id="figure-b07a16a72959-7-line2d_3">
+      <path d="M 125.712209 150.46325 L 125.712209 25.228 " clip-path="url(#figure-b07a16a72959-7-p8fdc90e1c8)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-b07a16a72959-7-line2d_4">
+      <g>
+       <use href="#figure-b07a16a72959-7-m12cfc06a1b" x="125.712209" y="150.46325" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-b07a16a72959-7-text_2">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="middle" fill="#4a6076" x="125.712209" y="166.04725" transform="rotate(-0 125.712209 166.04725)">20</text>
+     </g>
+    </g>
+    <g id="figure-b07a16a72959-7-xtick_3">
+     <g id="figure-b07a16a72959-7-line2d_5">
+      <path d="M 186.795917 150.46325 L 186.795917 25.228 " clip-path="url(#figure-b07a16a72959-7-p8fdc90e1c8)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-b07a16a72959-7-line2d_6">
+      <g>
+       <use href="#figure-b07a16a72959-7-m12cfc06a1b" x="186.795917" y="150.46325" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-b07a16a72959-7-text_3">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="middle" fill="#4a6076" x="186.795917" y="166.04725" transform="rotate(-0 186.795917 166.04725)">40</text>
+     </g>
+    </g>
+    <g id="figure-b07a16a72959-7-xtick_4">
+     <g id="figure-b07a16a72959-7-line2d_7">
+      <path d="M 247.879626 150.46325 L 247.879626 25.228 " clip-path="url(#figure-b07a16a72959-7-p8fdc90e1c8)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-b07a16a72959-7-line2d_8">
+      <g>
+       <use href="#figure-b07a16a72959-7-m12cfc06a1b" x="247.879626" y="150.46325" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-b07a16a72959-7-text_4">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="middle" fill="#4a6076" x="247.879626" y="166.04725" transform="rotate(-0 247.879626 166.04725)">60</text>
+     </g>
+    </g>
+    <g id="figure-b07a16a72959-7-xtick_5">
+     <g id="figure-b07a16a72959-7-line2d_9">
+      <path d="M 308.963335 150.46325 L 308.963335 25.228 " clip-path="url(#figure-b07a16a72959-7-p8fdc90e1c8)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-b07a16a72959-7-line2d_10">
+      <g>
+       <use href="#figure-b07a16a72959-7-m12cfc06a1b" x="308.963335" y="150.46325" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-b07a16a72959-7-text_5">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="middle" fill="#4a6076" x="308.963335" y="166.04725" transform="rotate(-0 308.963335 166.04725)">80</text>
+     </g>
+    </g>
+    <g id="figure-b07a16a72959-7-text_6">
+     <text font-size="11.6px" font-family="'MiSans'" text-anchor="middle" fill="#12263a" x="199.012659" y="181.06725" transform="rotate(-0 199.012659 181.06725)">迭代步数</text>
+    </g>
+   </g>
+   <g id="figure-b07a16a72959-7-matplotlib.axis_2">
+    <g id="figure-b07a16a72959-7-ytick_1">
+     <g id="figure-b07a16a72959-7-line2d_11">
+      <path d="M 64.6285 138.867394 L 333.396818 138.867394 " clip-path="url(#figure-b07a16a72959-7-p8fdc90e1c8)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-b07a16a72959-7-line2d_12">
+      <defs>
+       <path id="figure-b07a16a72959-7-m9649355d6a" d="M 0 0 L -3.5 0 " stroke="#4a6076" stroke-width="0.8"></path>
+      </defs>
+      <g>
+       <use href="#figure-b07a16a72959-7-m9649355d6a" x="64.6285" y="138.867394" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-b07a16a72959-7-text_7">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="end" fill="#4a6076" x="57.6285" y="143.159394" transform="rotate(-0 57.6285 143.159394)">0.73</text>
+     </g>
+    </g>
+    <g id="figure-b07a16a72959-7-ytick_2">
+     <g id="figure-b07a16a72959-7-line2d_13">
+      <path d="M 64.6285 104.079824 L 333.396818 104.079824 " clip-path="url(#figure-b07a16a72959-7-p8fdc90e1c8)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-b07a16a72959-7-line2d_14">
+      <g>
+       <use href="#figure-b07a16a72959-7-m9649355d6a" x="64.6285" y="104.079824" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-b07a16a72959-7-text_8">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="end" fill="#4a6076" x="57.6285" y="108.371824" transform="rotate(-0 57.6285 108.371824)">0.76</text>
+     </g>
+    </g>
+    <g id="figure-b07a16a72959-7-ytick_3">
+     <g id="figure-b07a16a72959-7-line2d_15">
+      <path d="M 64.6285 69.292255 L 333.396818 69.292255 " clip-path="url(#figure-b07a16a72959-7-p8fdc90e1c8)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-b07a16a72959-7-line2d_16">
+      <g>
+       <use href="#figure-b07a16a72959-7-m9649355d6a" x="64.6285" y="69.292255" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-b07a16a72959-7-text_9">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="end" fill="#4a6076" x="57.6285" y="73.584255" transform="rotate(-0 57.6285 73.584255)">0.79</text>
+     </g>
+    </g>
+    <g id="figure-b07a16a72959-7-ytick_4">
+     <g id="figure-b07a16a72959-7-line2d_17">
+      <path d="M 64.6285 34.504685 L 333.396818 34.504685 " clip-path="url(#figure-b07a16a72959-7-p8fdc90e1c8)" fill="none" stroke="#e3eaf2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-b07a16a72959-7-line2d_18">
+      <g>
+       <use href="#figure-b07a16a72959-7-m9649355d6a" x="64.6285" y="34.504685" fill="#4a6076" stroke="#4a6076" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-b07a16a72959-7-text_10">
+      <text font-size="11.6px" font-family="'MiSans'" text-anchor="end" fill="#4a6076" x="57.6285" y="38.796685" transform="rotate(-0 57.6285 38.796685)">0.82</text>
+     </g>
+    </g>
+    <g id="figure-b07a16a72959-7-text_11">
+     <text font-size="11.6px" font-family="'MiSans'" text-anchor="middle" fill="#12263a" x="25.133375" y="87.845625" transform="rotate(-90 25.133375 87.845625)">目标函数 J</text>
+    </g>
+   </g>
+   <g id="figure-b07a16a72959-7-line2d_19">
+    <path d="M 64.6285 41.578158 L 333.396818 41.578158 " clip-path="url(#figure-b07a16a72959-7-p8fdc90e1c8)" fill="none" stroke-dasharray="4,3" stroke-dashoffset="0" stroke="#e8823c"></path>
+   </g>
+   <g id="figure-b07a16a72959-7-patch_3">
+    <path d="M 64.6285 150.46325 L 64.6285 25.228 " fill="none" stroke="#c7d3de" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-b07a16a72959-7-patch_4">
+    <path d="M 64.6285 150.46325 L 333.396818 150.46325 " fill="none" stroke="#c7d3de" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-b07a16a72959-7-line2d_20">
+    <path d="M 67.682685 139.679103 L 70.736871 130.170501 L 73.791056 121.35765 L 76.845242 119.386355 L 79.899427 119.73423 L 82.953613 119.850189 L 86.007798 119.73423 L 89.061983 119.73423 L 92.116169 117.2991 L 95.170354 114.052261 L 98.22454 111.385214 L 101.278725 109.993711 L 104.332911 107.906457 L 107.387096 108.48625 L 110.441282 106.514954 L 113.495467 105.587285 L 116.549652 104.4277 L 119.603838 103.268114 L 122.658023 102.456404 L 125.712209 101.644694 L 128.766394 100.832984 L 131.82058 100.36915 L 134.874765 99.905316 L 137.92895 99.789357 L 140.983136 97.93402 L 144.037321 96.774434 L 147.091507 96.078683 L 150.145692 96.3106 L 153.199878 96.426559 L 156.254063 96.3106 L 159.308248 95.49889 L 162.362434 94.571222 L 165.416619 93.759512 L 168.470805 91.556299 L 171.52499 90.628631 L 174.579176 90.628631 L 177.633361 89.932879 L 180.687546 89.816921 L 183.741732 89.700962 L 186.795917 88.889252 L 189.850103 87.961584 L 192.904288 86.686039 L 195.958474 84.598785 L 199.012659 84.250909 L 202.066845 83.671117 L 205.12103 83.4392 L 208.175215 82.163655 L 211.229401 80.424277 L 214.283586 78.684898 L 217.337772 78.684898 L 220.391957 78.452981 L 223.446143 76.13381 L 226.500328 74.394431 L 229.554513 74.278473 L 232.608699 73.814639 L 235.662884 71.147592 L 238.71707 69.988006 L 241.771255 69.292255 L 244.825441 67.436918 L 247.879626 66.857125 L 250.933811 63.610285 L 253.987997 62.682616 L 257.042182 62.334741 L 260.096368 60.943238 L 263.150553 57.696398 L 266.204739 56.420854 L 269.258924 56.304895 L 272.31311 54.449558 L 275.367295 53.174014 L 278.42148 51.666553 L 281.475666 50.043133 L 284.529851 49.115464 L 287.584037 47.260127 L 290.638222 47.376086 L 293.692408 45.636707 L 296.746593 45.636707 L 299.800778 42.96966 L 302.854964 42.853702 L 305.909149 43.085619 L 308.963335 41.578158 " clip-path="url(#figure-b07a16a72959-7-p8fdc90e1c8)" fill="none" stroke="#1f6fd0" stroke-width="2.2" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-b07a16a72959-7-patch_5">
+    <path d="M 292.416504 118.855084 Q 300.062243 83.147993 307.707981 47.440903 " fill="none" stroke="#e8823c" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-b07a16a72959-7-text_12">
+    <text font-size="10.6px" font-family="'MiSans'" text-anchor="start" fill="#e8823c" x="217.337772" y="130.66033" transform="rotate(-0 217.337772 130.66033)">第 80 步 0.814（≈ −0.89 dB）</text>
+   </g>
+   <g id="figure-b07a16a72959-7-patch_6">
+    <path d="M 94.226161 140.378076 Q 83.953201 140.107557 73.680241 139.837038 " fill="none" stroke="#4a6076" stroke-linecap="round"></path>
+   </g>
+   <g id="figure-b07a16a72959-7-text_13">
+    <text font-size="10.6px" font-family="'MiSans'" text-anchor="start" fill="#4a6076" x="98.22454" y="144.923233" transform="rotate(-0 98.22454 144.923233)">起点 0.729（≈ −1.37 dB）</text>
+   </g>
+   <g id="figure-b07a16a72959-7-text_14">
+    <text font-size="12.2px" font-family="'MiSans'" text-anchor="start" fill="#12263a" x="64.6285" y="16.228" transform="rotate(-0 64.6285 16.228)">伴随优化 80 步：目标函数从 0.729 推到 0.814</text>
+   </g>
+   <g id="figure-b07a16a72959-7-PathCollection_1">
+    <path d="M 67.682685 144.42252 C 68.940654 144.42252 70.147269 143.922724 71.036787 143.033205 C 71.926306 142.143687 72.426102 140.937072 72.426102 139.679103 C 72.426102 138.421135 71.926306 137.21452 71.036787 136.325002 C 70.147269 135.435483 68.940654 134.935687 67.682685 134.935687 C 66.424717 134.935687 65.218102 135.435483 64.328583 136.325002 C 63.439065 137.21452 62.939269 138.421135 62.939269 139.679103 C 62.939269 140.937072 63.439065 142.143687 64.328583 143.033205 C 65.218102 143.922724 66.424717 144.42252 67.682685 144.42252 L 67.682685 144.42252 z " clip-path="url(#figure-b07a16a72959-7-p8fdc90e1c8)" fill="none" stroke="#4a6076" stroke-width="1.5"></path>
+   </g>
+   <g id="figure-b07a16a72959-7-PathCollection_2">
+    <path d="M 308.963335 46.822202 C 310.354071 46.822202 311.688035 46.269656 312.671434 45.286257 C 313.654833 44.302857 314.207379 42.968894 314.207379 41.578158 C 314.207379 40.187421 313.654833 38.853458 312.671434 37.870058 C 311.688035 36.886659 310.354071 36.334113 308.963335 36.334113 C 307.572598 36.334113 306.238635 36.886659 305.255235 37.870058 C 304.271836 38.853458 303.71929 40.187421 303.71929 41.578158 C 303.71929 42.968894 304.271836 44.302857 305.255235 45.286257 C 306.238635 46.269656 307.572598 46.822202 308.963335 46.822202 L 308.963335 46.822202 z " clip-path="url(#figure-b07a16a72959-7-p8fdc90e1c8)" fill="none" stroke="#e8823c" stroke-width="1.6"></path>
+   </g>
+  </g>
+  <g id="figure-b07a16a72959-7-text_15">
+   <text font-size="9.6px" font-family="'MiSans'" text-anchor="start" fill="#8a9bab" x="7.2" y="209.97325" transform="rotate(-0 7.2 209.97325)">J 取 1550 nm 单频的 |a|²（功率比），第 5–6 步有一次回落</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="figure-b07a16a72959-7-p8fdc90e1c8">
+   <rect x="64.6285" y="25.228" width="268.768318" height="125.23525"></rect>
+  </clipPath>
+ </defs>
+</svg><figcaption><span class="fig-tag">图 7</span>伴随优化的目标函数曲线，80 步从 0.729 到 0.814，虚线是终值。第 5–6 步有一次回落，之后基本单调上升。数据取自案例的迭代记录。</figcaption></figure>
+<figure><svg stroke-linejoin="round" stroke-linecap="butt" width="328.309634pt" height="225.006pt" viewBox="0 0 328.309634 225.006" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 8：扫描得到的均匀双层设计（Initial，虚线）与伴随优化后设计（Final，实线）的耦合效率。横轴按 f = c/λ 换算为频率，竖虚线标出优化频点 193.4 THz。曲线据案例保存的光谱图数字化重绘，读数为近似值。" font-family="MiSans, sans-serif">
+
+ <defs>
+
+ </defs>
+ <g id="figure-26120b39b4c2-8-figure_1">
+  <g id="figure-26120b39b4c2-8-patch_1">
+   <path d="M 0 225.006 L 328.309634 225.006 L 328.309634 0 L 0 0 z " fill="#ffffff"></path>
+  </g>
+  <g id="figure-26120b39b4c2-8-axes_1">
+   <g id="figure-26120b39b4c2-8-patch_2">
+    <path d="M 41.894687 185.906 L 320.894687 185.906 L 320.894687 11.27 L 41.894687 11.27 z " fill="#ffffff"></path>
+   </g>
+   <g id="figure-26120b39b4c2-8-matplotlib.axis_1">
+    <g id="figure-26120b39b4c2-8-xtick_1">
+     <g id="figure-26120b39b4c2-8-line2d_1">
+      <path d="M 67.362816 185.906 L 67.362816 11.27 " clip-path="url(#figure-26120b39b4c2-8-pa786eab2ba)" fill="none" stroke="#b0b0b0" stroke-opacity="0.2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-26120b39b4c2-8-line2d_2">
+      <defs>
+       <path id="figure-26120b39b4c2-8-m21a48a6ec5" d="M 0 0 L 0 3.5 " stroke="#000000" stroke-width="0.8"></path>
+      </defs>
+      <g>
+       <use href="#figure-26120b39b4c2-8-m21a48a6ec5" x="67.362816" y="185.906" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-26120b39b4c2-8-text_1">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="67.362816" y="201.046" transform="rotate(-0 67.362816 201.046)">188</text>
+     </g>
+    </g>
+    <g id="figure-26120b39b4c2-8-xtick_2">
+     <g id="figure-26120b39b4c2-8-line2d_3">
+      <path d="M 107.972728 185.906 L 107.972728 11.27 " clip-path="url(#figure-26120b39b4c2-8-pa786eab2ba)" fill="none" stroke="#b0b0b0" stroke-opacity="0.2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-26120b39b4c2-8-line2d_4">
+      <g>
+       <use href="#figure-26120b39b4c2-8-m21a48a6ec5" x="107.972728" y="185.906" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-26120b39b4c2-8-text_2">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="107.972728" y="201.046" transform="rotate(-0 107.972728 201.046)">190</text>
+     </g>
+    </g>
+    <g id="figure-26120b39b4c2-8-xtick_3">
+     <g id="figure-26120b39b4c2-8-line2d_5">
+      <path d="M 148.582641 185.906 L 148.582641 11.27 " clip-path="url(#figure-26120b39b4c2-8-pa786eab2ba)" fill="none" stroke="#b0b0b0" stroke-opacity="0.2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-26120b39b4c2-8-line2d_6">
+      <g>
+       <use href="#figure-26120b39b4c2-8-m21a48a6ec5" x="148.582641" y="185.906" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-26120b39b4c2-8-text_3">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="148.582641" y="201.046" transform="rotate(-0 148.582641 201.046)">192</text>
+     </g>
+    </g>
+    <g id="figure-26120b39b4c2-8-xtick_4">
+     <g id="figure-26120b39b4c2-8-line2d_7">
+      <path d="M 189.192553 185.906 L 189.192553 11.27 " clip-path="url(#figure-26120b39b4c2-8-pa786eab2ba)" fill="none" stroke="#b0b0b0" stroke-opacity="0.2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-26120b39b4c2-8-line2d_8">
+      <g>
+       <use href="#figure-26120b39b4c2-8-m21a48a6ec5" x="189.192553" y="185.906" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-26120b39b4c2-8-text_4">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="189.192553" y="201.046" transform="rotate(-0 189.192553 201.046)">194</text>
+     </g>
+    </g>
+    <g id="figure-26120b39b4c2-8-xtick_5">
+     <g id="figure-26120b39b4c2-8-line2d_9">
+      <path d="M 229.802465 185.906 L 229.802465 11.27 " clip-path="url(#figure-26120b39b4c2-8-pa786eab2ba)" fill="none" stroke="#b0b0b0" stroke-opacity="0.2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-26120b39b4c2-8-line2d_10">
+      <g>
+       <use href="#figure-26120b39b4c2-8-m21a48a6ec5" x="229.802465" y="185.906" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-26120b39b4c2-8-text_5">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="229.802465" y="201.046" transform="rotate(-0 229.802465 201.046)">196</text>
+     </g>
+    </g>
+    <g id="figure-26120b39b4c2-8-xtick_6">
+     <g id="figure-26120b39b4c2-8-line2d_11">
+      <path d="M 270.412378 185.906 L 270.412378 11.27 " clip-path="url(#figure-26120b39b4c2-8-pa786eab2ba)" fill="none" stroke="#b0b0b0" stroke-opacity="0.2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-26120b39b4c2-8-line2d_12">
+      <g>
+       <use href="#figure-26120b39b4c2-8-m21a48a6ec5" x="270.412378" y="185.906" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-26120b39b4c2-8-text_6">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="270.412378" y="201.046" transform="rotate(-0 270.412378 201.046)">198</text>
+     </g>
+    </g>
+    <g id="figure-26120b39b4c2-8-xtick_7">
+     <g id="figure-26120b39b4c2-8-line2d_13">
+      <path d="M 311.02229 185.906 L 311.02229 11.27 " clip-path="url(#figure-26120b39b4c2-8-pa786eab2ba)" fill="none" stroke="#b0b0b0" stroke-opacity="0.2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-26120b39b4c2-8-line2d_14">
+      <g>
+       <use href="#figure-26120b39b4c2-8-m21a48a6ec5" x="311.02229" y="185.906" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-26120b39b4c2-8-text_7">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="311.02229" y="201.046" transform="rotate(-0 311.02229 201.046)">200</text>
+     </g>
+    </g>
+    <g id="figure-26120b39b4c2-8-text_8">
+     <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="181.394688" y="215.496" transform="rotate(-0 181.394688 215.496)">频率（THz）</text>
+    </g>
+   </g>
+   <g id="figure-26120b39b4c2-8-matplotlib.axis_2">
+    <g id="figure-26120b39b4c2-8-ytick_1">
+     <g id="figure-26120b39b4c2-8-line2d_15">
+      <path d="M 41.894687 171.854828 L 320.894687 171.854828 " clip-path="url(#figure-26120b39b4c2-8-pa786eab2ba)" fill="none" stroke="#b0b0b0" stroke-opacity="0.2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-26120b39b4c2-8-line2d_16">
+      <defs>
+       <path id="figure-26120b39b4c2-8-m92c54c7bb1" d="M 0 0 L -3.5 0 " stroke="#000000" stroke-width="0.8"></path>
+      </defs>
+      <g>
+       <use href="#figure-26120b39b4c2-8-m92c54c7bb1" x="41.894687" y="171.854828" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-26120b39b4c2-8-text_9">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="34.894687" y="175.924828" transform="rotate(-0 34.894687 175.924828)">−4</text>
+     </g>
+    </g>
+    <g id="figure-26120b39b4c2-8-ytick_2">
+     <g id="figure-26120b39b4c2-8-line2d_17">
+      <path d="M 41.894687 131.708621 L 320.894687 131.708621 " clip-path="url(#figure-26120b39b4c2-8-pa786eab2ba)" fill="none" stroke="#b0b0b0" stroke-opacity="0.2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-26120b39b4c2-8-line2d_18">
+      <g>
+       <use href="#figure-26120b39b4c2-8-m92c54c7bb1" x="41.894687" y="131.708621" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-26120b39b4c2-8-text_10">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="34.894687" y="135.778621" transform="rotate(-0 34.894687 135.778621)">−3</text>
+     </g>
+    </g>
+    <g id="figure-26120b39b4c2-8-ytick_3">
+     <g id="figure-26120b39b4c2-8-line2d_19">
+      <path d="M 41.894687 91.562414 L 320.894687 91.562414 " clip-path="url(#figure-26120b39b4c2-8-pa786eab2ba)" fill="none" stroke="#b0b0b0" stroke-opacity="0.2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-26120b39b4c2-8-line2d_20">
+      <g>
+       <use href="#figure-26120b39b4c2-8-m92c54c7bb1" x="41.894687" y="91.562414" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-26120b39b4c2-8-text_11">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="34.894687" y="95.632414" transform="rotate(-0 34.894687 95.632414)">−2</text>
+     </g>
+    </g>
+    <g id="figure-26120b39b4c2-8-ytick_4">
+     <g id="figure-26120b39b4c2-8-line2d_21">
+      <path d="M 41.894687 51.416207 L 320.894687 51.416207 " clip-path="url(#figure-26120b39b4c2-8-pa786eab2ba)" fill="none" stroke="#b0b0b0" stroke-opacity="0.2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-26120b39b4c2-8-line2d_22">
+      <g>
+       <use href="#figure-26120b39b4c2-8-m92c54c7bb1" x="41.894687" y="51.416207" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-26120b39b4c2-8-text_12">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="34.894687" y="55.486207" transform="rotate(-0 34.894687 55.486207)">−1</text>
+     </g>
+    </g>
+    <g id="figure-26120b39b4c2-8-ytick_5">
+     <g id="figure-26120b39b4c2-8-line2d_23">
+      <path d="M 41.894687 11.27 L 320.894687 11.27 " clip-path="url(#figure-26120b39b4c2-8-pa786eab2ba)" fill="none" stroke="#b0b0b0" stroke-opacity="0.2" stroke-width="0.8" stroke-linecap="square"></path>
+     </g>
+     <g id="figure-26120b39b4c2-8-line2d_24">
+      <g>
+       <use href="#figure-26120b39b4c2-8-m92c54c7bb1" x="41.894687" y="11.27" stroke="#000000" stroke-width="0.8"></use>
+      </g>
+     </g>
+     <g id="figure-26120b39b4c2-8-text_13">
+      <text font-size="11px" font-family="'MiSans'" text-anchor="end" x="34.894687" y="15.34" transform="rotate(-0 34.894687 15.34)">0</text>
+     </g>
+    </g>
+    <g id="figure-26120b39b4c2-8-text_14">
+     <text font-size="11px" font-family="'MiSans'" text-anchor="middle" x="15.34" y="98.588" transform="rotate(-90 15.34 98.588)">耦合效率（dB）</text>
+    </g>
+   </g>
+   <g id="figure-26120b39b4c2-8-line2d_25">
+    <path d="M 308.212869 170.09165 L 305.509217 166.022777 L 302.809165 161.682647 L 300.112706 156.935629 L 297.419833 152.595499 L 294.730538 147.712852 L 292.044814 143.50835 L 289.362655 138.896962 L 286.684053 134.69246 L 284.009002 130.216701 L 281.337493 126.283458 L 278.669521 121.943327 L 276.005077 118.416971 L 273.344156 114.348099 L 270.686749 110.957372 L 268.032851 107.431016 L 265.382454 104.175918 L 262.735552 101.327707 L 260.092136 98.343868 L 257.452201 95.631286 L 254.81574 93.054334 L 252.182746 90.61301 L 249.553211 88.442945 L 246.927129 86.408509 L 244.304494 84.374073 L 241.685299 82.610895 L 239.069536 80.983346 L 236.457199 79.491426 L 233.848281 77.999506 L 231.242776 76.778844 L 228.640677 75.558183 L 226.041977 74.608779 L 223.446669 73.523747 L 220.854748 72.709972 L 218.266206 71.896198 L 215.681036 71.082423 L 213.099233 70.268649 L 210.520789 69.726132 L 207.945698 69.183616 L 205.373954 68.6411 L 202.805549 68.098583 L 200.240478 67.556067 L 197.678734 67.284809 L 195.120311 67.013551 L 192.565201 66.742293 L 190.013399 66.471034 L 187.464898 66.199776 L 184.919692 66.199776 L 182.377774 66.199776 L 179.839138 66.199776 L 177.303778 66.199776 L 174.771688 66.471034 L 172.24286 66.742293 L 169.717289 67.013551 L 167.194968 67.284809 L 164.675892 67.827325 L 162.160053 68.369842 L 159.647446 68.912358 L 157.138065 69.590503 L 154.631902 70.268649 L 152.128953 71.218052 L 149.629211 72.031827 L 147.132669 73.116859 L 144.639322 74.066263 L 142.149163 75.286925 L 139.662187 76.507586 L 137.178387 77.863877 L 134.697756 79.084539 L 132.22029 80.576459 L 129.745982 82.204007 L 127.274826 83.695927 L 124.806816 85.594734 L 122.341946 87.222283 L 119.88021 89.256719 L 117.421602 91.155527 L 114.966116 93.189963 L 112.513746 95.224399 L 110.064486 97.665722 L 107.618331 99.835788 L 105.175274 102.277111 L 102.735309 104.582805 L 100.298431 107.295387 L 97.864633 109.73671 L 95.433911 112.449292 L 93.006258 115.161873 L 90.581668 117.874455 L 88.160135 120.993924 L 85.741654 123.977763 L 83.326219 127.232861 L 80.913825 130.216701 L 78.504465 133.743057 L 76.098133 136.998155 L 73.694825 140.524511 L 71.294533 143.915238 L 68.897254 147.712852 L 66.50298 151.239208 L 64.111707 155.30808 L 61.723429 159.105694 L 59.33814 163.310196 L 56.955834 167.10781 L 54.576506 171.041053 " clip-path="url(#figure-26120b39b4c2-8-pa786eab2ba)" fill="none" stroke-dasharray="8.14,3.52" stroke-dashoffset="0" stroke="#475467" stroke-width="2.2"></path>
+   </g>
+   <g id="figure-26120b39b4c2-8-line2d_26">
+    <path d="M 308.212869 156.528742 L 305.509217 152.731128 L 302.809165 148.933514 L 300.112706 144.593383 L 297.419833 140.795769 L 294.730538 136.455638 L 292.044814 132.658024 L 289.362655 128.453523 L 286.684053 124.655909 L 284.009002 120.587036 L 281.337493 116.789422 L 278.669521 112.991808 L 276.005077 109.329823 L 273.344156 105.532209 L 270.686749 102.277111 L 268.032851 98.479497 L 265.382454 95.495657 L 262.735552 92.511817 L 260.092136 89.12109 L 257.452201 86.408509 L 254.81574 83.424669 L 252.182746 80.712088 L 249.553211 77.999506 L 246.927129 75.693812 L 244.304494 73.252488 L 241.685299 71.082423 L 239.069536 68.776729 L 236.457199 66.877922 L 233.848281 64.843486 L 231.242776 63.080308 L 228.640677 61.1815 L 226.041977 59.82521 L 223.446669 58.197661 L 220.854748 56.84137 L 218.266206 55.485079 L 215.681036 54.128788 L 213.099233 53.043756 L 210.520789 51.958723 L 207.945698 51.00932 L 205.373954 50.195545 L 202.805549 49.381771 L 200.240478 48.567996 L 197.678734 48.02548 L 195.120311 47.482964 L 192.565201 47.211705 L 190.013399 46.940447 L 187.464898 46.669189 L 184.919692 46.669189 L 182.377774 46.669189 L 179.839138 46.940447 L 177.303778 47.076076 L 174.771688 47.482964 L 172.24286 47.889851 L 169.717289 48.296738 L 167.194968 49.110513 L 164.675892 49.924287 L 162.160053 50.738062 L 159.647446 51.687465 L 157.138065 52.772498 L 154.631902 53.85753 L 152.128953 55.078192 L 149.629211 56.298854 L 147.132669 57.790774 L 144.639322 59.282693 L 142.149163 60.774613 L 139.662187 62.266533 L 137.178387 63.894082 L 134.697756 65.521631 L 132.22029 67.284809 L 129.745982 69.183616 L 127.274826 70.946794 L 124.806816 72.845601 L 122.341946 74.744408 L 119.88021 76.914473 L 117.421602 78.813281 L 114.966116 81.118975 L 112.513746 83.017782 L 110.064486 85.459105 L 107.618331 87.629171 L 105.175274 90.206123 L 102.735309 92.511817 L 100.298431 95.224399 L 97.864633 97.801351 L 95.433911 100.513933 L 93.006258 103.362144 L 90.581668 106.210354 L 88.160135 109.329823 L 85.741654 112.449292 L 83.326219 115.975648 L 80.913825 119.230746 L 78.504465 123.02836 L 76.098133 126.554716 L 73.694825 130.759217 L 71.294533 134.556831 L 68.897254 138.896962 L 66.50298 143.101463 L 64.111707 147.712852 L 61.723429 152.052982 L 59.33814 157.071258 L 56.955834 161.682647 L 54.576506 166.294035 " clip-path="url(#figure-26120b39b4c2-8-pa786eab2ba)" fill="none" stroke="#086e75" stroke-width="2.2" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-26120b39b4c2-8-line2d_27">
+    <path d="M 177.303778 185.906 L 177.303778 11.27 " clip-path="url(#figure-26120b39b4c2-8-pa786eab2ba)" fill="none" stroke-dasharray="1,1.65" stroke-dashoffset="0" stroke="#788490"></path>
+   </g>
+   <g id="figure-26120b39b4c2-8-patch_3">
+    <path d="M 41.894687 185.906 L 41.894687 11.27 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-26120b39b4c2-8-patch_4">
+    <path d="M 320.894687 185.906 L 320.894687 11.27 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-26120b39b4c2-8-patch_5">
+    <path d="M 41.894687 185.906 L 320.894687 185.906 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-26120b39b4c2-8-patch_6">
+    <path d="M 41.894687 11.27 L 320.894687 11.27 " fill="none" stroke="#000000" stroke-width="0.8" stroke-linejoin="miter" stroke-linecap="square"></path>
+   </g>
+   <g id="figure-26120b39b4c2-8-legend_1">
+    <g id="figure-26120b39b4c2-8-patch_7">
+     <path d="M 107.700156 180.906 L 255.089219 180.906 Q 257.089219 180.906 257.089219 178.906 L 257.089219 150.906 Q 257.089219 148.906 255.089219 148.906 L 107.700156 148.906 Q 105.700156 148.906 105.700156 150.906 L 105.700156 178.906 Q 105.700156 180.906 107.700156 180.906 z " fill="#ffffff" opacity="0.8" stroke="#cccccc" stroke-linejoin="miter"></path>
+    </g>
+    <g id="figure-26120b39b4c2-8-line2d_28">
+     <path d="M 109.700156 156.806 L 119.700156 156.806 L 129.700156 156.806 " fill="none" stroke-dasharray="8.14,3.52" stroke-dashoffset="0" stroke="#475467" stroke-width="2.2"></path>
+    </g>
+    <g id="figure-26120b39b4c2-8-text_15">
+     <text font-size="10px" font-family="'MiSans'" text-anchor="start" x="137.700156" y="160.306" transform="rotate(-0 137.700156 160.306)">Initial · 扫描后的均匀光栅</text>
+    </g>
+    <g id="figure-26120b39b4c2-8-line2d_29">
+     <path d="M 109.700156 171.306 L 119.700156 171.306 L 129.700156 171.306 " fill="none" stroke="#086e75" stroke-width="2.2" stroke-linecap="square"></path>
+    </g>
+    <g id="figure-26120b39b4c2-8-text_16">
+     <text font-size="10px" font-family="'MiSans'" text-anchor="start" x="137.700156" y="174.806" transform="rotate(-0 137.700156 174.806)">Final · 伴随优化后</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="figure-26120b39b4c2-8-pa786eab2ba">
+   <rect x="41.894687" y="11.27" width="279" height="174.636"></rect>
+  </clipPath>
+ </defs>
+</svg><figcaption><span class="fig-tag">图 8</span>扫描得到的均匀双层设计（Initial，虚线）与伴随优化后设计（Final，实线）的耦合效率。横轴按 f = c/λ 换算为频率，竖虚线标出优化频点 193.4 THz。曲线据案例保存的光谱图数字化重绘，读数为近似值。</figcaption></figure>
+<p>还有一点容易忽略：优化只盯 1550 nm 一个频点，带宽根本没有进目标函数。案例最后画的光谱是事后检查，不是优化约束。要专门做宽带，目标函数得换成多频加权，那是另一套设置。</p>
+<p>改动集中在靠近入射的几个齿，中段几乎不动。这和切趾的直觉一致：要修的是入口附近的辐射包络，而不是整段周期。</p>
+<h2>这套流程的边界</h2>
+<ul>
+<li><strong>全程 2D。</strong> y 方向用周期边界，等价于无限宽光栅；有限宽度、锥形过渡、横向失配都没有进入模型。案例自己在结尾写明：下一步要建 3D 模型（线性或聚焦），用来验证并可能继续优化。</li>
+<li><strong>材料是非色散常数。</strong> 没有色散，也没有吸收；硅的 3.47 只在这个波段近似成立。</li>
+<li><strong>最优点停在网格上。</strong> 三个扫描分别是 6×6×5、11×11 和 21 点，给出的最优参数是网格最优，不是连续最优。</li>
+<li><strong>反射率的口径。</strong> 96.4% 是上方平面的净通量比，不等于波导回波，也不等于返回光纤模式的功率。</li>
+<li><strong>效率的口径。</strong> 取波导端模式监视器 −x 方向基模的 |a|²，不是端面总功率。</li>
+</ul>
+<h2>怎么用这套流程</h2>
+<p>四步的顺序值得照着走：先扫周期结构定基准，再单独设计反射层，然后定间距，最后才动伴随优化。真正要盯的是第三步——峰谷差接近 20 dB，层厚控制不住，前面三步的收益会被吃掉。</p>
+<p>想自己跑一遍？案例在<a href="https://www.lingcompute.com/photon/learning-center/examples/notebooks/BilayerSiNSiGC">学习中心</a>，<a href="https://www.lingcompute.com/photon/learning-center/example-library">示例库</a>里还有同类的双层结构案例可以对照。国内入口：<a href="https://tidy3d.fangzhen.cloud/">tidy3d.fangzhen.cloud</a>。</p></main><footer class="brand"><img src="../../../../../assets/510b9dc6fc4142dea696bba38799a59fbad636eb6dee1e46604eca8aaa5271d0.png" alt="灵算科技 LingCompute"><p>自有文章及插图：CC BY-NC 4.0；商用请另行联系。商标与另有标注的第三方材料除外。</p><p>默认系统字体；备用字体：<a href="https://hyperos.mi.com/font/en/download/">MiSans（小米）</a>，按其字体许可使用。</p><p>新稿审核以对应GitHub PR记录为准；预览本身不代表审核通过。</p><p><a href="https://github.com/LingCompute/lingcompute-content/blob/bafd89b0e95c9fd0dd9ac97bf8f052c3891111db/content/photon/02-grating-couplers/SOURCES.md">来源、指标口径与素材说明</a></p></footer><nav aria-label="文章导航"><a href="../../index.html">返回文章目录</a></nav></article></body></html>

@@ -1,0 +1,961 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>聚焦切趾光栅耦合器怎么设计？从逐齿计算到 3D 验证</title><link rel="stylesheet" href="../../../../../assets/18c77b82e131d1122ae49e96cd85d7aa80be653e3a1c822ce796329ed8ba7f71.css"><meta name="robots" content="noindex,nofollow"></head><body><article><aside class="meta"><p><strong>待审预览 · PR #63</strong> · <a href="https://github.com/LingCompute/lingcompute-content/pull/63">GitHub 记录</a></p><p>此版本尚待人审，不能作为发布批准。</p><details><summary>版本信息 · 源稿 6b81c8e</summary><p>源稿版本：<code>6b81c8e414e8a28f7ff7ab7a6f7e11780a573d30</code></p><p>排版工具版本：<code>1e1598af3d5e338777af5d92529fd7d8688c9a19</code>。工具改动合并后生效。</p></details></aside><header class="meta"><p>构建预览 · 正式收录以主分支及PR审核记录为准</p><p>灵算光子 · 图解无源光子器件 · 光栅耦合器</p><p>适合：具有光学基础、需要理解和选择集成光子器件的工程师与科研人员</p><p>本文解决：给有波导或 FDTD 基础的读者：从 PDK 和相位匹配式算出逐齿尺寸，画成聚焦版图，再用 2D、3D 仿真检查效率与工艺余量。</p><p>预计阅读 6–11 分钟，实操另计 · 5.9 参考屏</p><p>阅读时长为编辑模型估计；参考视口390×844 CSS像素，不同设备会有差异。</p></header><main id="article-body"><h1>聚焦切趾光栅耦合器怎么设计？从逐齿计算到 3D 验证</h1>
+<p>完成均匀光栅设计后，通常已经找到了能把光送进芯片的周期。接下来，怎样算出每个齿的尺寸，再画成连接窄波导的聚焦版图？本文面向有波导或 FDTD 基础、准备设计第一版切趾光栅的读者。</p>
+<h2>先确定要改哪两件事</h2>
+<p>从芯片向光纤出耦合时，均匀光栅每齿散射的功率比例近似相同。随着剩余导模功率下降，后面的齿辐射得越来越弱，沿传播方向的包络近似指数衰减。光纤基模则近似高斯分布，中间强、两边弱。<strong>切趾</strong>让入口的槽较窄、散射较弱，再沿程改变槽宽，把辐射更多地分配到光纤模场覆盖的区域。<strong>聚焦</strong>则通过弧形齿调整芯片平面内的相位，让光纤入射的光汇向窄波导入口。</p>
+<figure><svg id="figure-6da5f683f3de-1-element-0" x="0px" y="0px" viewBox="0 0 518.4 356.3" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 1：切趾改变沿传播方向的辐射包络，聚焦用弧形齿把入耦合的光汇向窄波导。示意图，齿宽与周期未按比例绘制。" font-family="MiSans, sans-serif">
+<g id="figure-6da5f683f3de-1-patch_2">
+	<g>
+		<path d="M43,179.2h193c5.4,0,8.1-2.7,8.1-8.1v-59.7c0-5.4-2.7-8.1-8.1-8.1H43c-5.4,0-8.1,2.7-8.1,8.1v59.7    C34.9,176.5,37.6,179.2,43,179.2z" fill="#F1F7FE"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_3">
+	<g>
+		<path d="M282.4,179.2h193c5.4,0,8.1-2.7,8.1-8.1v-59.7c0-5.4-2.7-8.1-8.1-8.1h-193c-5.4,0-8.1,2.7-8.1,8.1v59.7    C274.3,176.5,277,179.2,282.4,179.2z" fill="#F1F7FE"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_4">
+	<g>
+		<path d="M43,312.6h193c5.4,0,8.1-2.7,8.1-8.1v-77.4c0-5.4-2.7-8.1-8.1-8.1H43c-5.4,0-8.1,2.7-8.1,8.1v77.4    C34.9,309.9,37.6,312.6,43,312.6z" fill="#F1F7FE"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_5">
+	<g>
+		<path d="M282.4,312.6h193c5.4,0,8.1-2.7,8.1-8.1v-77.4c0-5.4-2.7-8.1-8.1-8.1h-193c-5.4,0-8.1,2.7-8.1,8.1v77.4    C274.3,309.9,277,312.6,282.4,312.6z" fill="#F1F7FE"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-text_1">
+	<text transform="matrix(1 0 0 1 29.88 29.8982)" fill="#4E9BE8" font-family="MiSans" font-size="13.5px" font-weight="600">为什么能到 −2 dB</text>
+</g>
+<g id="figure-6da5f683f3de-1-text_2">
+	<text transform="matrix(1 0 0 1 29.88 59.825)" fill="#12263A" font-family="MiSans" font-size="25px" font-weight="600">切趾与聚焦，各修一件事</text>
+</g>
+<g id="figure-6da5f683f3de-1-text_3">
+	<text transform="matrix(1 0 0 1 29.88 337.7455)" fill="#8A9BAB" font-family="MiSans" font-size="10px" font-weight="500">示意图，只表达机制，不是本次仿真数据。</text>
+</g>
+<g id="figure-6da5f683f3de-1-patch_6">
+	<g>
+		<path d="M44,151.7h191.5v-7.6H44V151.7z" fill="#0B4C9C"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_7">
+	<g>
+		<path d="M283.4,151.7h191.5v-7.6H283.4V151.7z" fill="#0B4C9C"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_8">
+	<g>
+		<path d="M50,144.2h8.6v-9.6H50V144.2z" fill="#E8823C"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_9">
+	<g>
+		<path d="M72.2,144.2h8.6v-9.6h-8.6V144.2z" fill="#E8823C"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_10">
+	<g>
+		<path d="M94.4,144.2h8.6v-9.6h-8.6V144.2z" fill="#E8823C"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_11">
+	<g>
+		<path d="M116.6,144.2h8.6v-9.6h-8.6V144.2z" fill="#E8823C"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_12">
+	<g>
+		<path d="M138.7,144.2h8.6v-9.6h-8.6V144.2z" fill="#E8823C"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_13">
+	<g>
+		<path d="M160.9,144.2h8.6v-9.6h-8.6V144.2z" fill="#E8823C"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_14">
+	<g>
+		<path d="M183.1,144.2h8.6v-9.6h-8.6V144.2z" fill="#E8823C"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_15">
+	<g>
+		<path d="M289.4,144.2H300v-9.6h-10.6V144.2z" fill="#E8823C"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_16">
+	<g>
+		<path d="M311.6,144.2h9.6v-9.6h-9.6V144.2z" fill="#E8823C"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_17">
+	<g>
+		<path d="M333.8,144.2h8.6v-9.6h-8.6V144.2z" fill="#E8823C"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_18">
+	<g>
+		<path d="M356,144.2h7.6v-9.6H356V144.2z" fill="#E8823C"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_19">
+	<g>
+		<path d="M378.1,144.2h6.6v-9.6h-6.6V144.2z" fill="#E8823C"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_20">
+	<g>
+		<path d="M400.3,144.2h5.5v-9.6h-5.5V144.2z" fill="#E8823C"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-patch_21">
+	<g>
+		<path d="M422.5,144h4.5v-9.6h-4.5V144z" fill="#E8823C"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_2">
+	<g>
+		<path d="M66.2,278.3h147.7" fill="none" stroke="#1F6FD0" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="round" stroke-opacity="0.6"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_3">
+	<g>
+		<path d="M87.3,278.3h126.5" fill="none" stroke="#1F6FD0" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="round" stroke-opacity="0.6"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_4">
+	<g>
+		<path d="M108.5,278.3h105.3" fill="none" stroke="#1F6FD0" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="round" stroke-opacity="0.6"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_5">
+	<g>
+		<path d="M129.7,278.3h84.2" fill="none" stroke="#1F6FD0" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="round" stroke-opacity="0.6"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_6">
+	<g>
+		<path d="M150.8,278.3h63" fill="none" stroke="#1F6FD0" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="round" stroke-opacity="0.6"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_7">
+	<g>
+		<path d="M323.7,295l119.4-16.7" fill="none" stroke="#1F6FD0" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="round" stroke-opacity="0.55"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_8">
+	<g>
+		<path d="M323.7,286.7l119.4-8.4" fill="none" stroke="#1F6FD0" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="round" stroke-opacity="0.55"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_9">
+	<g>
+		<path d="M323.7,278.4l119.4-0.1" fill="none" stroke="#1F6FD0" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="round" stroke-opacity="0.55"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_10">
+	<g>
+		<path d="M323.7,270.1l119.4,8.2" fill="none" stroke="#1F6FD0" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="round" stroke-opacity="0.55"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_11">
+	<g>
+		<path d="M323.7,261.8l119.4,16.6" fill="none" stroke="#1F6FD0" stroke-width="1.2" stroke-linecap="square" stroke-linejoin="round" stroke-opacity="0.55"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-text_4">
+	<text transform="matrix(1 0 0 1 32.4 91.8268)" fill="#0B4C9C" font-family="MiSans" font-size="13.5px" font-weight="500">① 切趾：让每道齿漏出的强度不一样</text>
+</g>
+<g id="figure-6da5f683f3de-1-text_5">
+	<text transform="matrix(1 0 0 1 43.992 124.9845)" fill="#12263A" font-family="MiSans" font-size="12.5px" font-weight="600">均匀</text>
+</g>
+<g id="figure-6da5f683f3de-1-text_6">
+	<text transform="matrix(1 0 0 1 49.752 169.7776)" fill="#4A6076" font-family="MiSans" font-size="10px" font-weight="500">包络像指数衰减，和光纤的高斯模对不上</text>
+</g>
+<g id="figure-6da5f683f3de-1-text_7">
+	<text transform="matrix(1 0 0 1 283.392 124.9845)" fill="#12263A" font-family="MiSans" font-size="12.5px" font-weight="600">切趾</text>
+</g>
+<g id="figure-6da5f683f3de-1-text_8">
+	<text transform="matrix(1 0 0 1 294.152 169.7472)" fill="#4A6076" font-family="MiSans" font-size="10px" font-weight="500">入口高硅填充、弱散射；沿程整形包络</text>
+</g>
+<g id="figure-6da5f683f3de-1-text_9">
+	<text transform="matrix(1 0 0 1 32.4 207.8956)" fill="#0B4C9C" font-family="MiSans" font-size="13.5px" font-weight="500">② 聚焦：片内会聚到窄波导入口（俯视示意）</text>
+</g>
+<g id="figure-6da5f683f3de-1-text_10">
+	<text transform="matrix(1 0 0 1 43.992 241.8929)" fill="#12263A" font-family="MiSans" font-size="12.5px" font-weight="600">直线光栅 → 需宽锥过渡</text>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_12">
+	<g>
+		<path d="M57.6,296v-35.3" fill="none" stroke="#E8823C" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="round"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_13">
+	<g>
+		<path d="M78.8,296v-35.3" fill="none" stroke="#E8823C" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="round"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_14">
+	<g>
+		<path d="M99.9,296v-35.3" fill="none" stroke="#E8823C" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="round"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_15">
+	<g>
+		<path d="M121.1,296v-35.3" fill="none" stroke="#E8823C" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="round"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_16">
+	<g>
+		<path d="M142.3,296v-35.3" fill="none" stroke="#E8823C" stroke-width="2.6" stroke-linecap="square" stroke-linejoin="round"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-text_11">
+	<text transform="matrix(1 0 0 1 217.368 280.9836)" fill="#0B4C9C" font-family="MiSans" font-size="10px" font-weight="500">宽端</text>
+</g>
+<g id="figure-6da5f683f3de-1-text_12">
+	<text transform="matrix(1 0 0 1 283.392 241.8929)" fill="#12263A" font-family="MiSans" font-size="12.5px" font-weight="600">弧形齿 → 片内窄波导入口</text>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_17">
+	<g>
+		<path d="M340.5,288.3l-0.3-0.5l-0.2-0.5l-0.2-0.5l-0.2-0.5l-0.2-0.5l-0.2-0.5l-0.2-0.5l-0.2-0.5l-0.2-0.5l-0.1-0.5    l-0.1-0.5l-0.1-0.5l-0.1-0.5l-0.1-0.5l-0.1-0.5l-0.1-0.5l0-0.5l0-0.5l0-0.5v-0.5l0-0.5l0-0.5l0-0.5l0.1-0.5l0.1-0.5l0.1-0.5    l0.1-0.5l0.1-0.5l0.1-0.5l0.1-0.5l0.2-0.5l0.2-0.5l0.2-0.5l0.2-0.5l0.2-0.5l0.2-0.5l0.2-0.5l0.2-0.5l0.3-0.5" fill="none" stroke="#E8823C" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="round"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_18">
+	<g>
+		<path d="M333.6,292.7l-0.4-0.7l-0.4-0.7l-0.3-0.7l-0.3-0.7l-0.3-0.7l-0.3-0.7l-0.3-0.7l-0.2-0.7l-0.2-0.7l-0.2-0.7    l-0.2-0.8l-0.2-0.8l-0.1-0.8l-0.1-0.8l-0.1-0.8l-0.1-0.8l-0.1-0.8l0-0.8l0-0.8v-0.8l0-0.8l0-0.8l0.1-0.8l0.1-0.8l0.1-0.8l0.1-0.8    l0.1-0.8l0.2-0.8l0.2-0.8l0.2-0.7l0.2-0.7l0.2-0.7l0.3-0.7l0.3-0.7l0.3-0.7l0.3-0.7l0.3-0.7l0.4-0.7l0.4-0.7" fill="none" stroke="#E8823C" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="round"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_19">
+	<g>
+		<path d="M326.8,297.1l-0.5-0.9l-0.5-0.9l-0.4-0.9l-0.4-0.9l-0.4-0.9l-0.4-0.9l-0.3-0.9l-0.3-1l-0.3-1l-0.3-1l-0.2-1    l-0.2-1l-0.2-1l-0.2-1l-0.1-1l-0.1-1l-0.1-1l-0.1-1l0-1v-1l0-1l0.1-1l0.1-1l0.1-1l0.1-1l0.2-1l0.2-1l0.2-1l0.2-1l0.3-1l0.3-1    l0.3-1l0.3-0.9l0.4-0.9l0.4-0.9l0.4-0.9l0.4-0.9l0.5-0.9l0.5-0.9" fill="none" stroke="#E8823C" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="round"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_20">
+	<g>
+		<path d="M319.9,301.6l-0.6-1.1l-0.6-1.1l-0.6-1.1l-0.5-1.1l-0.5-1.1l-0.5-1.2l-0.4-1.2l-0.4-1.2l-0.4-1.2l-0.3-1.2    l-0.3-1.2l-0.3-1.2l-0.2-1.2l-0.2-1.2L314,284l-0.1-1.2l-0.1-1.2l-0.1-1.3l0-1.3v-1.3l0-1.3l0.1-1.3l0.1-1.2l0.1-1.2l0.2-1.2    l0.2-1.2l0.2-1.2l0.3-1.2l0.3-1.2l0.3-1.2l0.4-1.2l0.4-1.2l0.4-1.2l0.5-1.2l0.5-1.1l0.5-1.1l0.6-1.1l0.6-1.1l0.6-1.1" fill="none" stroke="#E8823C" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="round"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_21">
+	<g>
+		<path d="M313,306l-0.7-1.3l-0.7-1.3l-0.7-1.3l-0.6-1.3l-0.6-1.4l-0.5-1.4l-0.5-1.4l-0.5-1.4l-0.4-1.4l-0.4-1.4    l-0.4-1.4l-0.3-1.5l-0.3-1.5l-0.2-1.5L306,285l-0.2-1.5l-0.1-1.5l-0.1-1.5l0-1.5v-1.5l0-1.5l0.1-1.5l0.1-1.5l0.2-1.5l0.2-1.5    l0.2-1.5l0.3-1.5l0.3-1.5l0.4-1.4l0.4-1.4l0.4-1.4l0.5-1.4l0.5-1.4l0.5-1.4l0.6-1.4l0.6-1.3l0.7-1.3l0.7-1.3l0.7-1.3" fill="none" stroke="#E8823C" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="round"></path>
+	</g>
+</g>
+<g id="figure-6da5f683f3de-1-text_13">
+	<text transform="matrix(1 0 0 1 448.2 280.9836)" fill="#0B4C9C" font-family="MiSans" font-size="10px" font-weight="500">入口</text>
+</g>
+<g id="figure-6da5f683f3de-1-line2d_22">
+	<g>
+		<g>
+			<g>
+				<path id="figure-6da5f683f3de-1-md1d86d300d" d="M443.2,281.3c0.8,0,1.6-0.3,2.1-0.9c0.6-0.6,0.9-1.3,0.9-2.1s-0.3-1.6-0.9-2.1      c-0.6-0.6-1.3-0.9-2.1-0.9s-1.6,0.3-2.1,0.9c-0.6,0.6-0.9,1.3-0.9,2.1s0.3,1.6,0.9,2.1C441.6,281,442.4,281.3,443.2,281.3z" fill="#0B4C9C" stroke="#0B4C9C" stroke-linejoin="round"></path>
+			</g>
+		</g>
+	</g>
+</g>
+</svg><figcaption><span class="fig-tag">图 1</span>切趾改变沿传播方向的辐射包络，聚焦用弧形齿把入耦合的光汇向窄波导。示意图，齿宽与周期未按比例绘制。</figcaption></figure>
+<h2>用相位匹配算出每一齿</h2>
+<p>设计前，先确定工作波长、偏振、光纤模场与倾角，再从工艺设计套件（PDK）中查明层厚、可用刻蚀深度、最小线宽和间距。以本文的 SOI 案例为例，设计波长是 1550 nm，目标为 TE 基模，硅层厚 220 nm，光纤模场直径取 10.4 μm。光纤在空气中相对法线倾斜 14.5°，折算到折射率 1.44 的二氧化硅上包层中约为 10°。在相位匹配公式中，折射率和角度要取自同一介质。</p>
+<p>对每个候选刻蚀深度，用模式求解器分别求宽硅板未刻蚀区和刻蚀区的 TE 有效折射率 nₒ、nₑ。横截面厚度分别取硅层全厚和刻蚀后剩余厚度。令 xᵢ 为第 i 个周期起点到首周期起点的距离，Fᵢ 为该周期内<strong>未刻蚀硅齿</strong>的宽度比例。先按线性切趾确定 Fᵢ，再根据一阶相位匹配估算周期 Λᵢ。</p>
+<p class="eq">F<sub>i</sub> = F<sub>0</sub> − R x<sub>i</sub><br>n<sub>eff,i</sub> ≈ F<sub>i</sub> n<sub>o</sub> + (1 − F<sub>i</sub>) n<sub>e</sub><br>Λ<sub>i</sub> ≈ λ<sub>0</sub> / (n<sub>eff,i</sub> − n<sub>c</sub> sin θ<sub>c</sub>)</p>
+
+<p>从 x₁ = 0 开始。硅齿宽取 FᵢΛᵢ，槽宽取 (1 − Fᵢ)Λᵢ，下一周期从 xᵢ + Λᵢ 开始。nₒ 大于 nₑ 时，Fᵢ 越小，按这个模型得到的周期越长。固定周期只改槽宽，会同时改变局部相位匹配。线性切趾和折射率加权用于估算首版尺寸，散射强度与槽宽的实际关系仍需通过仿真核对。这个方法可追溯到同时调整填充比例和周期的设计策略。<a href="https://doi.org/10.1038/s41598-017-16505-z">Marchetti 等，2017</a></p>
+<h3>两个周期怎样落到尺寸表</h3>
+<p>以下用假设的模式折射率 nₒ = 2.80、nₑ = 2.40 演算。先在周期公式中代入 nₒ，得到参考周期约 0.608 μm。按官方案例的做法，用 100 nm 最小特征尺寸给首齿比例赋初值，得到 F₀ ≈ 1 − 0.10 / 0.608 ≈ 0.836。取 R = 0.031 μm⁻¹，可算出下表。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>周期起点</th>
+<th>周期</th>
+<th>硅齿宽 / 槽宽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 齿，0</td>
+<td>624 nm</td>
+<td>521 / 103 nm</td>
+</tr>
+<tr>
+<td>第 2 齿，624 nm</td>
+<td>626 nm</td>
+<td>511 / 115 nm</td>
+</tr>
+</tbody>
+</table></div>
+<p>计算时保留未取整的尺寸，到导出版图时再按工艺网格取整。逐齿检查 0 &lt; Fᵢ &lt; 1，并对取整后的齿宽、槽宽和弧端做设计规则检查。如果齿或槽超出工艺范围，调整 F₀、R 或齿数后重算全表，以免局部改宽后破坏相位。更换工艺后，宜先用不同槽宽的均匀光栅标定散射强度，再根据目标高斯包络选择几何尺寸，通常比直接沿用原来的线性斜率更稳妥。<a href="https://arxiv.org/html/2002.05885">Zhao 与 Fan，2020</a></p>
+<h2>先用二维选参数，再画弧齿</h2>
+<ol>
+<li><strong>先筛刻蚀深度和切趾斜率。</strong> 在沿光栅中心轴的 x–z 截面做 2D FDTD。对每个刻蚀深度重算 nₑ，再扫 R 与光斑中心位置。以高斯束入射，在窄波导一侧用模式监视器读目标方向的 TE 基模功率。保留 R = 0 的均匀对照，并同样优化光斑位置。2D 用于筛选纵向参数，横向会聚留给 3D 验证。</li>
+<li><strong>把逐齿表转成扇形版图。</strong> 案例用同心圆弧近似等相位曲线，扇形全开角 40°，首个周期从半径 16 μm 处开始，共 25 个周期。每个周期从内向外先留刻蚀槽、再画未刻蚀硅齿，径向尺寸直接取逐齿表。圆心靠近窄波导与扇形的连接端。倾角或横向孔径变大时，比较圆弧与等相位曲线的 3D 结果，检查边缘齿的相位误差。</li>
+<li><strong>用 3D 检查光谱和工艺余量。</strong> 先在 3D 中微调光斑位置与倾角，再扫波长与横向偏移，并检查刻蚀深度和线宽偏差下的效率。除目标波导模式外，记录向下净通量。若关心激光反馈，用波导基模出耦合激励，在输入侧做反向基模投影。若要量化切趾本身的收益，保持材料层叠、刻蚀深度、扇形几何和端口口径一致，仅比较均匀与切趾两版。</li>
+</ol>
+<figure><img alt="图 2：1550 nm 入耦合仿真的电场幅值 |Ey|。俯视图可追踪场向窄波导收拢，剖面可辨认倾斜入射与波导层。图中颜色表示场幅值，向下泄漏比例由通量监视器另行求得。" src="../../../../../assets/67ccdf92d953bdf0d49be5f2908284609721ef283117c8cd8a1d4c239fde48c2.png"><figcaption><span class="fig-tag">图 2</span>1550 nm 入耦合仿真的电场幅值 |Ey|。俯视图可追踪场向窄波导收拢，剖面可辨认倾斜入射与波导层。图中颜色表示场幅值，向下泄漏比例由通量监视器另行求得。</figcaption></figure>
+<figure><img alt="动画：同一入耦合仿真在固定高度的 XY 平面显示 Re(Ey) 随相位变化，波长为 1550 nm。画面起伏表示单频电场值。" src="../../../../../assets/06c5d4673c235a6ecb050b323b7106b8a05f197b75b8e271ffc482f7a5d72a87.gif"><figcaption><span class="fig-tag">动画</span>同一入耦合仿真在固定高度的 XY 平面显示 Re(Ey) 随相位变化，波长为 1550 nm。画面起伏表示单频电场值。</figcaption></figure>
+<h2>用光谱和功率收支验收</h2>
+<p><a href="https://www.lingcompute.com/photon/learning-center/examples/notebooks/FocusedApodGC">官方案例</a>用 8 个刻蚀深度、6 个切趾斜率和 5 个光斑位置筛选 2D 结构，报告约 −1.9 dB 的最佳值。本项目已有的 3D 仿真采用 90 nm 刻蚀、R = 0.031 μm⁻¹、光斑沿轴位置参数 5.0 μm。这组结构在 1554 nm 的基模耦合效率为 <strong>−2.08 dB（约 62%）</strong>。均匀光栅案例的峰值为 −4.20 dB，两组仿真的层叠、刻蚀和版图均有差异，2.12 dB 只能作为案例峰值之差。</p>
+<figure><svg id="figure-50e5d49b8330-4-element-0" x="0px" y="0px" viewBox="0 0 492.2 252" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 3：左侧为 3D 仿真的目标波导基模耦合光谱，峰值在 1554 nm。右侧对照基模功率与两项平面通量，均以入射功率归一化。1550 nm 处净下行约 27%，向上总反射约 11%。" font-family="MiSans, sans-serif">
+<g id="figure-50e5d49b8330-4-figure_1">
+	<g id="figure-50e5d49b8330-4-axes_1">
+		<g id="figure-50e5d49b8330-4-patch_2">
+			<path d="M42.6,209.1h180.1V46H42.6V209.1z" fill="#FFFFFF"></path>
+		</g>
+		<g id="figure-50e5d49b8330-4-matplotlib.axis_1">
+			<g id="figure-50e5d49b8330-4-xtick_1">
+				<g id="figure-50e5d49b8330-4-line2d_1">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_1_" x="42.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000068670807256153793950000016862683095761923994_">
+							<use href="#figure-50e5d49b8330-4-SVGID_1_"></use>
+						</clipPath>
+
+							<path d="        M50.8,209.1V46" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000068670807256153793950000016862683095761923994_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_2">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m8ebb62e1c1" d="M50.8,209.1v3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_1">
+					<text transform="matrix(1 0 0 1 40.8439 224.51)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">1.52</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-xtick_2">
+				<g id="figure-50e5d49b8330-4-line2d_3">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_00000078731498256720229160000010623041271861600139_" x="42.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000172410418118914200120000007722196718376743560_">
+							<use href="#figure-50e5d49b8330-4-SVGID_00000078731498256720229160000010623041271861600139_"></use>
+						</clipPath>
+
+							<path d="        M105.4,209.1V46" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000172410418118914200120000007722196718376743560_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_4">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m8ebb62e1c1_00000143580496259737241510000017007413120352563845_" d="M105.4,209.1v3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_2">
+					<text transform="matrix(1 0 0 1 95.3088 224.51)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">1.54</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-xtick_3">
+				<g id="figure-50e5d49b8330-4-line2d_5">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_00000032643402224785849270000003779769807584534433_" x="42.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000106135558960101489260000013263289873012820096_">
+							<use href="#figure-50e5d49b8330-4-SVGID_00000032643402224785849270000003779769807584534433_"></use>
+						</clipPath>
+
+							<path d="        M160,209.1V46" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000106135558960101489260000013263289873012820096_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_6">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m8ebb62e1c1_00000082361418505582645320000010958319485031419787_" d="M160,209.1v3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_3">
+					<text transform="matrix(1 0 0 1 149.8277 224.51)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">1.56</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-xtick_4">
+				<g id="figure-50e5d49b8330-4-line2d_7">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_00000074432275653839809180000002209316001518107564_" x="42.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000111169601631568008670000000049490187261971844_">
+							<use href="#figure-50e5d49b8330-4-SVGID_00000074432275653839809180000002209316001518107564_"></use>
+						</clipPath>
+
+							<path d="        M214.6,209.1V46" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000111169601631568008670000000049490187261971844_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_8">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m8ebb62e1c1_00000109020586516874506440000011134841345024996791_" d="M214.6,209.1v3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_4">
+					<text transform="matrix(1 0 0 1 204.3225 224.51)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">1.58</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-text_5">
+				<text transform="matrix(1 0 0 1 97.2336 244.1942)" fill="#12263A" font-family="MiSans" font-size="13px" font-weight="500">波长（μm）</text>
+			</g>
+		</g>
+		<g id="figure-50e5d49b8330-4-matplotlib.axis_2">
+			<g id="figure-50e5d49b8330-4-ytick_1">
+				<g id="figure-50e5d49b8330-4-line2d_9">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_00000045587996254424093230000008738499593133054336_" x="42.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000013908683400629826280000012970307198235423669_">
+							<use href="#figure-50e5d49b8330-4-SVGID_00000045587996254424093230000008738499593133054336_"></use>
+						</clipPath>
+
+							<path d="        M42.6,197.7h180.1" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000013908683400629826280000012970307198235423669_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_10">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m0d29a9405a" d="M42.6,197.7h-3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_6">
+					<text transform="matrix(1 0 0 1 24.1874 202.1198)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">-5</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-ytick_2">
+				<g id="figure-50e5d49b8330-4-line2d_11">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_00000105403432671095076840000003549566865077326777_" x="42.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000061449525673615931100000009514854410917759389_">
+							<use href="#figure-50e5d49b8330-4-SVGID_00000105403432671095076840000003549566865077326777_"></use>
+						</clipPath>
+
+							<path d="        M42.6,148.3h180.1" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000061449525673615931100000009514854410917759389_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_12">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m0d29a9405a_00000062902211350889958310000011667724229408952735_" d="M42.6,148.3h-3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_7">
+					<text transform="matrix(1 0 0 1 24.1874 152.6949)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">-4</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-ytick_3">
+				<g id="figure-50e5d49b8330-4-line2d_13">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_00000121267401513351766300000015565235470104521373_" x="42.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000132775939921978472080000008605187646136816025_">
+							<use href="#figure-50e5d49b8330-4-SVGID_00000121267401513351766300000015565235470104521373_"></use>
+						</clipPath>
+
+							<path d="        M42.6,98.8h180.1" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000132775939921978472080000008605187646136816025_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_14">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m0d29a9405a_00000034784567434211575640000010115434358259808909_" d="M42.6,98.8h-3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_8">
+					<text transform="matrix(1 0 0 1 24.5832 103.2701)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">-3</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-ytick_4">
+				<g id="figure-50e5d49b8330-4-line2d_15">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_00000132066783662707567020000013284837689931205532_" x="42.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000170988317027142328370000010167938890146932147_">
+							<use href="#figure-50e5d49b8330-4-SVGID_00000132066783662707567020000013284837689931205532_"></use>
+						</clipPath>
+
+							<path d="        M42.6,49.4h180.1" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000170988317027142328370000010167938890146932147_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_16">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m0d29a9405a_00000044888839619564705460000013022151958590180490_" d="M42.6,49.4h-3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_9">
+					<text transform="matrix(1 0 0 1 24.6312 53.8453)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">-2</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-text_10">
+				<text transform="matrix(6.123234e-17 -1 1 6.123234e-17 16.82 174.4894)" fill="#12263A" font-family="MiSans" font-size="13px" font-weight="500">耦合效率（dB）</text>
+			</g>
+		</g>
+		<g id="figure-50e5d49b8330-4-line2d_17">
+			<g>
+				<defs>
+					<rect id="figure-50e5d49b8330-4-SVGID_00000017495713021227632600000018088332401335269564_" x="42.6" y="46" width="180.1" height="163.1"></rect>
+				</defs>
+				<clipPath id="figure-50e5d49b8330-4-SVGID_00000089552466163384462590000012712620694343963784_">
+					<use href="#figure-50e5d49b8330-4-SVGID_00000017495713021227632600000018088332401335269564_"></use>
+				</clipPath>
+
+					<path d="      M42.6,102.9h180.1" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000089552466163384462590000012712620694343963784_)" fill="none" stroke="#8FB6D9" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="6,3.6"></path>
+			</g>
+		</g>
+		<g id="figure-50e5d49b8330-4-line2d_18">
+			<g>
+				<defs>
+					<rect id="figure-50e5d49b8330-4-SVGID_00000003797949204575413260000009013714153200753307_" x="42.6" y="46" width="180.1" height="163.1"></rect>
+				</defs>
+				<clipPath id="figure-50e5d49b8330-4-SVGID_00000161601548903592531820000008604945143016138631_">
+					<use href="#figure-50e5d49b8330-4-SVGID_00000003797949204575413260000009013714153200753307_"></use>
+				</clipPath>
+
+					<path d="      M42.6,201.7h180.1" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000161601548903592531820000008604945143016138631_)" fill="none" stroke="#D9E3EC" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="6,3.6"></path>
+			</g>
+		</g>
+		<g id="figure-50e5d49b8330-4-line2d_19">
+			<g>
+				<defs>
+					<rect id="figure-50e5d49b8330-4-SVGID_00000107566877053399343810000007622819550312923827_" x="42.6" y="46" width="180.1" height="163.1"></rect>
+				</defs>
+				<clipPath id="figure-50e5d49b8330-4-SVGID_00000057833492692192122530000002791587570947234986_">
+					<use href="#figure-50e5d49b8330-4-SVGID_00000107566877053399343810000007622819550312923827_"></use>
+				</clipPath>
+
+					<path d="      M50.8,183.9l2.7-7.6l2.7-7.3l2.7-7.1l2.7-6.9l2.7-6.7l2.7-6.5l2.7-6.4l2.7-6.2l2.7-5.9l2.7-5.7l2.7-5.5l2.7-5.2l2.7-4.9l2.7-4.6      l2.7-4.3l2.7-4l2.7-3.8l2.7-3.5l2.7-3.2l2.7-3l2.7-2.8l2.7-2.6l2.7-2.4l2.7-2.2l2.7-2.1l2.7-1.9l2.7-1.7l2.7-1.6l2.7-1.4      l2.7-1.2l2.7-1l2.7-0.7l2.7-0.4l2.7-0.2l2.7,0.1l2.7,0.4l2.7,0.7l2.7,1l2.7,1.3l2.7,1.5l2.7,1.7l2.7,1.9l2.7,2.1l2.7,2.3      l2.7,2.4l2.7,2.5l2.7,2.7l2.7,2.8l2.7,2.9l2.7,3.1l2.7,3.3l2.7,3.5l2.7,3.7l2.7,4l2.7,4.2l2.7,4.5l2.7,4.8l2.7,5.1l2.7,5.4      l2.7,5.6" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000057833492692192122530000002791587570947234986_)" fill="none" stroke="#0B4C9C" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="round"></path>
+			</g>
+		</g>
+		<g id="figure-50e5d49b8330-4-patch_3">
+			<path d="M42.6,209.1V46" fill="none" stroke="#D6E2EC" stroke-linecap="square"></path>
+		</g>
+		<g id="figure-50e5d49b8330-4-patch_4">
+			<path d="M222.8,209.1V46" fill="none" stroke="#D6E2EC" stroke-linecap="square"></path>
+		</g>
+		<g id="figure-50e5d49b8330-4-patch_5">
+			<path d="M42.6,209.1h180.1" fill="none" stroke="#D6E2EC" stroke-linecap="square"></path>
+		</g>
+		<g id="figure-50e5d49b8330-4-patch_6">
+			<path d="M42.6,46h180.1" fill="none" stroke="#D6E2EC" stroke-linecap="square"></path>
+		</g>
+		<g id="figure-50e5d49b8330-4-patch_7">
+			<path d="M172.5,64.2c-9-3.4-18-6.7-27-10.1" fill="none" stroke="#8A9BAB" stroke-linecap="round" stroke-linejoin="round"></path>
+		</g>
+		<g id="figure-50e5d49b8330-4-text_11">
+			<text transform="matrix(1 0 0 1 176.3507 72.5562)" fill="#12263A" font-family="MiSans" font-size="10.5px" font-weight="500">-2.08 dB</text>
+			<text transform="matrix(1 0 0 1 176.3507 84.0851)" fill="#12263A" font-family="MiSans" font-size="10.5px" font-weight="500">@ 1554 nm</text>
+		</g>
+		<g id="figure-50e5d49b8330-4-text_12">
+			<text transform="matrix(1 0 0 1 56.2508 98.9126)" fill="#4A6076" font-family="MiSans" font-size="9.5px" font-weight="500">−1 dB</text>
+		</g>
+		<g id="figure-50e5d49b8330-4-text_13">
+			<text transform="matrix(1 0 0 1 56.2508 197.7623)" fill="#4A6076" font-family="MiSans" font-size="9.5px" font-weight="500">−3 dB</text>
+		</g>
+		<g id="figure-50e5d49b8330-4-text_14">
+			<text transform="matrix(1 0 0 1 102.678 22.1979)" fill="#12263A" font-family="MiSans" font-size="12px" font-weight="500">聚焦切趾：</text>
+			<text transform="matrix(1 0 0 1 93.5571 38.028)" fill="#12263A" font-family="MiSans" font-size="12px" font-weight="500">峰值 −2.08 dB</text>
+		</g>
+		<g id="figure-50e5d49b8330-4-line2d_20">
+			<g>
+				<defs>
+					<rect id="figure-50e5d49b8330-4-SVGID_00000048489253521316650950000014105046700270940832_" x="42.6" y="46" width="180.1" height="163.1"></rect>
+				</defs>
+				<clipPath id="figure-50e5d49b8330-4-SVGID_00000181069871689731323180000017191097147257029815_">
+					<use href="#figure-50e5d49b8330-4-SVGID_00000048489253521316650950000014105046700270940832_"></use>
+				</clipPath>
+				<g clip-path="url(#figure-50e5d49b8330-4-SVGID_00000181069871689731323180000017191097147257029815_)">
+					<g>
+						<path id="figure-50e5d49b8330-4-m58fd37e417" d="M143.6,57.4c1.1,0,2.1-0.4,2.8-1.2c0.8-0.8,1.2-1.8,1.2-2.8c0-1.1-0.4-2.1-1.2-2.8        s-1.8-1.2-2.8-1.2s-2.1,0.4-2.8,1.2s-1.2,1.8-1.2,2.8c0,1.1,0.4,2.1,1.2,2.8C141.5,57,142.5,57.4,143.6,57.4z" fill="#E8823C" stroke="#E8823C" stroke-linejoin="round"></path>
+					</g>
+				</g>
+			</g>
+		</g>
+	</g>
+	<g id="figure-50e5d49b8330-4-axes_2">
+		<g id="figure-50e5d49b8330-4-patch_8">
+			<path d="M293.6,209.1h180.1V46H293.6V209.1z" fill="#FFFFFF"></path>
+		</g>
+		<g id="figure-50e5d49b8330-4-matplotlib.axis_3">
+			<g id="figure-50e5d49b8330-4-xtick_5">
+				<g id="figure-50e5d49b8330-4-line2d_21">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_00000142866383568203564020000004728328441863958932_" x="293.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000011024012249645182040000010376102653114164107_">
+							<use href="#figure-50e5d49b8330-4-SVGID_00000142866383568203564020000004728328441863958932_"></use>
+						</clipPath>
+
+							<path d="        M293.6,209.1V46" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000011024012249645182040000010376102653114164107_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_22">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m8ebb62e1c1_00000152944395451619509570000007011987928369058181_" d="M293.6,209.1v3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_15">
+					<text transform="matrix(1 0 0 1 283.6805 224.51)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">1.52</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-xtick_6">
+				<g id="figure-50e5d49b8330-4-line2d_23">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_00000168805806714369420760000015810096804805624254_" x="293.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000111877409890365208500000015465530600686132624_">
+							<use href="#figure-50e5d49b8330-4-SVGID_00000168805806714369420760000015810096804805624254_"></use>
+						</clipPath>
+
+							<path d="        M353.7,209.1V46" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000111877409890365208500000015465530600686132624_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_24">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m8ebb62e1c1_00000121999261758382113560000016612806379499501978_" d="M353.7,209.1v3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_16">
+					<text transform="matrix(1 0 0 1 343.6044 224.51)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">1.54</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-xtick_7">
+				<g id="figure-50e5d49b8330-4-line2d_25">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_00000030445019940002303930000008504990674006252186_" x="293.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000043428218033300326550000003963557764842806924_">
+							<use href="#figure-50e5d49b8330-4-SVGID_00000030445019940002303930000008504990674006252186_"></use>
+						</clipPath>
+
+							<path d="        M413.7,209.1V46" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000043428218033300326550000003963557764842806924_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_26">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m8ebb62e1c1_00000054986943213633115610000012851633623888974249_" d="M413.7,209.1v3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_17">
+					<text transform="matrix(1 0 0 1 403.5824 224.51)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">1.56</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-xtick_8">
+				<g id="figure-50e5d49b8330-4-line2d_27">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_00000048498127970014053990000002811878069583033786_" x="293.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000083781206272455915610000009203939820290496416_">
+							<use href="#figure-50e5d49b8330-4-SVGID_00000048498127970014053990000002811878069583033786_"></use>
+						</clipPath>
+
+							<path d="        M473.8,209.1V46" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000083781206272455915610000009203939820290496416_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_28">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m8ebb62e1c1_00000018953845306463747860000018109759855393537412_" d="M473.8,209.1v3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_18">
+					<text transform="matrix(1 0 0 1 463.5363 224.51)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">1.58</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-text_19">
+				<text transform="matrix(1 0 0 1 348.2588 244.1942)" fill="#12263A" font-family="MiSans" font-size="13px" font-weight="500">波长（μm）</text>
+			</g>
+		</g>
+		<g id="figure-50e5d49b8330-4-matplotlib.axis_4">
+			<g id="figure-50e5d49b8330-4-ytick_5">
+				<g id="figure-50e5d49b8330-4-line2d_29">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_00000073680482364206658990000005722537721804359816_" x="293.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000107555859349817377270000007031246213904184225_">
+							<use href="#figure-50e5d49b8330-4-SVGID_00000073680482364206658990000005722537721804359816_"></use>
+						</clipPath>
+
+							<path d="        M293.6,209.1h180.1" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000107555859349817377270000007031246213904184225_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_30">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m0d29a9405a_00000006702182346610578890000001629432906360181906_" d="M293.6,209.1h-3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_20">
+					<text transform="matrix(1 0 0 1 279.9764 213.57)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">0</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-ytick_6">
+				<g id="figure-50e5d49b8330-4-line2d_31">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_00000035508835791226124510000001459590110353411231_" x="293.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000158029143848646759940000018378832227691184788_">
+							<use href="#figure-50e5d49b8330-4-SVGID_00000035508835791226124510000001459590110353411231_"></use>
+						</clipPath>
+
+							<path d="        M293.6,176.5h180.1" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000158029143848646759940000018378832227691184788_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_32">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m0d29a9405a_00000025429288048898398120000014916851088121340809_" d="M293.6,176.5h-3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_21">
+					<text transform="matrix(1 0 0 1 273.6644 180.9496)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">20</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-ytick_7">
+				<g id="figure-50e5d49b8330-4-line2d_33">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_00000080890684778287248890000013828483210939592088_" x="293.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000009586770130525828610000012395779586331529117_">
+							<use href="#figure-50e5d49b8330-4-SVGID_00000080890684778287248890000013828483210939592088_"></use>
+						</clipPath>
+
+							<path d="        M293.6,143.9h180.1" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000009586770130525828610000012395779586331529117_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_34">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m0d29a9405a_00000139288576640176371710000000390152195102121116_" d="M293.6,143.9h-3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_22">
+					<text transform="matrix(1 0 0 1 273.1844 148.3292)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">40</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-ytick_8">
+				<g id="figure-50e5d49b8330-4-line2d_35">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_00000142868563928529547970000016728910631392927652_" x="293.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000001649571085509510590000014003830473040485025_">
+							<use href="#figure-50e5d49b8330-4-SVGID_00000142868563928529547970000016728910631392927652_"></use>
+						</clipPath>
+
+							<path d="        M293.6,111.3h180.1" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000001649571085509510590000014003830473040485025_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_36">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m0d29a9405a_00000007389115269378960290000015739668216696406174_" d="M293.6,111.3h-3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_23">
+					<text transform="matrix(1 0 0 1 273.0405 115.7088)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">60</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-ytick_9">
+				<g id="figure-50e5d49b8330-4-line2d_37">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_00000053528744278589584510000002878277471506923176_" x="293.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000119111859911498730560000004947607997558998688_">
+							<use href="#figure-50e5d49b8330-4-SVGID_00000053528744278589584510000002878277471506923176_"></use>
+						</clipPath>
+
+							<path d="        M293.6,78.6h180.1" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000119111859911498730560000004947607997558998688_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_38">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m0d29a9405a_00000116211970963290590060000001878710150935896999_" d="M293.6,78.6h-3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_24">
+					<text transform="matrix(1 0 0 1 272.8484 83.0884)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">80</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-ytick_10">
+				<g id="figure-50e5d49b8330-4-line2d_39">
+					<g>
+						<defs>
+							<rect id="figure-50e5d49b8330-4-SVGID_00000055665306956731952680000015384873128749758338_" x="293.6" y="46" width="180.1" height="163.1"></rect>
+						</defs>
+						<clipPath id="figure-50e5d49b8330-4-SVGID_00000097461621720504663740000005106371406733636760_">
+							<use href="#figure-50e5d49b8330-4-SVGID_00000055665306956731952680000015384873128749758338_"></use>
+						</clipPath>
+
+							<path d="        M293.6,46h180.1" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000097461621720504663740000005106371406733636760_)" fill="none" stroke="#E6EEF6" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="round"></path>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-line2d_40">
+					<g>
+						<g>
+							<path id="figure-50e5d49b8330-4-m0d29a9405a_00000135679647274709840730000013783976636159435398_" d="M293.6,46h-3" fill="#4A6076" stroke="#4A6076" stroke-linejoin="round"></path>
+						</g>
+					</g>
+				</g>
+				<g id="figure-50e5d49b8330-4-text_25">
+					<text transform="matrix(1 0 0 1 268.6246 50.468)" fill="#4A6076" font-family="MiSans" font-size="12px" font-weight="500">100</text>
+				</g>
+			</g>
+			<g id="figure-50e5d49b8330-4-text_26">
+				<text transform="matrix(6.123234e-17 -1 1 6.123234e-17 265.0637 197.9152)" fill="#12263A" font-family="MiSans" font-size="13px" font-weight="500">占入射功率的比例（%）</text>
+			</g>
+		</g>
+		<g id="figure-50e5d49b8330-4-FillBetweenPolyCollection_1">
+			<g>
+				<defs>
+					<rect id="figure-50e5d49b8330-4-SVGID_00000080889196535531900300000007035561359737201549_" x="293.6" y="46" width="180.1" height="163.1"></rect>
+				</defs>
+				<clipPath id="figure-50e5d49b8330-4-SVGID_00000047758085093778366820000016840622163870142362_">
+					<use href="#figure-50e5d49b8330-4-SVGID_00000080889196535531900300000007035561359737201549_"></use>
+				</clipPath>
+				<g clip-path="url(#figure-50e5d49b8330-4-SVGID_00000047758085093778366820000016840622163870142362_)">
+					<g>
+						<path id="figure-50e5d49b8330-4-m54c92edd1b" d="M293.6,154.1v55h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3        h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3h3v-71.7l0,0l-3-1.9l-3-1.9l-3-1.8l-3-1.7l-3-1.7l-3-1.6l-3-1.5l-3-1.5        l-3-1.4l-3-1.3l-3-1.3l-3-1.2l-3-1.2l-3-1.1l-3-1.1l-3-1.1l-3-1l-3-0.9l-3-0.9l-3-0.8l-3-0.7l-3-0.6l-3-0.5l-3-0.3l-3-0.2        l-3-0.1l-3,0.1l-3,0.2l-3,0.3l-3,0.4l-3,0.5l-3,0.6l-3,0.7l-3,0.8l-3,0.9l-3,0.9l-3,1l-3,1l-3,1.1l-3,1.2l-3,1.3l-3,1.3        l-3,1.4l-3,1.5l-3,1.6l-3,1.7l-3,1.8l-3,1.8l-3,1.9l-3,1.9l-3,2l-3,2l-3,2l-3,2l-3,2l-3,2l-3,2l-3,2l-3,2L293.6,154.1z" fill="#0B4C9C" fill-opacity="0.1" stroke="#0B4C9C" stroke-linejoin="round" stroke-opacity="0.1"></path>
+					</g>
+				</g>
+			</g>
+		</g>
+		<g id="figure-50e5d49b8330-4-line2d_41">
+			<g>
+				<defs>
+					<rect id="figure-50e5d49b8330-4-SVGID_00000010290481387572638180000002706110979154237886_" x="293.6" y="46" width="180.1" height="163.1"></rect>
+				</defs>
+				<clipPath id="figure-50e5d49b8330-4-SVGID_00000032606698566339803670000015590917396342671490_">
+					<use href="#figure-50e5d49b8330-4-SVGID_00000010290481387572638180000002706110979154237886_"></use>
+				</clipPath>
+
+					<path d="      M293.6,154.1l3-2l3-2l3-2l3-2l3-2l3-2l3-2l3-2l3-2l3-2l3-1.9l3-1.9l3-1.8l3-1.8l3-1.7l3-1.6l3-1.5l3-1.4l3-1.3l3-1.3l3-1.2      l3-1.1l3-1l3-1l3-0.9l3-0.9l3-0.8l3-0.7l3-0.6l3-0.5l3-0.4l3-0.3l3-0.2l3-0.1l3,0.1l3,0.2l3,0.3l3,0.5l3,0.6l3,0.7l3,0.8l3,0.9      l3,0.9l3,1l3,1.1l3,1.1l3,1.1l3,1.2l3,1.2l3,1.3l3,1.3l3,1.4l3,1.5l3,1.5l3,1.6l3,1.7l3,1.7l3,1.8l3,1.9l3,1.9" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000032606698566339803670000015590917396342671490_)" fill="none" stroke="#0B4C9C" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="round"></path>
+			</g>
+		</g>
+		<g id="figure-50e5d49b8330-4-line2d_42">
+			<g>
+				<defs>
+					<rect id="figure-50e5d49b8330-4-SVGID_00000150825483906381252470000001357212243497142933_" x="293.6" y="46" width="180.1" height="163.1"></rect>
+				</defs>
+				<clipPath id="figure-50e5d49b8330-4-SVGID_00000064339740960041930210000011797547654313458329_">
+					<use href="#figure-50e5d49b8330-4-SVGID_00000150825483906381252470000001357212243497142933_"></use>
+				</clipPath>
+
+					<path d="      M293.6,138.7l3,1.6l3,1.6l3,1.6l3,1.5l3,1.5l3,1.5l3,1.5l3,1.4l3,1.4l3,1.3l3,1.3l3,1.2l3,1.1l3,1l3,1l3,0.9l3,0.8l3,0.7l3,0.7      l3,0.6l3,0.6l3,0.5l3,0.5l3,0.4l3,0.3l3,0.3l3,0.2l3,0.1l3,0.1l3,0l3-0.1l3-0.2l3-0.3l3-0.4l3-0.5l3-0.6l3-0.7l3-0.8l3-0.9      l3-0.9l3-1l3-1l3-1l3-1l3-1.1l3-1.1l3-1.1l3-1.1l3-1.1l3-1.2l3-1.2l3-1.3l3-1.3l3-1.4l3-1.4l3-1.5l3-1.5l3-1.5l3-1.6l3-1.6" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000064339740960041930210000011797547654313458329_)" fill="none" stroke="#5E93C4" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"></path>
+			</g>
+		</g>
+		<g id="figure-50e5d49b8330-4-line2d_43">
+			<g>
+				<defs>
+					<rect id="figure-50e5d49b8330-4-SVGID_00000036939295507707661470000014108493556456015529_" x="293.6" y="46" width="180.1" height="163.1"></rect>
+				</defs>
+				<clipPath id="figure-50e5d49b8330-4-SVGID_00000049196061448718749590000008956992151904295577_">
+					<use href="#figure-50e5d49b8330-4-SVGID_00000036939295507707661470000014108493556456015529_"></use>
+				</clipPath>
+
+					<path d="      M293.6,172.8l3,0.4l3,0.4l3,0.4l3,0.5l3,0.5l3,0.5l3,0.6l3,0.6l3,0.6l3,0.7l3,0.7l3,0.7l3,0.7l3,0.7l3,0.7l3,0.7l3,0.7l3,0.7      l3,0.7l3,0.7l3,0.6l3,0.6l3,0.6l3,0.6l3,0.6l3,0.6l3,0.6l3,0.6l3,0.6l3,0.6l3,0.6l3,0.6l3,0.5l3,0.5l3,0.5l3,0.4l3,0.4l3,0.3      l3,0.3l3,0.2l3,0.2l3,0.2l3,0.1l3,0.1l3,0l3,0l3,0l3-0.1l3-0.1l3-0.1l3-0.1l3-0.1l3-0.2l3-0.2l3-0.2l3-0.2l3-0.3l3-0.3l3-0.3      l3-0.3" clip-path="url(#figure-50e5d49b8330-4-SVGID_00000049196061448718749590000008956992151904295577_)" fill="none" stroke="#E8823C" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"></path>
+			</g>
+		</g>
+		<g id="figure-50e5d49b8330-4-patch_9">
+			<path d="M293.6,209.1V46" fill="none" stroke="#D6E2EC" stroke-linecap="square"></path>
+		</g>
+		<g id="figure-50e5d49b8330-4-patch_10">
+			<path d="M473.8,209.1V46" fill="none" stroke="#D6E2EC" stroke-linecap="square"></path>
+		</g>
+		<g id="figure-50e5d49b8330-4-patch_11">
+			<path d="M293.6,209.1h180.1" fill="none" stroke="#D6E2EC" stroke-linecap="square"></path>
+		</g>
+		<g id="figure-50e5d49b8330-4-patch_12">
+			<path d="M293.6,46h180.1" fill="none" stroke="#D6E2EC" stroke-linecap="square"></path>
+		</g>
+		<g id="figure-50e5d49b8330-4-text_27">
+			<text transform="matrix(1 0 0 1 342.1445 12.7592)" fill="#12263A" font-family="MiSans" font-size="10.5px" font-weight="500">向上总反射约 11%</text>
+			<text transform="matrix(1 0 0 1 340.6376 25.3086)" fill="#12263A" font-family="MiSans" font-size="10.5px" font-weight="500">净下行通量约 27%</text>
+			<text transform="matrix(1 0 0 1 346.9532 38.028)" fill="#12263A" font-family="MiSans" font-size="10.5px" font-weight="500">不等于模式回波</text>
+		</g>
+		<g id="figure-50e5d49b8330-4-legend_1">
+			<g id="figure-50e5d49b8330-4-line2d_44">
+				<path d="M302.2,58.3h9.5h9.5" fill="none" stroke="#0B4C9C" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="round"></path>
+			</g>
+			<g id="figure-50e5d49b8330-4-text_28">
+				<text transform="matrix(1 0 0 1 328.7783 61.608)" fill="#12263A" font-family="MiSans" font-size="9.5px" font-weight="500">进入波导基模</text>
+			</g>
+			<g id="figure-50e5d49b8330-4-line2d_45">
+				<path d="M302.2,72.1h9.5h9.5" fill="none" stroke="#5E93C4" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"></path>
+			</g>
+			<g id="figure-50e5d49b8330-4-text_29">
+				<text transform="matrix(1 0 0 1 328.7783 75.383)" fill="#12263A" font-family="MiSans" font-size="9.5px" font-weight="500">净下行通量</text>
+			</g>
+			<g id="figure-50e5d49b8330-4-line2d_46">
+				<path d="M302.2,85.8h9.5h9.5" fill="none" stroke="#E8823C" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"></path>
+			</g>
+			<g id="figure-50e5d49b8330-4-text_30">
+				<text transform="matrix(1 0 0 1 328.7783 89.158)" fill="#12263A" font-family="MiSans" font-size="9.5px" font-weight="500">向上总反射</text>
+			</g>
+		</g>
+	</g>
+</g>
+</svg><figcaption><span class="fig-tag">图 3</span>左侧为 3D 仿真的目标波导基模耦合光谱，峰值在 1554 nm。右侧对照基模功率与两项平面通量，均以入射功率归一化。1550 nm 处净下行约 27%，向上总反射约 11%。</figcaption></figure>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>1550 nm 功率占比</th>
+<th>均匀光栅</th>
+<th>聚焦切趾</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>进入波导基模</td>
+<td>37.8%</td>
+<td>61.3%</td>
+</tr>
+<tr>
+<td>净下行通量</td>
+<td>26.3%</td>
+<td>26.5%</td>
+</tr>
+<tr>
+<td>向上反射总通量</td>
+<td>19.8%</td>
+<td>11.2%</td>
+</tr>
+<tr>
+<td>三项以外余量</td>
+<td>约 16.1%</td>
+<td>约 1.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>向上总反射由平面通量求得。要确定多少光返回光纤，须投影到返回的光纤模式。这三项功率尚未覆盖闭合面的完整收支，因此余量只能记作未分解功率。聚焦切趾案例相对峰值的 <strong>1 dB 带宽为 42 nm</strong>（1533–1575 nm），与均匀光栅案例的 39 nm 接近。整个 1520–1580 nm 扫描窗口都在 3 dB 范围内，因此完整的 3 dB 带宽至少为 60 nm，还需扩大扫描范围才能找到两侧带边。</p>
+<p>复现时可以先用自己的 PDK 和模态折射率生成逐齿表，在相同层叠上比较 R = 0 与一个满足线宽约束的正斜率。如果光谱峰值提高后，净下行通量仍接近本例的 27%，下一轮可以单独扫描 BOX 厚度，或评估带反射层的结构，进一步检查向上方向性的改善空间。</p></main><footer class="brand"><img src="../../../../../assets/510b9dc6fc4142dea696bba38799a59fbad636eb6dee1e46604eca8aaa5271d0.png" alt="灵算科技 LingCompute"><p>自有文章及插图：CC BY-NC 4.0；商用请另行联系。商标与另有标注的第三方材料除外。</p><p>默认系统字体；备用字体：<a href="https://hyperos.mi.com/font/en/download/">MiSans（小米）</a>，按其字体许可使用。</p><p>新稿审核以对应GitHub PR记录为准；预览本身不代表审核通过。</p><p><a href="https://github.com/LingCompute/lingcompute-content/blob/6b81c8e414e8a28f7ff7ab7a6f7e11780a573d30/content/photon/grating-couplers/SOURCES.md">来源、指标口径与素材说明</a></p></footer><nav aria-label="文章导航"><a href="../../index.html">返回文章目录</a></nav></article></body></html>
