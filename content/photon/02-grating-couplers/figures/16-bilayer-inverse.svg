@@ -1,0 +1,334 @@
+<svg stroke-linejoin="round" stroke-linecap="butt" xmlns:xlink="http://www.w3.org/1999/xlink" width="370.842615pt" height="219.18925pt" viewBox="0 0 370.842615 219.18925" xmlns="http://www.w3.org/2000/svg">
+
+ <defs>
+
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 219.18925
+L 370.842615 219.18925
+L 370.842615 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 64.6285 150.46325
+L 333.396818 150.46325
+L 333.396818 25.228
+L 64.6285 25.228
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 67.682685 150.46325
+L 67.682685 25.228
+" clip-path="url(#p8fdc90e1c8)" style="fill: none; stroke: #e3eaf2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2">
+      <defs>
+       <path id="m12cfc06a1b" d="M 0 0
+L 0 3.5
+" style="stroke: #4a6076; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m12cfc06a1b" x="67.682685" y="150.46325" style="fill: #4a6076; stroke: #4a6076; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 11.6px; font-family: 'MiSans'; text-anchor: middle; fill: #4a6076" x="67.682685" y="166.04725" transform="rotate(-0 67.682685 166.04725)">1</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 125.712209 150.46325
+L 125.712209 25.228
+" clip-path="url(#p8fdc90e1c8)" style="fill: none; stroke: #e3eaf2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#m12cfc06a1b" x="125.712209" y="150.46325" style="fill: #4a6076; stroke: #4a6076; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 11.6px; font-family: 'MiSans'; text-anchor: middle; fill: #4a6076" x="125.712209" y="166.04725" transform="rotate(-0 125.712209 166.04725)">20</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 186.795917 150.46325
+L 186.795917 25.228
+" clip-path="url(#p8fdc90e1c8)" style="fill: none; stroke: #e3eaf2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#m12cfc06a1b" x="186.795917" y="150.46325" style="fill: #4a6076; stroke: #4a6076; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 11.6px; font-family: 'MiSans'; text-anchor: middle; fill: #4a6076" x="186.795917" y="166.04725" transform="rotate(-0 186.795917 166.04725)">40</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 247.879626 150.46325
+L 247.879626 25.228
+" clip-path="url(#p8fdc90e1c8)" style="fill: none; stroke: #e3eaf2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#m12cfc06a1b" x="247.879626" y="150.46325" style="fill: #4a6076; stroke: #4a6076; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 11.6px; font-family: 'MiSans'; text-anchor: middle; fill: #4a6076" x="247.879626" y="166.04725" transform="rotate(-0 247.879626 166.04725)">60</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 308.963335 150.46325
+L 308.963335 25.228
+" clip-path="url(#p8fdc90e1c8)" style="fill: none; stroke: #e3eaf2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#m12cfc06a1b" x="308.963335" y="150.46325" style="fill: #4a6076; stroke: #4a6076; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 11.6px; font-family: 'MiSans'; text-anchor: middle; fill: #4a6076" x="308.963335" y="166.04725" transform="rotate(-0 308.963335 166.04725)">80</text>
+     </g>
+    </g>
+    <g id="text_6">
+     <text style="font-size: 11.6px; font-family: 'MiSans'; text-anchor: middle; fill: #12263a" x="199.012659" y="181.06725" transform="rotate(-0 199.012659 181.06725)">迭代步数</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_11">
+      <path d="M 64.6285 138.867394
+L 333.396818 138.867394
+" clip-path="url(#p8fdc90e1c8)" style="fill: none; stroke: #e3eaf2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12">
+      <defs>
+       <path id="m9649355d6a" d="M 0 0
+L -3.5 0
+" style="stroke: #4a6076; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m9649355d6a" x="64.6285" y="138.867394" style="fill: #4a6076; stroke: #4a6076; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 11.6px; font-family: 'MiSans'; text-anchor: end; fill: #4a6076" x="57.6285" y="143.159394" transform="rotate(-0 57.6285 143.159394)">0.73</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_13">
+      <path d="M 64.6285 104.079824
+L 333.396818 104.079824
+" clip-path="url(#p8fdc90e1c8)" style="fill: none; stroke: #e3eaf2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#m9649355d6a" x="64.6285" y="104.079824" style="fill: #4a6076; stroke: #4a6076; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 11.6px; font-family: 'MiSans'; text-anchor: end; fill: #4a6076" x="57.6285" y="108.371824" transform="rotate(-0 57.6285 108.371824)">0.76</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15">
+      <path d="M 64.6285 69.292255
+L 333.396818 69.292255
+" clip-path="url(#p8fdc90e1c8)" style="fill: none; stroke: #e3eaf2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#m9649355d6a" x="64.6285" y="69.292255" style="fill: #4a6076; stroke: #4a6076; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 11.6px; font-family: 'MiSans'; text-anchor: end; fill: #4a6076" x="57.6285" y="73.584255" transform="rotate(-0 57.6285 73.584255)">0.79</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_17">
+      <path d="M 64.6285 34.504685
+L 333.396818 34.504685
+" clip-path="url(#p8fdc90e1c8)" style="fill: none; stroke: #e3eaf2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#m9649355d6a" x="64.6285" y="34.504685" style="fill: #4a6076; stroke: #4a6076; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 11.6px; font-family: 'MiSans'; text-anchor: end; fill: #4a6076" x="57.6285" y="38.796685" transform="rotate(-0 57.6285 38.796685)">0.82</text>
+     </g>
+    </g>
+    <g id="text_11">
+     <text style="font-size: 11.6px; font-family: 'MiSans'; text-anchor: middle; fill: #12263a" x="25.133375" y="87.845625" transform="rotate(-90 25.133375 87.845625)">目标函数 J</text>
+    </g>
+   </g>
+   <g id="line2d_19">
+    <path d="M 64.6285 41.578158
+L 333.396818 41.578158
+" clip-path="url(#p8fdc90e1c8)" style="fill: none; stroke-dasharray: 4,3; stroke-dashoffset: 0; stroke: #e8823c"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 64.6285 150.46325
+L 64.6285 25.228
+" style="fill: none; stroke: #c7d3de; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 64.6285 150.46325
+L 333.396818 150.46325
+" style="fill: none; stroke: #c7d3de; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_20">
+    <path d="M 67.682685 139.679103
+L 70.736871 130.170501
+L 73.791056 121.35765
+L 76.845242 119.386355
+L 79.899427 119.73423
+L 82.953613 119.850189
+L 86.007798 119.73423
+L 89.061983 119.73423
+L 92.116169 117.2991
+L 95.170354 114.052261
+L 98.22454 111.385214
+L 101.278725 109.993711
+L 104.332911 107.906457
+L 107.387096 108.48625
+L 110.441282 106.514954
+L 113.495467 105.587285
+L 116.549652 104.4277
+L 119.603838 103.268114
+L 122.658023 102.456404
+L 125.712209 101.644694
+L 128.766394 100.832984
+L 131.82058 100.36915
+L 134.874765 99.905316
+L 137.92895 99.789357
+L 140.983136 97.93402
+L 144.037321 96.774434
+L 147.091507 96.078683
+L 150.145692 96.3106
+L 153.199878 96.426559
+L 156.254063 96.3106
+L 159.308248 95.49889
+L 162.362434 94.571222
+L 165.416619 93.759512
+L 168.470805 91.556299
+L 171.52499 90.628631
+L 174.579176 90.628631
+L 177.633361 89.932879
+L 180.687546 89.816921
+L 183.741732 89.700962
+L 186.795917 88.889252
+L 189.850103 87.961584
+L 192.904288 86.686039
+L 195.958474 84.598785
+L 199.012659 84.250909
+L 202.066845 83.671117
+L 205.12103 83.4392
+L 208.175215 82.163655
+L 211.229401 80.424277
+L 214.283586 78.684898
+L 217.337772 78.684898
+L 220.391957 78.452981
+L 223.446143 76.13381
+L 226.500328 74.394431
+L 229.554513 74.278473
+L 232.608699 73.814639
+L 235.662884 71.147592
+L 238.71707 69.988006
+L 241.771255 69.292255
+L 244.825441 67.436918
+L 247.879626 66.857125
+L 250.933811 63.610285
+L 253.987997 62.682616
+L 257.042182 62.334741
+L 260.096368 60.943238
+L 263.150553 57.696398
+L 266.204739 56.420854
+L 269.258924 56.304895
+L 272.31311 54.449558
+L 275.367295 53.174014
+L 278.42148 51.666553
+L 281.475666 50.043133
+L 284.529851 49.115464
+L 287.584037 47.260127
+L 290.638222 47.376086
+L 293.692408 45.636707
+L 296.746593 45.636707
+L 299.800778 42.96966
+L 302.854964 42.853702
+L 305.909149 43.085619
+L 308.963335 41.578158
+" clip-path="url(#p8fdc90e1c8)" style="fill: none; stroke: #1f6fd0; stroke-width: 2.2; stroke-linecap: square"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 292.416504 118.855084
+Q 300.062243 83.147993 307.707981 47.440903
+" style="fill: none; stroke: #e8823c; stroke-linecap: round"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10.6px; font-family: 'MiSans'; text-anchor: start; fill: #e8823c" x="217.337772" y="130.66033" transform="rotate(-0 217.337772 130.66033)">第 80 步 0.814（≈ −0.89 dB）</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 94.226161 140.378076
+Q 83.953201 140.107557 73.680241 139.837038
+" style="fill: none; stroke: #4a6076; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 10.6px; font-family: 'MiSans'; text-anchor: start; fill: #4a6076" x="98.22454" y="144.923233" transform="rotate(-0 98.22454 144.923233)">起点 0.729（≈ −1.37 dB）</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 12.2px; font-family: 'MiSans'; text-anchor: start; fill: #12263a" x="64.6285" y="16.228" transform="rotate(-0 64.6285 16.228)">伴随优化 80 步：目标函数从 0.729 推到 0.814</text>
+   </g>
+   <g id="PathCollection_1">
+    <path d="M 67.682685 144.42252
+C 68.940654 144.42252 70.147269 143.922724 71.036787 143.033205
+C 71.926306 142.143687 72.426102 140.937072 72.426102 139.679103
+C 72.426102 138.421135 71.926306 137.21452 71.036787 136.325002
+C 70.147269 135.435483 68.940654 134.935687 67.682685 134.935687
+C 66.424717 134.935687 65.218102 135.435483 64.328583 136.325002
+C 63.439065 137.21452 62.939269 138.421135 62.939269 139.679103
+C 62.939269 140.937072 63.439065 142.143687 64.328583 143.033205
+C 65.218102 143.922724 66.424717 144.42252 67.682685 144.42252
+L 67.682685 144.42252
+z
+" clip-path="url(#p8fdc90e1c8)" style="fill: none; stroke: #4a6076; stroke-width: 1.5"/>
+   </g>
+   <g id="PathCollection_2">
+    <path d="M 308.963335 46.822202
+C 310.354071 46.822202 311.688035 46.269656 312.671434 45.286257
+C 313.654833 44.302857 314.207379 42.968894 314.207379 41.578158
+C 314.207379 40.187421 313.654833 38.853458 312.671434 37.870058
+C 311.688035 36.886659 310.354071 36.334113 308.963335 36.334113
+C 307.572598 36.334113 306.238635 36.886659 305.255235 37.870058
+C 304.271836 38.853458 303.71929 40.187421 303.71929 41.578158
+C 303.71929 42.968894 304.271836 44.302857 305.255235 45.286257
+C 306.238635 46.269656 307.572598 46.822202 308.963335 46.822202
+L 308.963335 46.822202
+z
+" clip-path="url(#p8fdc90e1c8)" style="fill: none; stroke: #e8823c; stroke-width: 1.6"/>
+   </g>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 9.6px; font-family: 'MiSans'; text-anchor: start; fill: #8a9bab" x="7.2" y="209.97325" transform="rotate(-0 7.2 209.97325)">J 取 1550 nm 单频的 |a|²（功率比），第 5–6 步有一次回落</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8fdc90e1c8">
+   <rect x="64.6285" y="25.228" width="268.768318" height="125.23525"/>
+  </clipPath>
+ </defs>
+</svg>

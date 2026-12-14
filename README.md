@@ -12,51 +12,55 @@
 
 | 产品 | 系列 | 产品入口 |
 | --- | --- | --- |
-| 灵算光子 | [图解无源光子器件 · 光栅耦合器](#series-photon-grating-couplers)、[图解无源光子器件 · 功率分配](#series-photon-power-splitters) | [产品介绍](https://www.lingcompute.com/products/photon) |
+| 灵算光子 | [图解无源光子器件 · 功率分配](#series-photon-01-power-splitters)、[图解无源光子器件 · 光栅耦合器](#series-photon-02-grating-couplers) | [产品介绍](https://www.lingcompute.com/products/photon) |
 | 灵算流体 | 待首篇审核后收录 | [产品介绍](https://www.lingcompute.com/products/fluid) |
 | 灵算射频 | 待首篇审核后收录 | [产品介绍](https://www.lingcompute.com/products/rf) |
 | 灵算洞察 | 待首篇审核后收录 | [产品介绍](https://www.lingcompute.com/products/insight) |
 
-<a id="series-photon-grating-couplers"></a>
-
-### 图解无源光子器件 · 光栅耦合器
-
-适合：具有光学基础、需要理解和选择集成光子器件的工程师与科研人员。
-
-1. [光怎么进芯片？看懂三类光栅耦合器](content/photon/grating-couplers/01-overview.md) — 光进芯片有四条路，光栅赢在接口在表面、位置随便放。四个指标、三条路线，先把地图铺开。
-
-   预计阅读 **9–17 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/grating-couplers/SOURCES.md)。
-
-2. [一排齿，怎么把光拐进波导？](content/photon/grating-couplers/02-uniform.md) — 2D 扫描定周期，3D 动图从硅层内看光场沿锥形收进窄波导，再追踪 −4.2 dB 背后的功率去路。
-
-   预计阅读 **8–15 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/grating-couplers/SOURCES.md)。
-
-3. [聚焦切趾光栅耦合器怎么设计？从逐齿计算到 3D 验证](content/photon/grating-couplers/03-apodized.md) — 给有波导或 FDTD 基础的读者：从 PDK 和相位匹配式算出逐齿尺寸，画成聚焦版图，再用 2D、3D 仿真检查效率与工艺余量。
-
-   预计阅读 **6–11 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/grating-couplers/SOURCES.md)。
-
-
-<a id="series-photon-power-splitters"></a>
+<a id="series-photon-01-power-splitters"></a>
 
 ### 图解无源光子器件 · 功率分配
 
 适合：具有光学基础、需要理解和选择集成光子器件的工程师与科研人员。
 
-1. [一束光，怎么被“掰”成两路？](content/photon/power-splitters/01-y-junction.md) — 区分分光比和总透射，理解对称Y分支如何实现宽带等分。
+1. [一束光，怎么被“掰”成两路？](content/photon/01-power-splitters/01-y-junction.md) — 区分分光比和总透射，理解对称Y分支如何实现宽带等分。
 
-   预计阅读 **6–11 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/power-splitters/SOURCES.md)。
+   预计阅读 **6–11 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/01-power-splitters/SOURCES.md)。
 
-2. [两条波导靠得够近，光就自己换手](content/photon/power-splitters/02-directional-coupler.md) — 从超模相位和耦合模模型出发，理解功率交换及长度、失配和几何参数的取舍。
+2. [两条波导靠得够近，光就自己换手](content/photon/01-power-splitters/02-directional-coupler.md) — 从超模相位和耦合模模型出发，理解功率交换及长度、失配和几何参数的取舍。
 
-   预计阅读 **14–26 分钟**，实操另计。 **长文提示：超过10参考屏，建议先扫描小标题，再按问题细读。** [来源、定量口径与素材说明](content/photon/power-splitters/SOURCES.md)。
+   预计阅读 **14–26 分钟**，实操另计。 **长文提示：超过10参考屏，建议先扫描小标题，再按问题细读。** [来源、定量口径与素材说明](content/photon/01-power-splitters/SOURCES.md)。
 
-3. [让一束光，在宽波导里自己干涉成像](content/photon/power-splitters/03-mmi.md) — 先求真实截面模式，再用固定器件的逐模 FDTD 看场型与输出，校准拍长并区分均分与高透射。
+3. [让一束光，在宽波导里自己干涉成像](content/photon/01-power-splitters/03-mmi.md) — 先求真实截面模式，再用固定器件的逐模 FDTD 看场型与输出，校准拍长并区分均分与高透射。
 
-   预计阅读 **9–17 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/power-splitters/SOURCES.md)。
+   预计阅读 **9–17 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/01-power-splitters/SOURCES.md)。
 
-4. [三种分光器，到底怎么选](content/photon/power-splitters/04-comparison.md) — 图解三种分光结构的机制与基线光谱，结合端口定义，明确带宽、容差和损耗的评估方法。
+4. [三种分光器，到底怎么选](content/photon/01-power-splitters/04-comparison.md) — 图解三种分光结构的机制与基线光谱，结合端口定义，明确带宽、容差和损耗的评估方法。
 
-   预计阅读 **8–14 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/power-splitters/SOURCES.md)。
+   预计阅读 **8–14 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/01-power-splitters/SOURCES.md)。
+
+
+<a id="series-photon-02-grating-couplers"></a>
+
+### 图解无源光子器件 · 光栅耦合器
+
+适合：具有光学基础、需要理解和选择集成光子器件的工程师与科研人员。
+
+1. [光怎么进芯片？看懂三类光栅耦合器](content/photon/02-grating-couplers/01-overview.md) — 光进芯片有四条路，光栅赢在接口在表面、位置随便放。四个指标、三条路线，先把地图铺开。
+
+   预计阅读 **9–17 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/02-grating-couplers/SOURCES.md)。
+
+2. [一排齿，怎么把光拐进波导？](content/photon/02-grating-couplers/02-uniform.md) — 2D 扫描定周期，3D 动图从硅层内看光场沿锥形收进窄波导，再追踪 −4.2 dB 背后的功率去路。
+
+   预计阅读 **8–15 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/02-grating-couplers/SOURCES.md)。
+
+3. [聚焦切趾光栅耦合器怎么设计？从逐齿计算到 3D 验证](content/photon/02-grating-couplers/03-apodized.md) — 给有波导或 FDTD 基础的读者：从 PDK 和相位匹配式算出逐齿尺寸，画成聚焦版图，再用 2D、3D 仿真检查效率与工艺余量。
+
+   预计阅读 **6–11 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/02-grating-couplers/SOURCES.md)。
+
+4. [SiN 效率低？在下面埋一面镜子](content/photon/02-grating-couplers/04-bilayer.md) — 按案例四步走：SiN 光栅扫描、硅反射光栅、层间距，最后伴随优化把效率压到 1 dB 以内。
+
+   预计阅读 **7–13 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/02-grating-couplers/SOURCES.md)。
 
 阅读时长为编辑模型估计；参考视口为390×844 CSS像素，不同设备会有差异。
 
