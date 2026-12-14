@@ -109,6 +109,8 @@
 
 ### 2026-12-10 发布排版更新
 
+本篇由 Frank-DingYC 撰写，mwn123 负责本次文字与排版编辑。[原 PR #63](https://github.com/LingCompute/lingcompute-content/pull/63)
+
 第三篇正文完成 humanizer-zh 审改，保留公式、数值、引用和比较条件。`10-apodized-principle.svg` 与 `11-apodized-spectrum.svg` 采用作者在 Illustrator 中修改的排版，转换类样式为 SVG 展示属性，保留文字及矢量对象；MiSans 字体继续使用既有官方来源与许可。HTML 中的 SVG 导出为白底 JPG。
 
 ## 第 4 篇：双层 SiN/Si 光栅耦合器
