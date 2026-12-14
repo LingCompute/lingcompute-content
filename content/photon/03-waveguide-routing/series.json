@@ -17,6 +17,17 @@
         "url": "https://www.lingcompute.com/photon/learning-center/examples/notebooks/EulerWaveguideBend",
         "qr": "qr/01-bends.png"
       }
+    },
+    {
+      "slug": "02-crossings",
+      "authors": [
+        "Frank-DingYC"
+      ],
+      "summary": "十字路口的侧壁开了口，怎样让光进入对面的波导？从导模匹配和侧漏读懂余弦锥形与多模孔阵，再用端口谱检验。",
+      "sources": [
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/WaveguideCrossing",
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/SWGWaveguideCrossing"
+      ]
     }
   ]
 }

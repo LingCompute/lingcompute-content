@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="156" viewBox="0 0 360 156" font-family="MiSans, sans-serif">
+<title>普通十字交叉俯视图。侧壁在中央中断，入射光可直行，也可能耦入侧臂。</title>
+<rect width="360" height="156" fill="white"/>
+<path d="M12 58H152V9H198V58H348V95H198V145H152V95H12Z" fill="#E1EEF6"/>
+<path d="M12 58H152V9 M198 9V58H348 M348 95H198V145 M152 145V95H12" fill="none" stroke="#6B93AB" stroke-width="1.5"/>
+<path d="M152 58H198 M152 95H198" stroke="#879EAE" stroke-width="1" stroke-dasharray="3 3"/>
+<path d="M22 76H331" stroke="#115EAA" stroke-width="3" fill="none"/>
+<path d="M336 76l-9 -5v10Z" fill="#115EAA"/>
+<path d="M147 76Q172 76 175 58V21 M147 76Q172 76 175 95V130" fill="none" stroke="#AE4C1C" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M175 16l-4 8h8Z M175 135l-4 -8h8Z" fill="#AE4C1C"/>
+<g font-size="13" font-weight="500">
+<text x="20" y="47" fill="#115EAA">左臂入射</text>
+<text x="340" y="47" text-anchor="end" fill="#115EAA">右臂直行</text>
+<text x="207" y="25" fill="#964119">上侧口</text>
+<text x="207" y="137" fill="#964119">下侧口</text>
+</g>
+<path d="M88 123H119L156 97" fill="none" stroke="#657F90" stroke-width="1"/>
+<text x="13" y="128" font-size="12" fill="#456173">侧壁的开口</text>
+</svg>
