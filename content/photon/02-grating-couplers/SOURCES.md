@@ -107,6 +107,10 @@
 
 第 3 篇沿用本地原稿的示意图、光谱图和动图，场幅值图由原始仿真结果重绘。SVG 字体使用小米 [MiSans](https://hyperos.mi.com/font/en/download/)，随文图未嵌入字库。论文只引用设计方法，未复制原图。原始仿真资料由维护者按需提供审核。
 
+### 2026-12-10 发布排版更新
+
+第三篇正文完成 humanizer-zh 审改，保留公式、数值、引用和比较条件。`10-apodized-principle.svg` 与 `11-apodized-spectrum.svg` 采用作者在 Illustrator 中修改的排版，转换类样式为 SVG 展示属性，保留文字及矢量对象；MiSans 字体继续使用既有官方来源与许可。HTML 中的 SVG 导出为白底 JPG。
+
 ## 第 4 篇：双层 SiN/Si 光栅耦合器
 
 - [BilayerSiNSiGC 官方案例](https://www.lingcompute.com/photon/learning-center/examples/notebooks/BilayerSiNSiGC)：本篇按该案例的正文与运行记录介绍，四步流程（SiN 光栅扫描、硅反射光栅、层间距、伴随优化）与全部数值都取自案例，没有另做本项目求解。
