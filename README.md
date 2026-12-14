@@ -12,7 +12,7 @@
 
 | 产品 | 系列 | 产品入口 |
 | --- | --- | --- |
-| 灵算光子 | [图解无源光子器件 · 功率分配](#series-photon-01-power-splitters)、[图解无源光子器件 · 光栅耦合器](#series-photon-02-grating-couplers) | [产品介绍](https://www.lingcompute.com/products/photon) |
+| 灵算光子 | [图解无源光子器件 · 功率分配](#series-photon-01-power-splitters)、[图解无源光子器件 · 光栅耦合器](#series-photon-02-grating-couplers)、[图解无源光子器件 · 片上布线](#series-photon-03-waveguide-routing) | [产品介绍](https://www.lingcompute.com/products/photon) |
 | 灵算流体 | 待首篇审核后收录 | [产品介绍](https://www.lingcompute.com/products/fluid) |
 | 灵算射频 | 待首篇审核后收录 | [产品介绍](https://www.lingcompute.com/products/rf) |
 | 灵算洞察 | 待首篇审核后收录 | [产品介绍](https://www.lingcompute.com/products/insight) |
@@ -65,6 +65,17 @@
 5. [光栅耦合器怎么选？从设计规格到工艺容差](content/photon/02-grating-couplers/05-comparison.md) — 均匀直栅、聚焦切趾和双层反射各要多做哪些仿真，哪些尺寸最值得检查？从带边插损超标的例子出发，按工艺条件筛选结构，定位损耗，再验证加工和封装容差。
 
    预计阅读 **6–11 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/02-grating-couplers/SOURCES.md)。
+
+
+<a id="series-photon-03-waveguide-routing"></a>
+
+### 图解无源光子器件 · 片上布线
+
+适合：具有光学基础、需要理解和选择集成光子器件的工程师与科研人员。
+
+1. [片上布线怎么选？一个交叉，值得绕四个弯吗？](content/photon/03-waveguide-routing/04-comparison.md) — 绕开一个交叉要多走四个弯，主路能省多少损耗，邻路会收到多少光？用四份 Notebook、工艺库和芯片实测核算两条走法。
+
+   预计阅读 **6–10 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/03-waveguide-routing/SOURCES.md)。
 
 阅读时长为编辑模型估计；参考视口为390×844 CSS像素，不同设备会有差异。
 

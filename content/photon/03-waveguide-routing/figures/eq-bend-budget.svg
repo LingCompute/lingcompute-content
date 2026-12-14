@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="312" height="25" viewBox="0 0 312 25">
+  <title>独立且相同的弯道串联，累计插损约等于弯数乘以单弯插损，插损均以 dB 表示。</title>
+  <desc>\mathrm{IL}_{N}\approx N\,\mathrm{IL}_{1}</desc>
+  <g transform="translate(107.5 4)" fill="#12263A">
+    <g transform="translate(0 14)">
+      <text>
+        <tspan x="0" y="-0.09375" style="font-size: 21px; font-family: 'STIXGeneral', 'Times New Roman', serif">I</tspan>
+        <tspan x="6.992996" y="-0.09375" style="font-size: 21px; font-family: 'STIXGeneral', 'Times New Roman', serif">L</tspan>
+        <tspan x="33.912139" y="-0.09375" style="font-size: 21px; font-family: 'STIXGeneral', 'Times New Roman', serif">≈</tspan>
+        <tspan x="67.863568" y="-0.09375" style="font-size: 21px; font-family: 'STIXGeneral', 'Times New Roman', serif">I</tspan>
+        <tspan x="74.856564" y="-0.09375" style="font-size: 21px; font-family: 'STIXGeneral', 'Times New Roman', serif">L</tspan>
+        <tspan x="20.148287" y="2.685938" style="font-style: italic; font-size: 14.7px; font-family: 'STIXGeneral', 'Times New Roman', serif">N</tspan>
+        <tspan x="51.329531" y="-0.09375" style="font-style: italic; font-size: 21px; font-family: 'STIXGeneral', 'Times New Roman', serif">N</tspan>
+        <tspan x="88.011854" y="2.685938" style="font-size: 14.7px; font-family: 'STIXGeneral', 'Times New Roman', serif">1</tspan>
+      </text>
+    </g>
+  </g>
+</svg>

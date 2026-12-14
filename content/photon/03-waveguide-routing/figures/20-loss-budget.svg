@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="104" viewBox="0 0 360 104" font-family="MiSans, sans-serif">
+<rect width="360" height="104" fill="white"/>
+<text x="12" y="21" text-anchor="start" fill="#12263A" font-size="15" font-weight="500">100 个弯 · 1550 nm</text>
+<text x="12" y="52" text-anchor="start" fill="#12263A" font-size="14" font-weight="400">圆弧弯</text>
+<path d="M88 48 h168" fill="none" stroke="#175CA8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="268" y="53" text-anchor="start" fill="#175CA8" font-size="14" font-weight="400">2.00 dB</text>
+<text x="12" y="83" text-anchor="start" fill="#12263A" font-size="14" font-weight="400">Euler 弯</text>
+<path d="M88 79 h68.55" fill="none" stroke="#B34D16" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="171" y="84" text-anchor="start" fill="#B34D16" font-size="14" font-weight="400">0.81 dB</text>
+</svg>
