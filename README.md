@@ -62,6 +62,10 @@
 
    预计阅读 **7–13 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/02-grating-couplers/SOURCES.md)。
 
+5. [光栅耦合器怎么选？从设计规格到工艺容差](content/photon/02-grating-couplers/05-comparison.md) — 均匀直栅、聚焦切趾和双层反射各要多做哪些仿真，哪些尺寸最值得检查？从带边插损超标的例子出发，按工艺条件筛选结构，定位损耗，再验证加工和封装容差。
+
+   预计阅读 **6–11 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/02-grating-couplers/SOURCES.md)。
+
 阅读时长为编辑模型估计；参考视口为390×844 CSS像素，不同设备会有差异。
 
 <!-- END GENERATED CATALOG -->
