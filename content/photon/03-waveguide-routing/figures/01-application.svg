@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="291" viewBox="0 0 360 291" font-family="MiSans, sans-serif">
+  <title>同一对端口之间的两种布线路径</title>
+  <desc>上图的主光路穿过器件引线，交叉处用圆圈标记。下图主光路从器件上方绕过，四段橙色圆弧各转向九十度。两图右侧的邻路、并行长度和输出位置相同。</desc>
+  <defs>
+    <g id="fixed-layout">
+      <g stroke="#859BAC" stroke-width="3.5" fill="none">
+        <path d="M153 69 V113"/>
+        <path d="M230 115 H233 C247 115 253 99 267 99 H342"/>
+      </g>
+      <rect x="129" y="46" width="48" height="23" rx="3" fill="#EDF2F5" stroke="#9AACBA"/>
+      <text x="153" y="62.5" text-anchor="middle" font-size="12" font-weight="400" fill="#364F61">器件</text>
+      <g fill="#3A5468" font-size="12" font-weight="400">
+        <text x="16" y="79">输入</text>
+        <text x="319" y="79">输出</text>
+        <text x="304.5" y="130" text-anchor="middle">并行段</text>
+      </g>
+      <path d="M267 105 V110 H342 V105" fill="none" stroke="#788E9E" stroke-width="1"/>
+    </g>
+    <path id="direction" d="M335 82 L345 87 L335 92 Z" fill="#145891"/>
+  </defs>
+  <rect width="360" height="291" fill="#FFFFFF"/>
+  <g transform="translate(0 4)">
+    <text x="16" y="22" font-size="16" font-weight="600" fill="#173447">直穿</text>
+    <text x="60" y="22" font-size="13" font-weight="400" fill="#455F72">保留一个同层交叉</text>
+    <use href="#fixed-layout"/>
+    <circle cx="153" cy="87" r="9" fill="none" stroke="#B85620" stroke-width="1.5"/>
+    <path d="M16 87 H338" stroke="#145891" stroke-width="4" fill="none"/>
+    <use href="#direction"/>
+  </g>
+  <path d="M16 143 H344" stroke="#D8E1E7" stroke-width="1"/>
+  <g transform="translate(0 149)">
+    <text x="16" y="22" font-size="16" font-weight="600" fill="#173447">绕行</text>
+    <text x="60" y="22" font-size="13" font-weight="400" fill="#455F72">增加四个 90° 弯</text>
+    <use href="#fixed-layout"/>
+    <path d="M16 87 H71 A13 13 0 0 0 84 74 V47 A13 13 0 0 1 97 34 H204 A13 13 0 0 1 217 47 V74 A13 13 0 0 0 230 87 H338" fill="none" stroke="#145891" stroke-width="4"/>
+    <path d="M71 87 A13 13 0 0 0 84 74 M84 47 A13 13 0 0 1 97 34 M204 34 A13 13 0 0 1 217 47 M217 74 A13 13 0 0 0 230 87" fill="none" stroke="#B85620" stroke-width="4"/>
+    <use href="#direction"/>
+  </g>
+</svg>

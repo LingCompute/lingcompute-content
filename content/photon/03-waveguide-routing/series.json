@@ -45,6 +45,22 @@
         "url": "https://www.lingcompute.com/photon/learning-center/examples/notebooks/ZeroCrossTalkTE",
         "qr": "qr/03-crosstalk.png"
       }
+    },
+    {
+      "slug": "04-comparison",
+      "authors": [
+        "Frank-DingYC"
+      ],
+      "summary": "绕开一个交叉要多走四个弯，主路能省多少损耗，邻路会收到多少光？用四份 Notebook、工艺库和芯片实测核算两条走法。",
+      "sources": [
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/EulerWaveguideBend",
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/WaveguideCrossing",
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/SWGWaveguideCrossing",
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/ZeroCrossTalkTE",
+        "https://www.aimphotonics.com/spark-photonics-component-library",
+        "https://www.aimphotonics.com/pdk",
+        "https://opg.optica.org/ol/abstract.cfm?uri=ol-45-22-6230"
+      ]
     }
   ]
 }
