@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="379" viewBox="0 0 360 379" font-family="MiSans, sans-serif">
+<title>共同光路与两个模型的横截面。主波导外形、中心距相同，带栅模型的中间和外侧各有五根细硅条。</title>
+<rect width="360" height="379" fill="white"/>
+<text x="10.00" y="19.00" font-size="15" font-weight="600" text-anchor="start" fill="#142E43">两种模型共用的光路</text>
+<text x="350.00" y="19.00" font-size="12" font-weight="400" text-anchor="end" fill="#405D73">俯视 · 引线示意</text>
+<path d="M57 31V45Q57 58 75 58H277Q295 58 295 43V30" fill="none" stroke="#1A5178" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M57 112V97Q57 81 75 81H277Q295 81 295 98V112" fill="none" stroke="#1A5178" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 38l5 8 5 -8 M290 37l5 -8 5 8 M290 104l5 8 5 -8" fill="none" stroke="#175E9E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="50.00" y="32.00" font-size="12" font-weight="400" text-anchor="end" fill="#175E9E">TE0</text>
+<text x="305.00" y="38.00" font-size="12" font-weight="400" text-anchor="start" fill="#175E9E">I1 +y</text>
+<text x="305.00" y="112.00" font-size="12" font-weight="400" text-anchor="start" fill="#175E9E">I2 −y</text>
+<path d="M75.00 40.00L277.00 40.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M75.00 37.00L75.00 43.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M277.00 37.00L277.00 43.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="176.00" y="35.00" font-size="11.5" font-weight="400" text-anchor="middle" fill="#405D73">并行段 100 μm</text>
+<text x="175.00" y="109.00" font-size="12" font-weight="400" text-anchor="middle" fill="#405D73">两端弯曲半径 10 μm</text>
+<path d="M10.00 123.00L350.00 123.00" fill="none" stroke="#D1DFE9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="10.00" y="145.00" font-size="15" font-weight="600" text-anchor="start" fill="#142E43">并行段横截面</text>
+<text x="350.00" y="145.00" font-size="12" font-weight="400" text-anchor="end" fill="#405D73">硅层厚 220 nm</text>
+<rect x="25.00" y="178.00" width="310.00" height="30.00" fill="#F8FBFD"/>
+<rect x="25.00" y="208.00" width="310.00" height="10.00" fill="#C7DFEC"/>
+<rect x="93.73" y="181.82" width="53.55" height="26.18" fill="#1A5178"/>
+<rect x="212.72" y="181.82" width="53.55" height="26.18" fill="#1A5178"/>
+<text x="11.00" y="175.00" font-size="12" font-weight="500" text-anchor="start" fill="#405D73">裸波导</text>
+<rect x="25.00" y="252.00" width="310.00" height="30.00" fill="#F8FBFD"/>
+<rect x="25.00" y="282.00" width="310.00" height="10.00" fill="#C7DFEC"/>
+<rect x="93.73" y="255.82" width="53.55" height="26.18" fill="#1A5178"/>
+<rect x="212.72" y="255.82" width="53.55" height="26.18" fill="#1A5178"/>
+<rect x="34.23" y="255.82" width="5.95" height="26.18" fill="#1A5178"/>
+<rect x="46.12" y="255.82" width="5.95" height="26.18" fill="#1A5178"/>
+<rect x="58.03" y="255.82" width="5.95" height="26.18" fill="#1A5178"/>
+<rect x="69.92" y="255.82" width="5.95" height="26.18" fill="#1A5178"/>
+<rect x="81.82" y="255.82" width="5.95" height="26.18" fill="#1A5178"/>
+<rect x="153.22" y="255.82" width="5.95" height="26.18" fill="#1A5178"/>
+<rect x="165.12" y="255.82" width="5.95" height="26.18" fill="#1A5178"/>
+<rect x="177.03" y="255.82" width="5.95" height="26.18" fill="#1A5178"/>
+<rect x="188.93" y="255.82" width="5.95" height="26.18" fill="#1A5178"/>
+<rect x="200.82" y="255.82" width="5.95" height="26.18" fill="#1A5178"/>
+<rect x="272.23" y="255.82" width="5.95" height="26.18" fill="#1A5178"/>
+<rect x="284.12" y="255.82" width="5.95" height="26.18" fill="#1A5178"/>
+<rect x="296.02" y="255.82" width="5.95" height="26.18" fill="#1A5178"/>
+<rect x="307.93" y="255.82" width="5.95" height="26.18" fill="#1A5178"/>
+<rect x="319.83" y="255.82" width="5.95" height="26.18" fill="#1A5178"/>
+<text x="11.00" y="249.00" font-size="12" font-weight="500" text-anchor="start" fill="#405D73">细栅包层</text>
+<path d="M93.73 175.00L147.28 175.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M93.73 172.00L93.73 178.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M147.28 172.00L147.28 178.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="120.50" y="170.00" font-size="11.5" font-weight="400" text-anchor="middle" fill="#405D73">450 nm</text>
+<path d="M147.28 175.00L212.72 175.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M147.28 172.00L147.28 178.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M212.72 172.00L212.72 178.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180.00" y="170.00" font-size="11.5" font-weight="400" text-anchor="middle" fill="#405D73">550 nm</text>
+<path d="M120.50 227.00L239.50 227.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M120.50 224.00L120.50 230.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M239.50 224.00L239.50 230.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="180.00" y="241.00" font-size="11.5" font-weight="400" text-anchor="middle" fill="#405D73">中心距 1.00 μm</text>
+<text x="12.00" y="318.00" font-size="12" font-weight="500" text-anchor="start" fill="#142E43">细栅局部放大</text>
+<text x="12.00" y="336.00" font-size="12" font-weight="400" text-anchor="start" fill="#405D73">每组 5 条</text>
+<rect x="134.00" y="313.00" width="191.00" height="13.00" fill="#F8FBFD"/>
+<rect x="140.00" y="313.00" width="22.00" height="13.00" fill="#1A5178"/>
+<rect x="184.00" y="313.00" width="22.00" height="13.00" fill="#1A5178"/>
+<rect x="228.00" y="313.00" width="22.00" height="13.00" fill="#1A5178"/>
+<rect x="272.00" y="313.00" width="22.00" height="13.00" fill="#1A5178"/>
+<path d="M151.00 309.00L195.00 309.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M151.00 306.00L151.00 312.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M195.00 306.00L195.00 312.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="173.00" y="304.00" font-size="11.5" font-weight="400" text-anchor="middle" fill="#405D73">周期 100 nm</text>
+<path d="M228.00 331.00L250.00 331.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M228.00 328.00L228.00 334.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M250.00 328.00L250.00 334.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="239.00" y="345.00" font-size="11.5" font-weight="400" text-anchor="middle" fill="#405D73">条宽 50 nm</text>
+<rect x="14.00" y="359.00" width="12.00" height="10.00" fill="#1A5178"/>
+<text x="31.00" y="369.00" font-size="11.5" font-weight="400" text-anchor="start" fill="#405D73">硅 3.43</text>
+<rect x="109.00" y="359.00" width="12.00" height="10.00" fill="#C7DFEC"/>
+<text x="126.00" y="369.00" font-size="11.5" font-weight="400" text-anchor="start" fill="#405D73">二氧化硅 1.444</text>
+<rect x="254.00" y="359.00" width="12.00" height="10.00" fill="#F8FBFD"/>
+<path d="M254 359h12v10h-12Z" fill="none" stroke="#D1DFE9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="271.00" y="369.00" font-size="11.5" font-weight="400" text-anchor="start" fill="#405D73">空气 1.00</text>
+</svg>

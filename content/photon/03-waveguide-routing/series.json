@@ -28,6 +28,23 @@
         "https://www.lingcompute.com/photon/learning-center/examples/notebooks/WaveguideCrossing",
         "https://www.lingcompute.com/photon/learning-center/examples/notebooks/SWGWaveguideCrossing"
       ]
+    },
+    {
+      "slug": "03-crosstalk",
+      "authors": [
+        "Frank-DingYC"
+      ],
+      "summary": "固定 550 nm 的芯间净距和 100 μm 的并行长度，对照裸波导与细栅包层的端口读数，看串扰在谷底和带边相差多少。",
+      "sources": [
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/ZeroCrossTalkTE",
+        "https://doi.org/10.1364/OPTICA.394987",
+        "https://mp.weixin.qq.com/s/ZJJI_X8RcEMO1EbkPC_olQ"
+      ],
+      "case": {
+        "title": "各向异性包层抑制串扰",
+        "url": "https://www.lingcompute.com/photon/learning-center/examples/notebooks/ZeroCrossTalkTE",
+        "qr": "qr/03-crosstalk.png"
+      }
     }
   ]
 }
