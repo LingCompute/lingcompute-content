@@ -20,3 +20,22 @@
 | `qr/01-bends.png` | 取自本案例制作稿的学习中心二维码，目标与本篇 series.json 的 case.url 一致。 |
 
 原创解读、示意与自制图表按本库 CC BY-NC 4.0 使用。案例几何、第三方数据与软件界面沿用各自权利条件。机制图与数据图使用 MiSans，公式使用衬线数学字形。字体和品牌载体的条件见[授权说明](../../../docs/rights.md)。
+
+## 十字交叉
+
+本篇合读两份 Notebook。下列单元号从 0 开始，含 Markdown 单元。
+
+- [余弦锥形交叉](https://www.lingcompute.com/photon/learning-center/examples/notebooks/WaveguideCrossing) 对应 `WaveguideCrossing.ipynb`，SHA256 为 `ea53a6c515831f8a481294c7f2d91e6acfe69c698b13849c0748cfdf5f741cf0`。单元 3、6 以两端半宽约束余弦轮廓。单元 8 放置上臂和右臂通量监视器，单元 15–18 展示中心焦斑与端口谱。本地结果为 `crossing-cosine.hdf5`。1310 nm 直行净通量占入射功率 96.04%，正值插损为 0.176 dB，上臂与右臂的净通量之比为 −27.89 dB。
+- [多模孔阵交叉](https://www.lingcompute.com/photon/learning-center/examples/notebooks/SWGWaveguideCrossing) 对应 `SWGWaveguideCrossing.ipynb`，SHA256 为 `ba46d79440e2bf83b8d3a7c56e376a3b31680980d3f4c2f0cf4e2cb357f459f7`。单元 10 估算水平入射 TE 光的局部等效折射率，单元 20–25 构造孔阵，单元 31–37 分别激励 TE0、TE1、TE2。正文表格取自单元 49–50，每种激励只读同阶输出，按 101 个等间隔频率点先平均归一化线性功率再转 dB。
+- 本地孔阵数据 `swg-TE0.hdf5` 只包含 TE0 入射。1950 nm 的数值按波长在 dB 谱上插值。单侧串扰的分母为直行口功率。三模合计时，在两个端口分别求三个前向模式的线性功率和，再取比值。两份 HDF5 留存供审核，本文沿用原例的材料、网格和时长。
+
+| 十字交叉随文素材 | 制作与依据 |
+| --- | --- |
+| `figures/crossing-principle.svg`、`11-cosine-geometry.svg` | 自绘普通交叉端口示意与余弦臂尺寸图。余弦轮廓取单元 6 的 30 个采样点，连续轮廓最大全宽约 1.50 μm，位于 x ≈ −2.45 μm。 |
+| `figures/14-swg-geometry.svg` | 按单元 20、22、25 标注分区与孔形。上图对水平入射 TE 光按局部折射率从低到高加深蓝色。B、C、D 取单元 10 的估算，E 同 B。A、F 按实际八列占空比逐列代入同一公式，直臂取硅材料折射率 3.45。下图按相同空间比例绘制硅与二氧化硅孔。 |
+| `figures/12-cosine-field.png`、`15-swg-field.png` | 从上述两份 HDF5 的中面监视器绘制电场幅值，两图分别取 1310 nm、约 1918 nm。使用 jet 线性色标，范围分别为 0–60、0–25（任意单位）。余弦原例展示幅值平方，本文重绘为幅值。 |
+| `figures/13-cosine-spectra.svg`、`16-swg-spectra.svg` | 按 `spectra.npz` 中的全部端口采样绘图。余弦图用左右轴读出不同分母的插损和串扰。孔阵两幅谱图共用波长轴，右栏标出 1950 nm 的插值。 |
+| `video/crossing-cosine-GUI-3D-crop.gif`、`swg-TE0-GUI-3D-crop.gif` | 从本地 Tidy3D 结果界面导出中面 Re(Ey) 相位动画，裁边保留原帧序与色标。 |
+| `figures/eq-crossing-ports.svg`、`eq-cosine-profile.svg`、`eq-hole-width.svg` | LaTeX 原式保存在 Markdown 对应图片的 title 属性中，沿用本系列公式导出脚本。 |
+
+本篇原创解读、示意与自制图表按本库 CC BY-NC 4.0 使用。案例数据、几何及软件界面沿用各自权利条件。图中文字使用 MiSans，公式使用衬线数学字形，授权见[说明](../../../docs/rights.md)。

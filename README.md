@@ -77,6 +77,10 @@
 
    预计阅读 **6–12 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/03-waveguide-routing/SOURCES.md)。
 
+2. [两条波导十字相交，怎样让光各走各的？](content/photon/03-waveguide-routing/02-crossings.md) — 十字路口的侧壁开了口，怎样让光进入对面的波导？从导模匹配和侧漏读懂余弦锥形与多模孔阵，再用端口谱检验。
+
+   预计阅读 **9–18 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/03-waveguide-routing/SOURCES.md)。
+
 阅读时长为编辑模型估计；参考视口为390×844 CSS像素，不同设备会有差异。
 
 <!-- END GENERATED CATALOG -->
