@@ -379,7 +379,7 @@ def case_card(article):
     return record, data_uri(path)
 
 
-def rasterise(page, articles):
+def rasterise(page, articles, fonts):
     """把全部 SVG 源图放进同一个页面栅格化。
 
     发布版要求 SVG 以 PNG 副本上传，所以这里只做栅格化；样式与结构由
@@ -389,11 +389,17 @@ def rasterise(page, articles):
     if not sources:
         return {}
     page.set_content(
-        f"<style>svg{{display:block;width:100%;height:auto}}</style>"
+        f"<style>{fonts}svg{{display:block;width:100%;height:auto}}</style>"
         + "".join(f'<div class="vector" style="width:{VECTOR_WIDTH}px">{svg}</div>' for svg in sources),
         wait_until="load",
     )
-    page.evaluate("async () => { await document.fonts.ready; }")
+    page.evaluate("""async () => {
+        for (const weight of [400, 500, 600]) {
+            const faces = await document.fonts.load(weight + ' 16px MiSans', '光学');
+            if (!faces.length) throw new Error('Missing MiSans weight ' + weight);
+        }
+        await document.fonts.ready;
+    }""")
     blocks = page.locator("div.vector")
     if blocks.count() != len(sources):
         raise ValueError("SVG source and rendered figure counts differ")
@@ -419,7 +425,8 @@ def build():
     products, articles = read_articles()
     ledger = json.loads((ROOT / "reviews/legacy.json").read_text())
     css = (ROOT / "tools/style.css").read_text()
-    style = font_style() + "\n" + css
+    fonts = font_style()
+    style = fonts + "\n" + css
     brand = ROOT / "assets/brand/lingcompute-horizontal.svg"
     plates = {name: data_uri(path) for name, path in BRAND.items()}
     BUILD.mkdir(exist_ok=True)
@@ -435,7 +442,7 @@ def build():
         wide.set_content(f'<img src="{svg_uri}" style="width:720px;height:auto">', wait_until="load")
         wide.locator("img").screenshot(path=str(logo_path), omit_background=True, scale="css")
         logo = data_uri(logo_path)
-        vectors = rasterise(wide, articles)
+        vectors = rasterise(wide, articles, fonts)
         for article in articles:
             destination = BUILD / article["path"].relative_to(ROOT / "content").with_suffix(".html")
             destination.parent.mkdir(parents=True, exist_ok=True)

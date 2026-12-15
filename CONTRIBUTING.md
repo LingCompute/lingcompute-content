@@ -1,5 +1,7 @@
 # 投稿
 
+光学作者可以在仓库内使用 [$optics-article](.agents/skills/optics-article/SKILL.md)。例如“$optics-article 根据这份透镜 Notebook 和已有结果，解释焦斑变窄是否意味着聚焦效率提高，交付本地送审稿”。请给出可访问的原件或制作工程位置。需要重绘时参考[制图示例](docs/optics-figures.md)。正式送审前还需按编辑规范准备 `humanizer-zh`。
+
 每个 PR 聚焦一篇文章或一项工具改动。先选择 `config/products.json` 中的产品；新产品先与维护者确认名称、读者和对应业内审核者。PR 和附件都公开可见，请只提交获准公开的材料。
 
 1. 在 `content/<产品>/<系列>/` 添加 Markdown，随文图置于同系列的 `figures/` 或 `video/`。新制或重绘的示意图、流程图、数据图使用可编辑 SVG，文字保留为文本，Markdown 直接引用 SVG；照片、软件截图等原生栅格素材保留原格式。图片路径相对 Markdown，使用有意义的替代文字。SVG 支持范围及交付方式见[可编辑图片规范](docs/editorial.md#可编辑图片)，正文按同页要求写清读者问题、条件和结论。
