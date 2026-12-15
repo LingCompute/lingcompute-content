@@ -4,6 +4,49 @@
   "audience": "具有光学基础、需要理解和选择集成光子器件的工程师与科研人员",
   "articles": [
     {
+      "slug": "01-bends",
+      "authors": [
+        "Frank-DingYC"
+      ],
+      "summary": "从曲率的定义读懂两条弯道，分清圆弧半径、Euler 弯的占位和渐变参数，再用出口基模功率比较损耗。",
+      "sources": [
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/EulerWaveguideBend"
+      ],
+      "case": {
+        "title": "Euler 波导弯曲",
+        "url": "https://www.lingcompute.com/photon/learning-center/examples/notebooks/EulerWaveguideBend",
+        "qr": "qr/01-bends.png"
+      }
+    },
+    {
+      "slug": "02-crossings",
+      "authors": [
+        "Frank-DingYC"
+      ],
+      "summary": "十字路口的侧壁开了口，怎样让光进入对面的波导？从导模匹配和侧漏读懂余弦锥形与多模孔阵，再用端口谱检验。",
+      "sources": [
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/WaveguideCrossing",
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/SWGWaveguideCrossing"
+      ]
+    },
+    {
+      "slug": "03-crosstalk",
+      "authors": [
+        "Frank-DingYC"
+      ],
+      "summary": "固定 550 nm 的芯间净距和 100 μm 的并行长度，对照裸波导与细栅包层的端口读数，看串扰在谷底和带边相差多少。",
+      "sources": [
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/ZeroCrossTalkTE",
+        "https://doi.org/10.1364/OPTICA.394987",
+        "https://mp.weixin.qq.com/s/ZJJI_X8RcEMO1EbkPC_olQ"
+      ],
+      "case": {
+        "title": "各向异性包层抑制串扰",
+        "url": "https://www.lingcompute.com/photon/learning-center/examples/notebooks/ZeroCrossTalkTE",
+        "qr": "qr/03-crosstalk.png"
+      }
+    },
+    {
       "slug": "04-comparison",
       "authors": [
         "Frank-DingYC"

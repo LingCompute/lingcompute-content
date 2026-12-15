@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="226" viewBox="0 0 360 226" font-family="MiSans, sans-serif">
+<title>1500–1600 nm 单侧串扰谱。两条曲线使用相同纵轴，标出 1550 nm 两个读数以及细栅模型的最低和最差采样点。</title>
+<rect width="360" height="226" fill="white"/>
+<text x="11.00" y="21.00" font-size="15" font-weight="600" text-anchor="start" fill="#142E43">单侧串扰（dB）</text>
+<path d="M153.00 16.00L170.00 16.00" fill="none" stroke="#175E9E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="175.00" y="20.00" font-size="12" font-weight="400" text-anchor="start" fill="#175E9E">裸波导</text>
+<path d="M246.00 16.00L263.00 16.00" fill="none" stroke="#A64920" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="268.00" y="20.00" font-size="12" font-weight="400" text-anchor="start" fill="#A64920">细栅包层</text>
+<path d="M40.00 52.00L333.00 52.00" fill="none" stroke="#D1DFE9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="33.00" y="56.00" font-size="12" font-weight="400" text-anchor="end" fill="#405D73">0</text>
+<path d="M40.00 80.80L333.00 80.80" fill="none" stroke="#D1DFE9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="33.00" y="84.80" font-size="12" font-weight="400" text-anchor="end" fill="#405D73">−20</text>
+<path d="M40.00 109.60L333.00 109.60" fill="none" stroke="#D1DFE9" stroke-width="1" stroke-dasharray="3 3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="33.00" y="113.60" font-size="12" font-weight="400" text-anchor="end" fill="#405D73">−40</text>
+<path d="M40.00 138.40L333.00 138.40" fill="none" stroke="#D1DFE9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="33.00" y="142.40" font-size="12" font-weight="400" text-anchor="end" fill="#405D73">−60</text>
+<path d="M40.00 167.20L333.00 167.20" fill="none" stroke="#D1DFE9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="33.00" y="171.20" font-size="12" font-weight="400" text-anchor="end" fill="#405D73">−80</text>
+<path d="M186.50 52.00L186.50 182.00" fill="none" stroke="#A1B4C1" stroke-width="1" stroke-dasharray="2 3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M40.00 73.87 L42.93 73.75 L45.86 73.63 L48.79 73.51 L51.72 73.39 L54.65 73.27 L57.58 73.15 L60.51 73.03 L63.44 72.92 L66.37 72.80 L69.30 72.68 L72.23 72.56 L75.16 72.44 L78.09 72.32 L81.02 72.20 L83.95 72.08 L86.88 71.96 L89.81 71.85 L92.74 71.73 L95.67 71.61 L98.60 71.49 L101.53 71.37 L104.46 71.25 L107.39 71.13 L110.32 71.02 L113.25 70.90 L116.18 70.78 L119.11 70.66 L122.04 70.54 L124.97 70.42 L127.90 70.30 L130.83 70.18 L133.76 70.06 L136.69 69.95 L139.62 69.83 L142.55 69.71 L145.48 69.59 L148.41 69.47 L151.34 69.35 L154.27 69.23 L157.20 69.11 L160.13 68.99 L163.06 68.87 L165.99 68.75 L168.92 68.64 L171.85 68.52 L174.78 68.40 L177.71 68.28 L180.64 68.16 L183.57 68.04 L186.50 67.92 L189.43 67.80 L192.36 67.68 L195.29 67.56 L198.22 67.44 L201.15 67.32 L204.08 67.20 L207.01 67.08 L209.94 66.96 L212.87 66.84 L215.80 66.72 L218.73 66.60 L221.66 66.48 L224.59 66.36 L227.52 66.24 L230.45 66.12 L233.38 66.00 L236.31 65.88 L239.24 65.75 L242.17 65.63 L245.10 65.51 L248.03 65.39 L250.96 65.28 L253.89 65.16 L256.82 65.04 L259.75 64.91 L262.68 64.79 L265.61 64.67 L268.54 64.55 L271.47 64.42 L274.40 64.30 L277.33 64.18 L280.26 64.05 L283.19 63.93 L286.12 63.81 L289.05 63.69 L291.98 63.57 L294.91 63.44 L297.84 63.32 L300.77 63.20 L303.70 63.07 L306.63 62.95 L309.56 62.83 L312.49 62.70 L315.42 62.58 L318.35 62.45 L321.28 62.33 L324.21 62.20 L327.14 62.08 L330.07 61.95 L333.00 61.83" fill="none" stroke="#175E9E" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="186.50" cy="67.92" r="3" fill="white" stroke="#175E9E" stroke-width="1.6"/>
+<path d="M40.00 116.80 L42.93 116.95 L45.86 117.10 L48.79 117.25 L51.72 117.40 L54.65 117.56 L57.58 117.71 L60.51 117.87 L63.44 118.03 L66.37 118.20 L69.30 118.38 L72.23 118.57 L75.16 118.78 L78.09 119.00 L81.02 119.25 L83.95 119.51 L86.88 119.81 L89.81 120.12 L92.74 120.47 L95.67 120.83 L98.60 121.22 L101.53 121.63 L104.46 122.06 L107.39 122.50 L110.32 122.96 L113.25 123.43 L116.18 123.91 L119.11 124.41 L122.04 124.92 L124.97 125.46 L127.90 126.03 L130.83 126.64 L133.76 127.29 L136.69 128.01 L139.62 128.80 L142.55 129.68 L145.48 130.66 L148.41 131.76 L151.34 133.01 L154.27 134.42 L157.20 136.06 L160.13 137.99 L163.06 140.29 L165.99 143.17 L168.92 146.99 L171.85 152.61 L174.78 163.35 L177.71 175.20 L180.64 155.99 L183.57 148.61 L186.50 143.93 L189.43 140.46 L192.36 137.70 L195.29 135.41 L198.22 133.44 L201.15 131.72 L204.08 130.19 L207.01 128.81 L209.94 127.54 L212.87 126.37 L215.80 125.29 L218.73 124.27 L221.66 123.30 L224.59 122.39 L227.52 121.52 L230.45 120.69 L233.38 119.90 L236.31 119.16 L239.24 118.45 L242.17 117.77 L245.10 117.13 L248.03 116.52 L250.96 115.93 L253.89 115.36 L256.82 114.81 L259.75 114.27 L262.68 113.73 L265.61 113.21 L268.54 112.68 L271.47 112.16 L274.40 111.65 L277.33 111.14 L280.26 110.65 L283.19 110.17 L286.12 109.71 L289.05 109.26 L291.98 108.83 L294.91 108.42 L297.84 108.02 L300.77 107.64 L303.70 107.26 L306.63 106.89 L309.56 106.52 L312.49 106.15 L315.42 105.79 L318.35 105.42 L321.28 105.05 L324.21 104.68 L327.14 104.32 L330.07 103.95 L333.00 103.59" fill="none" stroke="#A64920" stroke-width="2.1" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="186.50" cy="143.93" r="3" fill="white" stroke="#A64920" stroke-width="1.6"/>
+<circle cx="177.71" cy="175.20" r="3" fill="white" stroke="#A64920" stroke-width="1.6"/>
+<circle cx="333.00" cy="103.59" r="3" fill="white" stroke="#A64920" stroke-width="1.6"/>
+<text x="191.00" y="60.00" font-size="12" font-weight="400" text-anchor="start" fill="#175E9E">−11.06</text>
+<text x="193.00" y="151.00" font-size="12" font-weight="400" text-anchor="start" fill="#A64920">−63.84</text>
+<path d="M115.00 174.00L172.00 174.00" fill="none" stroke="#405D73" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="111.00" y="178.00" font-size="12" font-weight="400" text-anchor="end" fill="#405D73">1547 nm 谷底</text>
+<text x="329.00" y="94.00" font-size="11" font-weight="400" text-anchor="end" fill="#405D73">带内最差</text>
+<text x="40.00" y="200.00" font-size="12" font-weight="400" text-anchor="middle" fill="#405D73">1500</text>
+<text x="186.50" y="200.00" font-size="12" font-weight="400" text-anchor="middle" fill="#405D73">1550</text>
+<text x="333.00" y="200.00" font-size="12" font-weight="400" text-anchor="middle" fill="#405D73">1600</text>
+<text x="182.00" y="219.00" font-size="12" font-weight="400" text-anchor="middle" fill="#405D73">波长（nm）</text>
+</svg>

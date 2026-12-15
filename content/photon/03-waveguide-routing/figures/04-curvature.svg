@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="143" viewBox="0 0 360 143" font-family="MiSans, sans-serif">
+<rect width="360" height="143" fill="white"/>
+<text x="12" y="20" text-anchor="start" fill="#12263A" font-size="14" font-weight="400">曲率（μm⁻¹）</text>
+<path d="M159 16h18" fill="none" stroke="#175CA8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="182" y="20" text-anchor="start" fill="#175CA8" font-size="13" font-weight="400">圆弧弯</text>
+<path d="M250 16h18" fill="none" stroke="#B34D16" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 3"/><text x="273" y="20" text-anchor="start" fill="#B34D16" font-size="13" font-weight="400">Euler 弯</text>
+<path d="M48 34 V105 H343" fill="none" stroke="#D3DFE8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="41" y="109" text-anchor="end" fill="#425D72" font-size="12" font-weight="400">0</text>
+<text x="41" y="64.0" text-anchor="end" fill="#425D72" font-size="12" font-weight="400">0.25</text>
+<text x="41" y="47.93348612685102" text-anchor="end" fill="#425D72" font-size="12" font-weight="400">0.34</text>
+<path d="M48 60.0 H78 M48 43.93348612685102 H143.89" fill="none" stroke="#D3DFE8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 3"/>
+<path d="M49 105 H78 V60.0 H300 V105 H342" fill="none" stroke="#175CA8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M49 105 H78 L143.89 43.93 H234.11 L300 105 H342" fill="none" stroke="#B34D16" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 3"/>
+<text x="78" y="130" text-anchor="middle" fill="#425D72" font-size="13" font-weight="400">入弯</text>
+<text x="185" y="130" text-anchor="middle" fill="#425D72" font-size="13" font-weight="400">沿光路向前 →</text>
+<text x="300" y="130" text-anchor="middle" fill="#425D72" font-size="13" font-weight="400">出弯</text>
+</svg>
