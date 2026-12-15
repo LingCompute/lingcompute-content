@@ -73,7 +73,15 @@
 
 适合：具有光学基础、需要理解和选择集成光子器件的工程师与科研人员。
 
-1. [两根波导没有接触，光为什么也会串过去？](content/photon/03-waveguide-routing/03-crosstalk.md) — 固定 550 nm 的芯间净距和 100 μm 的并行长度，对照裸波导与细栅包层的端口读数，看串扰在谷底和带边相差多少。
+1. [同样转 90°，Euler 弯为什么能少丢一点光？](content/photon/03-waveguide-routing/01-bends.md) — 从曲率的定义读懂两条弯道，分清圆弧半径、Euler 弯的占位和渐变参数，再用出口基模功率比较损耗。
+
+   预计阅读 **6–12 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/03-waveguide-routing/SOURCES.md)。
+
+2. [两条波导十字相交，怎样让光各走各的？](content/photon/03-waveguide-routing/02-crossings.md) — 十字路口的侧壁开了口，怎样让光进入对面的波导？从导模匹配和侧漏读懂余弦锥形与多模孔阵，再用端口谱检验。
+
+   预计阅读 **9–18 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/03-waveguide-routing/SOURCES.md)。
+
+3. [两根波导没有接触，光为什么也会串过去？](content/photon/03-waveguide-routing/03-crosstalk.md) — 固定 550 nm 的芯间净距和 100 μm 的并行长度，对照裸波导与细栅包层的端口读数，看串扰在谷底和带边相差多少。
 
    预计阅读 **5–9 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/03-waveguide-routing/SOURCES.md)。
 

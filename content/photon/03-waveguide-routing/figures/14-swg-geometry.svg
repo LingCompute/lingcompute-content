@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="369" viewBox="0 0 360 369" font-family="MiSans, sans-serif">
+<title>水平入射 TE 光的局部折射率由浅至深表示。D 为 2.567，B 和 E 为 3.018，C 为 3.131，无孔硅直臂为 3.45。</title>
+<rect width="360" height="369" fill="white"/>
+<text x="10.00" y="20.00" text-anchor="start" fill="#12263A" font-size="15" font-weight="600">孔阵分区</text>
+<text x="351.00" y="20.00" text-anchor="end" fill="#456073" font-size="12" font-weight="400">平面尺寸（μm） · 硅厚 220 nm</text>
+<rect x="24.71" y="77.66" width="32.60" height="58.68" fill="#184970"/>
+<text x="41.01" y="105.00" text-anchor="middle" fill="white" font-size="12" font-weight="500">直臂</text>
+<text x="41.01" y="119.00" text-anchor="middle" fill="white" font-size="11" font-weight="400">3.45</text>
+<line x1="24.71" y1="145.34" x2="57.31" y2="145.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="24.71" y1="141.34" x2="24.71" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="57.31" y1="141.34" x2="57.31" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<text x="41.01" y="161.34" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">2</text>
+<rect x="57.310" y="77.66" width="4.075" height="58.68" fill="#699AC0"/>
+<rect x="61.385" y="77.66" width="4.075" height="58.68" fill="#72A1C5"/>
+<rect x="65.460" y="77.66" width="4.075" height="58.68" fill="#79A6CA"/>
+<rect x="69.535" y="77.66" width="4.075" height="58.68" fill="#7FABCD"/>
+<rect x="73.610" y="77.66" width="4.075" height="58.68" fill="#84AFD0"/>
+<rect x="77.685" y="77.66" width="4.075" height="58.68" fill="#88B2D2"/>
+<rect x="81.760" y="77.66" width="4.075" height="58.68" fill="#8CB5D4"/>
+<rect x="85.835" y="77.66" width="4.075" height="58.68" fill="#8FB8D6"/>
+<text x="73.61" y="111.00" text-anchor="middle" fill="#12263A" font-size="12" font-weight="400">A</text>
+<line x1="57.31" y1="145.34" x2="89.91" y2="145.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="57.31" y1="141.34" x2="57.31" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="89.91" y1="141.34" x2="89.91" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<text x="73.61" y="161.34" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">2</text>
+<rect x="89.91" y="77.66" width="40.75" height="58.68" fill="#92BAD8"/>
+<text x="110.28" y="105.00" text-anchor="middle" fill="#102739" font-size="12" font-weight="500">B</text>
+<text x="110.28" y="119.00" text-anchor="middle" fill="#102739" font-size="11" font-weight="400">3.018</text>
+<line x1="89.91" y1="145.34" x2="130.66" y2="145.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="89.91" y1="141.34" x2="89.91" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="130.66" y1="141.34" x2="130.66" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<text x="110.28" y="161.34" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">2.5</text>
+<rect x="130.66" y="77.66" width="58.68" height="58.68" fill="#6C9CC2"/>
+<text x="160.00" y="105.00" text-anchor="middle" fill="#102739" font-size="12" font-weight="500">C</text>
+<text x="160.00" y="119.00" text-anchor="middle" fill="#102739" font-size="11" font-weight="400">3.131</text>
+<rect x="189.34" y="77.66" width="40.75" height="58.68" fill="#92BAD8"/>
+<text x="209.72" y="105.00" text-anchor="middle" fill="#102739" font-size="12" font-weight="500">E</text>
+<text x="209.72" y="119.00" text-anchor="middle" fill="#102739" font-size="11" font-weight="400">3.018</text>
+<line x1="189.34" y1="145.34" x2="230.09" y2="145.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="189.34" y1="141.34" x2="189.34" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="230.09" y1="141.34" x2="230.09" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<text x="209.72" y="161.34" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">2.5</text>
+<rect x="230.090" y="77.66" width="4.075" height="58.68" fill="#92BAD8"/>
+<rect x="234.165" y="77.66" width="4.075" height="58.68" fill="#8FB8D6"/>
+<rect x="238.240" y="77.66" width="4.075" height="58.68" fill="#8CB5D4"/>
+<rect x="242.315" y="77.66" width="4.075" height="58.68" fill="#88B2D2"/>
+<rect x="246.390" y="77.66" width="4.075" height="58.68" fill="#84AFD0"/>
+<rect x="250.465" y="77.66" width="4.075" height="58.68" fill="#7FABCD"/>
+<rect x="254.540" y="77.66" width="4.075" height="58.68" fill="#79A6CA"/>
+<rect x="258.615" y="77.66" width="4.075" height="58.68" fill="#72A1C5"/>
+<text x="246.39" y="111.00" text-anchor="middle" fill="#12263A" font-size="12" font-weight="400">F</text>
+<line x1="230.09" y1="145.34" x2="262.69" y2="145.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="230.09" y1="141.34" x2="230.09" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="262.69" y1="141.34" x2="262.69" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<text x="246.39" y="161.34" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">2</text>
+<rect x="262.69" y="77.66" width="32.60" height="58.68" fill="#184970"/>
+<text x="278.99" y="105.00" text-anchor="middle" fill="white" font-size="12" font-weight="500">直臂</text>
+<text x="278.99" y="119.00" text-anchor="middle" fill="white" font-size="11" font-weight="400">3.45</text>
+<line x1="262.69" y1="145.34" x2="295.29" y2="145.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="262.69" y1="141.34" x2="262.69" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="295.29" y1="141.34" x2="295.29" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<text x="278.99" y="161.34" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">2</text>
+<rect x="130.66" y="36.91" width="58.68" height="40.75" fill="#DFEFF9"/>
+<text x="160.00" y="55.29" text-anchor="middle" fill="#102739" font-size="12" font-weight="500">D</text>
+<text x="160.00" y="69.29" text-anchor="middle" fill="#102739" font-size="11" font-weight="400">2.567</text>
+<rect x="130.66" y="136.34" width="58.68" height="40.75" fill="#DFEFF9"/>
+<text x="160.00" y="154.72" text-anchor="middle" fill="#102739" font-size="12" font-weight="500">D</text>
+<text x="160.00" y="168.72" text-anchor="middle" fill="#102739" font-size="11" font-weight="400">2.567</text>
+<line x1="199.34" y1="36.91" x2="199.34" y2="77.66" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="196.34" y1="36.91" x2="202.34" y2="36.91" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="196.34" y1="77.66" x2="202.34" y2="77.66" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<text x="207.34" y="72.28" text-anchor="start" fill="#456073" font-size="12" font-weight="400">侧臂孔阵长 2.5</text>
+<line x1="304.29" y1="77.66" x2="304.29" y2="136.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="301.29" y1="77.66" x2="307.29" y2="77.66" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="301.29" y1="136.34" x2="307.29" y2="136.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<text x="310.29" y="112.00" text-anchor="start" fill="#456073" font-size="12" font-weight="400">3.6</text>
+<line x1="130.66" y1="32.91" x2="189.34" y2="32.91" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="130.66" y1="28.91" x2="130.66" y2="36.91" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="189.34" y1="28.91" x2="189.34" y2="36.91" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<text x="160.00" y="28.91" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">3.6</text>
+<text x="180" y="197" text-anchor="middle" font-size="12" fill="#344F63">水平入射 TE 光 · 蓝色越深，局部折射率越高</text>
+<g transform="translate(0 21)">
+<line x1="11.00" y1="189.00" x2="349.00" y2="189.00" stroke="#D4E1EA" stroke-width="1" stroke-dasharray="none"/>
+<text x="10.00" y="211.00" text-anchor="start" fill="#12263A" font-size="15" font-weight="600">放大一个周期</text>
+<text x="350.00" y="211.00" text-anchor="end" fill="#456073" font-size="12" font-weight="400">深色为硅，浅色为二氧化硅</text>
+<text x="57.00" y="232.00" text-anchor="middle" fill="#195EA8" font-size="13" font-weight="600">B / E</text>
+<rect x="30.00" y="241.00" width="54.00" height="54.00" fill="#184970"/>
+<rect x="48.90" y="247.48" width="16.20" height="41.04" fill="#F5FAFE"/>
+<text x="57.00" y="316.00" text-anchor="middle" fill="#12263A" font-size="14" font-weight="400">75 × 190</text>
+<text x="180.00" y="232.00" text-anchor="middle" fill="#195EA8" font-size="13" font-weight="600">C</text>
+<rect x="153.00" y="241.00" width="54.00" height="54.00" fill="#184970"/>
+<rect x="171.90" y="259.90" width="16.20" height="16.20" fill="#F5FAFE"/>
+<text x="180.00" y="316.00" text-anchor="middle" fill="#12263A" font-size="14" font-weight="400">75 × 75</text>
+<text x="303.00" y="232.00" text-anchor="middle" fill="#195EA8" font-size="13" font-weight="600">D</text>
+<rect x="276.00" y="241.00" width="54.00" height="54.00" fill="#184970"/>
+<rect x="282.48" y="259.90" width="41.04" height="16.20" fill="#F5FAFE"/>
+<text x="303.00" y="316.00" text-anchor="middle" fill="#12263A" font-size="14" font-weight="400">190 × 75</text>
+<text x="180.00" y="339.00" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">孔边长按水平 × 竖直标注（nm）</text>
+<line x1="26.00" y1="241.00" x2="26.00" y2="295.00" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="23.00" y1="241.00" x2="29.00" y2="241.00" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<line x1="23.00" y1="295.00" x2="29.00" y2="295.00" stroke="#65849A" stroke-width="1" stroke-dasharray="none"/>
+<text x="18.00" y="268.00" text-anchor="middle" fill="#456073" font-size="10" font-weight="400">250</text>
+<text x="18.00" y="280.00" text-anchor="middle" fill="#456073" font-size="10" font-weight="400">nm</text>
+</g>
+</svg>

@@ -4,6 +4,32 @@
   "audience": "具有光学基础、需要理解和选择集成光子器件的工程师与科研人员",
   "articles": [
     {
+      "slug": "01-bends",
+      "authors": [
+        "Frank-DingYC"
+      ],
+      "summary": "从曲率的定义读懂两条弯道，分清圆弧半径、Euler 弯的占位和渐变参数，再用出口基模功率比较损耗。",
+      "sources": [
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/EulerWaveguideBend"
+      ],
+      "case": {
+        "title": "Euler 波导弯曲",
+        "url": "https://www.lingcompute.com/photon/learning-center/examples/notebooks/EulerWaveguideBend",
+        "qr": "qr/01-bends.png"
+      }
+    },
+    {
+      "slug": "02-crossings",
+      "authors": [
+        "Frank-DingYC"
+      ],
+      "summary": "十字路口的侧壁开了口，怎样让光进入对面的波导？从导模匹配和侧漏读懂余弦锥形与多模孔阵，再用端口谱检验。",
+      "sources": [
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/WaveguideCrossing",
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/SWGWaveguideCrossing"
+      ]
+    },
+    {
       "slug": "03-crosstalk",
       "authors": [
         "Frank-DingYC"

@@ -1,5 +1,45 @@
 # 片上布线 · 来源与取数说明
 
+## 圆弧弯与 Euler 弯
+
+原始案例为 [Euler waveguide bend](https://www.lingcompute.com/photon/learning-center/examples/notebooks/EulerWaveguideBend)。制作时核对了 `EulerWaveguideBend.ipynb`，SHA256 为 `50e1694fbe2ce1638c55240833bf2794ebb35b20e6b22fbc1ae9b32d92ff255e`。以下单元号从 0 开始，计入 Markdown 单元。
+
+- 单元 3–10 给定有效半径 4 μm 和 Euler 曲线参数 A = 2.4 μm。按原例的 50 点渐变段与接点方程，单侧渐变段长约 1.9541 μm，最小半径约 2.9476 μm。
+- 单元 13、15、17、21 定义截面、材料、几何、场与模式监视器。两种弯均为 90°，使用 400 × 210 nm 的硅芯和二氧化硅包层。场切片位于硅层中面 z = 105 nm。
+- 单元 25、29、33 定义配对比较和损耗读数。本地证据文件为 `euler-circular.hdf5` 与 `euler-euler.hdf5`。以输出监视器前向基模振幅的模平方作为透过率，在 1500–1600 nm 的 100 个等间隔波长点分别计算正值损耗。对损耗谱按波长线性插值，1550 nm 处约为 0.01995 和 0.00814 dB。100 个独立转角的差值约 1.18 dB，按未取整的单弯损耗外推。原始 HDF5 留存供审核，本篇未新增求解或网格、时长收敛扫描。
+
+## 随文素材
+
+| 本篇素材 | 制作与依据 |
+| --- | --- |
+| `figures/04-curvature.svg`、`08-bend-geometry.svg` | 据原例中心线和渐变段参数自绘。曲率图按各自弯段总弧长归一化，共用纵轴。几何图按同一空间比例叠画两条中心线。 |
+| `figures/09-bend-fields.png` | 用 Tidy3D 按两份 HDF5 监视器的实际坐标绘制 1550 nm 电场幅值，共用 jet 线性色标 0–75（任意单位）。 |
+| `figures/10-bend-loss.svg` | 按两份结果的全部 100 个端口采样绘制基模损耗谱，保留矢量曲线和可编辑文字。 |
+| `video/euler-circular-GUI-3D-crop.gif`、`euler-euler-GUI-3D-crop.gif` | Tidy3D GUI 导出 1550 nm、z = 105 nm 的 Re(Hz) 单频场相位动画，裁边后保留原帧序、色标与播放时长。 |
+| `figures/eq-curvature-definition.svg`、`eq-bend-parameters.svg`、`eq-bend-curvature.svg`、`eq-bend-loss.svg` | LaTeX 源式在 Markdown 对应图片的 title 属性中。[公式导出脚本](../../../production/photon/waveguide-routing/render_equations.py)使用 Matplotlib Mathtext 生成可编辑的 SVG，公众号稿随构建生成 PNG。 |
+| `qr/01-bends.png` | 取自本案例制作稿的学习中心二维码，目标与本篇 series.json 的 case.url 一致。 |
+
+原创解读、示意与自制图表按本库 CC BY-NC 4.0 使用。案例几何、第三方数据与软件界面沿用各自权利条件。机制图与数据图使用 MiSans，公式使用衬线数学字形。字体和品牌载体的条件见[授权说明](../../../docs/rights.md)。
+
+## 十字交叉
+
+本篇合读两份 Notebook。下列单元号从 0 开始，含 Markdown 单元。
+
+- [余弦锥形交叉](https://www.lingcompute.com/photon/learning-center/examples/notebooks/WaveguideCrossing) 对应 `WaveguideCrossing.ipynb`，SHA256 为 `ea53a6c515831f8a481294c7f2d91e6acfe69c698b13849c0748cfdf5f741cf0`。单元 3、6 以两端半宽约束余弦轮廓。单元 8 放置上臂和右臂通量监视器，单元 15–18 展示中心焦斑与端口谱。本地结果为 `crossing-cosine.hdf5`。1310 nm 直行净通量占入射功率 96.04%，正值插损为 0.176 dB，上臂与右臂的净通量之比为 −27.89 dB。
+- [多模孔阵交叉](https://www.lingcompute.com/photon/learning-center/examples/notebooks/SWGWaveguideCrossing) 对应 `SWGWaveguideCrossing.ipynb`，SHA256 为 `ba46d79440e2bf83b8d3a7c56e376a3b31680980d3f4c2f0cf4e2cb357f459f7`。单元 10 估算水平入射 TE 光的局部等效折射率，单元 20–25 构造孔阵，单元 31–37 分别激励 TE0、TE1、TE2。正文表格取自单元 49–50，每种激励只读同阶输出，按 101 个等间隔频率点先平均归一化线性功率再转 dB。
+- 本地孔阵数据 `swg-TE0.hdf5` 只包含 TE0 入射。1950 nm 的数值按波长在 dB 谱上插值。单侧串扰的分母为直行口功率。三模合计时，在两个端口分别求三个前向模式的线性功率和，再取比值。两份 HDF5 留存供审核，本文沿用原例的材料、网格和时长。
+
+| 十字交叉随文素材 | 制作与依据 |
+| --- | --- |
+| `figures/crossing-principle.svg`、`11-cosine-geometry.svg` | 自绘普通交叉端口示意与余弦臂尺寸图。余弦轮廓取单元 6 的 30 个采样点，连续轮廓最大全宽约 1.50 μm，位于 x ≈ −2.45 μm。 |
+| `figures/14-swg-geometry.svg` | 按单元 20、22、25 标注分区与孔形。上图对水平入射 TE 光按局部折射率从低到高加深蓝色。B、C、D 取单元 10 的估算，E 同 B。A、F 按实际八列占空比逐列代入同一公式，直臂取硅材料折射率 3.45。下图按相同空间比例绘制硅与二氧化硅孔。 |
+| `figures/12-cosine-field.png`、`15-swg-field.png` | 从上述两份 HDF5 的中面监视器绘制电场幅值，两图分别取 1310 nm、约 1918 nm。使用 jet 线性色标，范围分别为 0–60、0–25（任意单位）。余弦原例展示幅值平方，本文重绘为幅值。 |
+| `figures/13-cosine-spectra.svg`、`16-swg-spectra.svg` | 按 `spectra.npz` 中的全部端口采样绘图。余弦图用左右轴读出不同分母的插损和串扰。孔阵两幅谱图共用波长轴，右栏标出 1950 nm 的插值。 |
+| `video/crossing-cosine-GUI-3D-crop.gif`、`swg-TE0-GUI-3D-crop.gif` | 从本地 Tidy3D 结果界面导出中面 Re(Ey) 相位动画，裁边保留原帧序与色标。 |
+| `figures/eq-crossing-ports.svg`、`eq-cosine-profile.svg`、`eq-hole-width.svg` | LaTeX 原式保存在 Markdown 对应图片的 title 属性中，沿用本系列公式导出脚本。 |
+
+本篇原创解读、示意与自制图表按本库 CC BY-NC 4.0 使用。案例数据、几何及软件界面沿用各自权利条件。图中文字使用 MiSans，公式使用衬线数学字形，授权见[说明](../../../docs/rights.md)。
+
 ## 平行波导串扰
 
 本篇解读 [ZeroCrossTalkTE Notebook](https://www.lingcompute.com/photon/learning-center/examples/notebooks/ZeroCrossTalkTE)。制作时核对的原始 Notebook SHA256 为 `cadc2cee692b6b0795b87924b5cfdcba6a70fbe42984f62a831fbaad379b3971`。单元号从 0 开始，计入 Markdown 单元。倏逝场耦合的背景引用分光系列[《两条波导靠得够近，光就自己换手》](https://mp.weixin.qq.com/s/ZJJI_X8RcEMO1EbkPC_olQ)。不同场分量的耦合贡献在特定波长接近抵消，是 [Mia 等发表于 Optica 的原论文](https://doi.org/10.1364/OPTICA.394987) 对各向异性包层的解释。
@@ -8,7 +48,7 @@
 - 单元 15–19 放置 TE 基模光源、`I1` 和 `I2` 监视器并检查网格。单元 25、29、33 比较完整器件的出口。分别取 `I2` 负向和 `I1` 正向基模振幅的模平方，计算邻路与主路功率比的 10 倍常用对数。
 - 两份本地结果 `xtalk-ref.hdf5` 和 `xtalk-eskid.hdf5` 均保留引出弯道。按 1500–1600 nm 的 101 个等间隔波长采样直接取数，1550 nm 的串扰分别为 −11.06、−63.84 dB。细栅模型的最低采样值为 1547 nm 的 −85.56 dB，带内最差值为 1600 nm 的 −35.83 dB。本文未新增云端求解，也未做网格、时长与加工偏差扫描。
 
-## 随文素材
+### 随文素材
 
 | 素材 | 制作与依据 |
 | --- | --- |
