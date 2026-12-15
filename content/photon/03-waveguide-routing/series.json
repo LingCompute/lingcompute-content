@@ -1,0 +1,22 @@
+{
+  "product": "photon",
+  "title": "图解无源光子器件 · 片上布线",
+  "audience": "具有光学基础、需要理解和选择集成光子器件的工程师与科研人员",
+  "articles": [
+    {
+      "slug": "01-bends",
+      "authors": [
+        "Frank-DingYC"
+      ],
+      "summary": "从曲率的定义读懂两条弯道，分清圆弧半径、Euler 弯的占位和渐变参数，再用出口基模功率比较损耗。",
+      "sources": [
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/EulerWaveguideBend"
+      ],
+      "case": {
+        "title": "Euler 波导弯曲",
+        "url": "https://www.lingcompute.com/photon/learning-center/examples/notebooks/EulerWaveguideBend",
+        "qr": "qr/01-bends.png"
+      }
+    }
+  ]
+}
