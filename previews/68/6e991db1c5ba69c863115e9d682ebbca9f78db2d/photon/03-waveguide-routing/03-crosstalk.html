@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>两根波导没有接触，光为什么也会串过去？</title><link rel="stylesheet" href="../../../../../assets/18c77b82e131d1122ae49e96cd85d7aa80be653e3a1c822ce796329ed8ba7f71.css"><meta name="robots" content="noindex,nofollow"></head><body><article><aside class="meta"><p><strong>待审预览 · PR #68</strong> · <a href="https://github.com/LingCompute/lingcompute-content/pull/68">GitHub 记录</a></p><p>此版本尚待人审，不能作为发布批准。</p><details><summary>版本信息 · 源稿 6e991db</summary><p>源稿版本：<code>6e991db1c5ba69c863115e9d682ebbca9f78db2d</code></p><p>排版工具版本：<code>45bbec338eeb63d5708e51368754fc1ab0f9b3ae</code>。工具改动合并后生效。</p></details></aside><header class="meta"><p>构建预览 · 正式收录以主分支及PR审核记录为准</p><p>灵算光子 · 图解无源光子器件 · 片上布线</p><p>适合：具有光学基础、需要理解和选择集成光子器件的工程师与科研人员</p><p>本文解决：固定 550 nm 的芯间净距和 100 μm 的并行长度，对照裸波导与细栅包层的端口读数，看串扰在谷底和带边相差多少。</p><p>预计阅读 5–9 分钟，实操另计 · 4.8 参考屏</p><p>阅读时长为编辑模型估计；参考视口390×844 CSS像素，不同设备会有差异。</p></header><main id="article-body"><h1>两根波导没有接触，光为什么也会串过去？</h1>
+<p>两根硅波导靠近时，伸出硅芯的倏逝场会重叠，光就可能从一根波导耦合到另一根。定向耦合器利用这种功率交换来分光。在两条独立的并行线上，邻路收到的光就是串扰。功率怎样随并行长度变化，见分光系列的<a href="https://mp.weixin.qq.com/s/ZJJI_X8RcEMO1EbkPC_olQ">《两条波导靠得够近，光就自己换手》</a>。</p>
+<p>这份 Notebook 固定 550 nm 的芯间净距和 100 μm 的并行长度，只在波导周围加上细硅栅，比较邻路收到多少光。细栅形成各向异性包层，使倏逝场沿横向衰减得更快。在特定波长，不同电场分量对耦合的贡献还会接近抵消，于是串扰谱上出现窄谷。原论文解释了这种抵消机制，Notebook 用两套器件的输出功率检验抑制效果。<a href="https://doi.org/10.1364/OPTICA.394987">原论文</a> · <a href="https://www.lingcompute.com/photon/learning-center/examples/notebooks/ZeroCrossTalkTE">原始 Notebook</a></p>
+<h2>两张版图只换细栅</h2>
+<p><strong>裸波导模型。</strong> 代码先画上方波导，再镜像得到下方的一根。两根硅芯都宽 450 nm、厚 220 nm，中央平行段长 100 μm，两端由半径 10 μm 的弯道引出。直段中心线位于 y = ±0.50 μm，所以<strong>中心距为 1.00 μm，两根硅芯内侧的净距为 550 nm</strong>。硅芯下方是二氧化硅衬底，上方和芯间空隙为空气。</p>
+<p><strong>细栅包层模型。</strong> 保留这两条光路，在两芯之间、两芯外侧各排一组硅条，每组五条，与硅芯同高。栅条沿传播方向延伸，100 nm 的周期要沿横向量。硅占一个周期的一半，因此条宽和相邻条之间的空隙各为 50 nm。中央一组直条长 120 μm，两头伸出并行段。外侧两组则沿各自的弧段引出。</p>
+<figure><svg width="360" height="379" viewBox="0 0 360 379" font-family="MiSans, sans-serif" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 1：上图沿主路标出输入和两个输出。下图在并行段横切一刀，两个模型按同一比例绘制，硅、二氧化硅和空气按材料折射率从深到浅着色。">
+<title>共同光路与两个模型的横截面。主波导外形、中心距相同，带栅模型的中间和外侧各有五根细硅条。</title>
+<rect width="360" height="379" fill="white"></rect>
+<text x="10.00" y="19.00" font-size="15" font-weight="600" text-anchor="start" fill="#142E43">两种模型共用的光路</text>
+<text x="350.00" y="19.00" font-size="12" font-weight="400" text-anchor="end" fill="#405D73">俯视 · 引线示意</text>
+<path d="M57 31V45Q57 58 75 58H277Q295 58 295 43V30" fill="none" stroke="#1A5178" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M57 112V97Q57 81 75 81H277Q295 81 295 98V112" fill="none" stroke="#1A5178" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M52 38l5 8 5 -8 M290 37l5 -8 5 8 M290 104l5 8 5 -8" fill="none" stroke="#175E9E" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<text x="50.00" y="32.00" font-size="12" font-weight="400" text-anchor="end" fill="#175E9E">TE0</text>
+<text x="305.00" y="38.00" font-size="12" font-weight="400" text-anchor="start" fill="#175E9E">I1 +y</text>
+<text x="305.00" y="112.00" font-size="12" font-weight="400" text-anchor="start" fill="#175E9E">I2 −y</text>
+<path d="M75.00 40.00L277.00 40.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M75.00 37.00L75.00 43.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M277.00 37.00L277.00 43.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<text x="176.00" y="35.00" font-size="11.5" font-weight="400" text-anchor="middle" fill="#405D73">并行段 100 μm</text>
+<text x="175.00" y="109.00" font-size="12" font-weight="400" text-anchor="middle" fill="#405D73">两端弯曲半径 10 μm</text>
+<path d="M10.00 123.00L350.00 123.00" fill="none" stroke="#D1DFE9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<text x="10.00" y="145.00" font-size="15" font-weight="600" text-anchor="start" fill="#142E43">并行段横截面</text>
+<text x="350.00" y="145.00" font-size="12" font-weight="400" text-anchor="end" fill="#405D73">硅层厚 220 nm</text>
+<rect x="25.00" y="178.00" width="310.00" height="30.00" fill="#F8FBFD"></rect>
+<rect x="25.00" y="208.00" width="310.00" height="10.00" fill="#C7DFEC"></rect>
+<rect x="93.73" y="181.82" width="53.55" height="26.18" fill="#1A5178"></rect>
+<rect x="212.72" y="181.82" width="53.55" height="26.18" fill="#1A5178"></rect>
+<text x="11.00" y="175.00" font-size="12" font-weight="500" text-anchor="start" fill="#405D73">裸波导</text>
+<rect x="25.00" y="252.00" width="310.00" height="30.00" fill="#F8FBFD"></rect>
+<rect x="25.00" y="282.00" width="310.00" height="10.00" fill="#C7DFEC"></rect>
+<rect x="93.73" y="255.82" width="53.55" height="26.18" fill="#1A5178"></rect>
+<rect x="212.72" y="255.82" width="53.55" height="26.18" fill="#1A5178"></rect>
+<rect x="34.23" y="255.82" width="5.95" height="26.18" fill="#1A5178"></rect>
+<rect x="46.12" y="255.82" width="5.95" height="26.18" fill="#1A5178"></rect>
+<rect x="58.03" y="255.82" width="5.95" height="26.18" fill="#1A5178"></rect>
+<rect x="69.92" y="255.82" width="5.95" height="26.18" fill="#1A5178"></rect>
+<rect x="81.82" y="255.82" width="5.95" height="26.18" fill="#1A5178"></rect>
+<rect x="153.22" y="255.82" width="5.95" height="26.18" fill="#1A5178"></rect>
+<rect x="165.12" y="255.82" width="5.95" height="26.18" fill="#1A5178"></rect>
+<rect x="177.03" y="255.82" width="5.95" height="26.18" fill="#1A5178"></rect>
+<rect x="188.93" y="255.82" width="5.95" height="26.18" fill="#1A5178"></rect>
+<rect x="200.82" y="255.82" width="5.95" height="26.18" fill="#1A5178"></rect>
+<rect x="272.23" y="255.82" width="5.95" height="26.18" fill="#1A5178"></rect>
+<rect x="284.12" y="255.82" width="5.95" height="26.18" fill="#1A5178"></rect>
+<rect x="296.02" y="255.82" width="5.95" height="26.18" fill="#1A5178"></rect>
+<rect x="307.93" y="255.82" width="5.95" height="26.18" fill="#1A5178"></rect>
+<rect x="319.83" y="255.82" width="5.95" height="26.18" fill="#1A5178"></rect>
+<text x="11.00" y="249.00" font-size="12" font-weight="500" text-anchor="start" fill="#405D73">细栅包层</text>
+<path d="M93.73 175.00L147.28 175.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M93.73 172.00L93.73 178.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M147.28 172.00L147.28 178.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<text x="120.50" y="170.00" font-size="11.5" font-weight="400" text-anchor="middle" fill="#405D73">450 nm</text>
+<path d="M147.28 175.00L212.72 175.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M147.28 172.00L147.28 178.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M212.72 172.00L212.72 178.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<text x="180.00" y="170.00" font-size="11.5" font-weight="400" text-anchor="middle" fill="#405D73">550 nm</text>
+<path d="M120.50 227.00L239.50 227.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M120.50 224.00L120.50 230.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M239.50 224.00L239.50 230.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<text x="180.00" y="241.00" font-size="11.5" font-weight="400" text-anchor="middle" fill="#405D73">中心距 1.00 μm</text>
+<text x="12.00" y="318.00" font-size="12" font-weight="500" text-anchor="start" fill="#142E43">细栅局部放大</text>
+<text x="12.00" y="336.00" font-size="12" font-weight="400" text-anchor="start" fill="#405D73">每组 5 条</text>
+<rect x="134.00" y="313.00" width="191.00" height="13.00" fill="#F8FBFD"></rect>
+<rect x="140.00" y="313.00" width="22.00" height="13.00" fill="#1A5178"></rect>
+<rect x="184.00" y="313.00" width="22.00" height="13.00" fill="#1A5178"></rect>
+<rect x="228.00" y="313.00" width="22.00" height="13.00" fill="#1A5178"></rect>
+<rect x="272.00" y="313.00" width="22.00" height="13.00" fill="#1A5178"></rect>
+<path d="M151.00 309.00L195.00 309.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M151.00 306.00L151.00 312.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M195.00 306.00L195.00 312.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<text x="173.00" y="304.00" font-size="11.5" font-weight="400" text-anchor="middle" fill="#405D73">周期 100 nm</text>
+<path d="M228.00 331.00L250.00 331.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M228.00 328.00L228.00 334.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M250.00 328.00L250.00 334.00" fill="none" stroke="#405D73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<text x="239.00" y="345.00" font-size="11.5" font-weight="400" text-anchor="middle" fill="#405D73">条宽 50 nm</text>
+<rect x="14.00" y="359.00" width="12.00" height="10.00" fill="#1A5178"></rect>
+<text x="31.00" y="369.00" font-size="11.5" font-weight="400" text-anchor="start" fill="#405D73">硅 3.43</text>
+<rect x="109.00" y="359.00" width="12.00" height="10.00" fill="#C7DFEC"></rect>
+<text x="126.00" y="369.00" font-size="11.5" font-weight="400" text-anchor="start" fill="#405D73">二氧化硅 1.444</text>
+<rect x="254.00" y="359.00" width="12.00" height="10.00" fill="#F8FBFD"></rect>
+<path d="M254 359h12v10h-12Z" fill="none" stroke="#D1DFE9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<text x="271.00" y="369.00" font-size="11.5" font-weight="400" text-anchor="start" fill="#405D73">空气 1.00</text>
+</svg><figcaption><span class="fig-tag">图 1</span>上图沿主路标出输入和两个输出。下图在并行段横切一刀，两个模型按同一比例绘制，硅、二氧化硅和空气按材料折射率从深到浅着色。</figcaption></figure>
+<p>在代码里，带细栅的是 <code>cell_eskid</code>，只保留主波导的是 <code>cell_ref</code>。<code>PolySlab.from_gds</code> 将版图沿厚度方向拉伸，硅条逐根进入三维模型。参考仿真复用同一组光源、监视器和网格设置，只替换结构。原例还用 <code>plot_grid</code> 放大中央细缝，检查网格能否分辨 50 nm 的条与缝。</p>
+<h2>从哪里看出光串了过去</h2>
+<p>两次仿真都从左上引线送入 TE 基模。图 2 放大了靠近输出端的 7 μm。先沿下方两条硅芯边界从左往右看。裸波导的邻芯内有一条浅蓝色场带，到 x = 50 μm 以后，它随下芯一起向下弯。细栅模型在同一位置仍是深蓝色，亮带集中在上方主路。这里看的是电场幅值，邻路实际带走的功率由弯道后的端口给出。</p>
+<figure><img alt="图 2：1550 nm、硅层中面的电场幅值。白线勾出硅芯和细栅的边界。两图等比例放大同一区域，x = 50 μm 是平行段终点，右侧共用线性色标（任意单位）。" src="../../../../../assets/65a4886deefc1656d8808815298a92ae5de94cd78b14476a0a73f9985cebce78.png"><figcaption><span class="fig-tag">图 2</span>1550 nm、硅层中面的电场幅值。白线勾出硅芯和细栅的边界。两图等比例放大同一区域，x = 50 μm 是平行段终点，右侧共用线性色标（任意单位）。</figcaption></figure>
+<figure><img alt="动画：裸波导在 1550 nm 的横向电场分量随相位变化。沿主路看向右端，下方邻路也出现了场。" src="../../../../../assets/158111d00ae681856dc4013e523f301a5c0b05c45ab3e020169bbdcee5d6b823.gif"><figcaption><span class="fig-tag">动画</span>裸波导在 1550 nm 的横向电场分量随相位变化。沿主路看向右端，下方邻路也出现了场。</figcaption></figure>
+<figure><img alt="动画：细栅模型在同一波长、同一中面上的场。可与裸波导逐处对照。" src="../../../../../assets/1c87409447300251deda9e39373c01ac13b15c2b5ea045b7f0117f6cfd3ff6b7.gif"><figcaption><span class="fig-tag">动画</span>细栅模型在同一波长、同一中面上的场。可与裸波导逐处对照。</figcaption></figure>
+<h3>两个端口为什么取相反方向</h3>
+<p>顺着图 1 的右端弯道走，上方主路出口朝 +y，下方邻路出口朝 −y。<code>postprocess</code> 因此在 <code>I1</code> 取正向基模，在 <code>I2</code> 取负向基模。对选出的复振幅取模平方，得到主路输出功率 P₁ 和邻路输出功率 P₂。这里的<strong>单侧串扰</strong>以主路输出为分母，数值越负，邻路分走的比例越小。</p>
+<p class="eq"><svg width="312" height="39" viewBox="0 0 312 39" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="串扰的分子为邻路基模功率，分母为主路基模功率。" font-family="MiSans, sans-serif">
+  <title>串扰的分子为邻路基模功率，分母为主路基模功率。</title>
+  <desc>\mathrm{XT}=10\log_{10}\!\left(\frac{P_2}{P_1}\right)</desc>
+  <g transform="translate(81.5 4)" fill="#12263A">
+    <g transform="translate(0 20)">
+      <text>
+        <tspan x="0" y="-0.513594" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">X</tspan>
+        <tspan x="15.161987" y="-0.513594" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">T</tspan>
+        <tspan x="31.025378" y="-0.513594" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">=</tspan>
+        <tspan x="48.44277" y="-0.513594" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">1</tspan>
+        <tspan x="58.942755" y="-0.513594" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">0</tspan>
+        <tspan x="69.44274" y="-0.513594" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">l</tspan>
+        <tspan x="75.280737" y="-0.513594" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">o</tspan>
+        <tspan x="85.780722" y="-0.513594" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">g</tspan>
+        <tspan x="96.605004" y="2.266094" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">1</tspan>
+        <tspan x="103.954993" y="2.266094" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">0</tspan>
+        <tspan x="112.231545" y="5.191562" font-size="16.073976px" font-family="'STIXSizeTwoSym'">(</tspan>
+        <tspan x="139.129446" y="5.191562" font-size="16.073976px" font-family="'STIXSizeTwoSym'">)</tspan>
+        <tspan x="121.729164" y="-10.396875" font-style="italic" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">P</tspan>
+        <tspan x="121.729164" y="7.714531" font-style="italic" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">P</tspan>
+        <tspan x="130.71086" y="-8.451094" font-size="10.29px" font-family="'STIXGeneral', 'Times New Roman', serif">2</tspan>
+        <tspan x="130.71086" y="9.660312" font-size="10.29px" font-family="'STIXGeneral', 'Times New Roman', serif">1</tspan>
+      </text>
+      <rect x="121.729164" y="-4.201094" width="14.775282" height="1.3125"></rect>
+    </g>
+  </g>
+</svg></p>
+
+<p>在 1550 nm，裸波导的邻路功率约为主路的 <strong>7.84%</strong>，即 <strong>−11.06 dB</strong>。加栅后，这个比例降至约 <strong>4.13 × 10⁻⁷</strong>，即 <strong>−63.84 dB</strong>。两次读数都包含引出弯道，用的是各自模型的主路功率。</p>
+<figure><svg width="360" height="226" viewBox="0 0 360 226" font-family="MiSans, sans-serif" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 3：两条线共用一个串扰轴。沿 1550 nm 的竖虚线可比较两种结构。细栅曲线另外标出 1547 nm 的最低采样点和 1600 nm 的带内最差点。">
+<title>1500–1600 nm 单侧串扰谱。两条曲线使用相同纵轴，标出 1550 nm 两个读数以及细栅模型的最低和最差采样点。</title>
+<rect width="360" height="226" fill="white"></rect>
+<text x="11.00" y="21.00" font-size="15" font-weight="600" text-anchor="start" fill="#142E43">单侧串扰（dB）</text>
+<path d="M153.00 16.00L170.00 16.00" fill="none" stroke="#175E9E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>
+<text x="175.00" y="20.00" font-size="12" font-weight="400" text-anchor="start" fill="#175E9E">裸波导</text>
+<path d="M246.00 16.00L263.00 16.00" fill="none" stroke="#A64920" stroke-width="2" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"></path>
+<text x="268.00" y="20.00" font-size="12" font-weight="400" text-anchor="start" fill="#A64920">细栅包层</text>
+<path d="M40.00 52.00L333.00 52.00" fill="none" stroke="#D1DFE9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<text x="33.00" y="56.00" font-size="12" font-weight="400" text-anchor="end" fill="#405D73">0</text>
+<path d="M40.00 80.80L333.00 80.80" fill="none" stroke="#D1DFE9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<text x="33.00" y="84.80" font-size="12" font-weight="400" text-anchor="end" fill="#405D73">−20</text>
+<path d="M40.00 109.60L333.00 109.60" fill="none" stroke="#D1DFE9" stroke-width="1" stroke-dasharray="3 3" stroke-linejoin="round" stroke-linecap="round"></path>
+<text x="33.00" y="113.60" font-size="12" font-weight="400" text-anchor="end" fill="#405D73">−40</text>
+<path d="M40.00 138.40L333.00 138.40" fill="none" stroke="#D1DFE9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<text x="33.00" y="142.40" font-size="12" font-weight="400" text-anchor="end" fill="#405D73">−60</text>
+<path d="M40.00 167.20L333.00 167.20" fill="none" stroke="#D1DFE9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"></path>
+<text x="33.00" y="171.20" font-size="12" font-weight="400" text-anchor="end" fill="#405D73">−80</text>
+<path d="M186.50 52.00L186.50 182.00" fill="none" stroke="#A1B4C1" stroke-width="1" stroke-dasharray="2 3" stroke-linejoin="round" stroke-linecap="round"></path>
+<path d="M40.00 73.87 L42.93 73.75 L45.86 73.63 L48.79 73.51 L51.72 73.39 L54.65 73.27 L57.58 73.15 L60.51 73.03 L63.44 72.92 L66.37 72.80 L69.30 72.68 L72.23 72.56 L75.16 72.44 L78.09 72.32 L81.02 72.20 L83.95 72.08 L86.88 71.96 L89.81 71.85 L92.74 71.73 L95.67 71.61 L98.60 71.49 L101.53 71.37 L104.46 71.25 L107.39 71.13 L110.32 71.02 L113.25 70.90 L116.18 70.78 L119.11 70.66 L122.04 70.54 L124.97 70.42 L127.90 70.30 L130.83 70.18 L133.76 70.06 L136.69 69.95 L139.62 69.83 L142.55 69.71 L145.48 69.59 L148.41 69.47 L151.34 69.35 L154.27 69.23 L157.20 69.11 L160.13 68.99 L163.06 68.87 L165.99 68.75 L168.92 68.64 L171.85 68.52 L174.78 68.40 L177.71 68.28 L180.64 68.16 L183.57 68.04 L186.50 67.92 L189.43 67.80 L192.36 67.68 L195.29 67.56 L198.22 67.44 L201.15 67.32 L204.08 67.20 L207.01 67.08 L209.94 66.96 L212.87 66.84 L215.80 66.72 L218.73 66.60 L221.66 66.48 L224.59 66.36 L227.52 66.24 L230.45 66.12 L233.38 66.00 L236.31 65.88 L239.24 65.75 L242.17 65.63 L245.10 65.51 L248.03 65.39 L250.96 65.28 L253.89 65.16 L256.82 65.04 L259.75 64.91 L262.68 64.79 L265.61 64.67 L268.54 64.55 L271.47 64.42 L274.40 64.30 L277.33 64.18 L280.26 64.05 L283.19 63.93 L286.12 63.81 L289.05 63.69 L291.98 63.57 L294.91 63.44 L297.84 63.32 L300.77 63.20 L303.70 63.07 L306.63 62.95 L309.56 62.83 L312.49 62.70 L315.42 62.58 L318.35 62.45 L321.28 62.33 L324.21 62.20 L327.14 62.08 L330.07 61.95 L333.00 61.83" fill="none" stroke="#175E9E" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"></path>
+<circle cx="186.50" cy="67.92" r="3" fill="white" stroke="#175E9E" stroke-width="1.6"></circle>
+<path d="M40.00 116.80 L42.93 116.95 L45.86 117.10 L48.79 117.25 L51.72 117.40 L54.65 117.56 L57.58 117.71 L60.51 117.87 L63.44 118.03 L66.37 118.20 L69.30 118.38 L72.23 118.57 L75.16 118.78 L78.09 119.00 L81.02 119.25 L83.95 119.51 L86.88 119.81 L89.81 120.12 L92.74 120.47 L95.67 120.83 L98.60 121.22 L101.53 121.63 L104.46 122.06 L107.39 122.50 L110.32 122.96 L113.25 123.43 L116.18 123.91 L119.11 124.41 L122.04 124.92 L124.97 125.46 L127.90 126.03 L130.83 126.64 L133.76 127.29 L136.69 128.01 L139.62 128.80 L142.55 129.68 L145.48 130.66 L148.41 131.76 L151.34 133.01 L154.27 134.42 L157.20 136.06 L160.13 137.99 L163.06 140.29 L165.99 143.17 L168.92 146.99 L171.85 152.61 L174.78 163.35 L177.71 175.20 L180.64 155.99 L183.57 148.61 L186.50 143.93 L189.43 140.46 L192.36 137.70 L195.29 135.41 L198.22 133.44 L201.15 131.72 L204.08 130.19 L207.01 128.81 L209.94 127.54 L212.87 126.37 L215.80 125.29 L218.73 124.27 L221.66 123.30 L224.59 122.39 L227.52 121.52 L230.45 120.69 L233.38 119.90 L236.31 119.16 L239.24 118.45 L242.17 117.77 L245.10 117.13 L248.03 116.52 L250.96 115.93 L253.89 115.36 L256.82 114.81 L259.75 114.27 L262.68 113.73 L265.61 113.21 L268.54 112.68 L271.47 112.16 L274.40 111.65 L277.33 111.14 L280.26 110.65 L283.19 110.17 L286.12 109.71 L289.05 109.26 L291.98 108.83 L294.91 108.42 L297.84 108.02 L300.77 107.64 L303.70 107.26 L306.63 106.89 L309.56 106.52 L312.49 106.15 L315.42 105.79 L318.35 105.42 L321.28 105.05 L324.21 104.68 L327.14 104.32 L330.07 103.95 L333.00 103.59" fill="none" stroke="#A64920" stroke-width="2.1" stroke-dasharray="5 3" stroke-linejoin="round" stroke-linecap="round"></path>
+<circle cx="186.50" cy="143.93" r="3" fill="white" stroke="#A64920" stroke-width="1.6"></circle>
+<circle cx="177.71" cy="175.20" r="3" fill="white" stroke="#A64920" stroke-width="1.6"></circle>
+<circle cx="333.00" cy="103.59" r="3" fill="white" stroke="#A64920" stroke-width="1.6"></circle>
+<text x="191.00" y="60.00" font-size="12" font-weight="400" text-anchor="start" fill="#175E9E">−11.06</text>
+<text x="193.00" y="151.00" font-size="12" font-weight="400" text-anchor="start" fill="#A64920">−63.84</text>
+<path d="M115.00 174.00L172.00 174.00" fill="none" stroke="#405D73" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round"></path>
+<text x="111.00" y="178.00" font-size="12" font-weight="400" text-anchor="end" fill="#405D73">1547 nm 谷底</text>
+<text x="329.00" y="94.00" font-size="11" font-weight="400" text-anchor="end" fill="#405D73">带内最差</text>
+<text x="40.00" y="200.00" font-size="12" font-weight="400" text-anchor="middle" fill="#405D73">1500</text>
+<text x="186.50" y="200.00" font-size="12" font-weight="400" text-anchor="middle" fill="#405D73">1550</text>
+<text x="333.00" y="200.00" font-size="12" font-weight="400" text-anchor="middle" fill="#405D73">1600</text>
+<text x="182.00" y="219.00" font-size="12" font-weight="400" text-anchor="middle" fill="#405D73">波长（nm）</text>
+</svg><figcaption><span class="fig-tag">图 3</span>两条线共用一个串扰轴。沿 1550 nm 的竖虚线可比较两种结构。细栅曲线另外标出 1547 nm 的最低采样点和 1600 nm 的带内最差点。</figcaption></figure>
+<h2>谷底很深，带边够用吗</h2>
+<p>原例报告 1550 nm 附近出现低于 −80 dB 的窄谷。本地在 1500–1600 nm 每隔 1 nm 取一点，细栅模型最低的采样点落在 <strong>1547 nm，为 −85.56 dB</strong>。离开这个波长，耦合抵消的条件也会改变。到 <strong>1600 nm</strong>，串扰升至 <strong>−35.83 dB</strong>，是这 101 个采样点中最差的一个。</p>
+<p>假如设计要求整个波段都低于 −40 dB，只检查 1550 nm 会判为达标，检查 1600 nm 就会发现超限约 <strong>4.17 dB</strong>。把这组结果用于选型时，还要留意它只覆盖 TE 基模和一组名义尺寸。若要给谷底深度或工艺余量定指标，需要再核对弱信号的网格与时长收敛，并扫描条宽和间距偏差。</p></main><footer class="brand"><img src="../../../../../assets/510b9dc6fc4142dea696bba38799a59fbad636eb6dee1e46604eca8aaa5271d0.png" alt="灵算科技 LingCompute"><p>自有文章及插图：CC BY-NC 4.0；商用请另行联系。商标与另有标注的第三方材料除外。</p><p>默认系统字体；备用字体：<a href="https://hyperos.mi.com/font/en/download/">MiSans（小米）</a>，按其字体许可使用。</p><p>新稿审核以对应GitHub PR记录为准；预览本身不代表审核通过。</p><p><a href="https://github.com/LingCompute/lingcompute-content/blob/6e991db1c5ba69c863115e9d682ebbca9f78db2d/content/photon/03-waveguide-routing/SOURCES.md">来源、指标口径与素材说明</a></p></footer><nav aria-label="文章导航"><a href="../../index.html">返回文章目录</a></nav></article></body></html>

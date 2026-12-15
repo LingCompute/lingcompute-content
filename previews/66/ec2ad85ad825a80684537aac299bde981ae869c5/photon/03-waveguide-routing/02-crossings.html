@@ -1,0 +1,434 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>两条波导十字相交，怎样让光各走各的？</title><link rel="stylesheet" href="../../../../../assets/18c77b82e131d1122ae49e96cd85d7aa80be653e3a1c822ce796329ed8ba7f71.css"><meta name="robots" content="noindex,nofollow"></head><body><article><aside class="meta"><p><strong>待审预览 · PR #66</strong> · <a href="https://github.com/LingCompute/lingcompute-content/pull/66">GitHub 记录</a></p><p>此版本尚待人审，不能作为发布批准。</p><details><summary>版本信息 · 源稿 ec2ad85</summary><p>源稿版本：<code>ec2ad85ad825a80684537aac299bde981ae869c5</code></p><p>排版工具版本：<code>45bbec338eeb63d5708e51368754fc1ab0f9b3ae</code>。工具改动合并后生效。</p></details></aside><header class="meta"><p>构建预览 · 正式收录以主分支及PR审核记录为准</p><p>灵算光子 · 图解无源光子器件 · 片上布线</p><p>适合：具有光学基础、需要理解和选择集成光子器件的工程师与科研人员</p><p>本文解决：十字路口的侧壁开了口，怎样让光进入对面的波导？从导模匹配和侧漏读懂余弦锥形与多模孔阵，再用端口谱检验。</p><p>预计阅读 9–18 分钟，实操另计 · 9.5 参考屏</p><p>阅读时长为编辑模型估计；参考视口390×844 CSS像素，不同设备会有差异。</p></header><main id="article-body"><h1>两条波导十字相交，怎样让光各走各的？</h1>
+<p>两根硅波导在同一层垂直相交，中央是一块连通的硅。只从左臂送光，上下两臂也可能收到信号。要让两路光各自直行，先看光经过这个开口时发生了什么。</p>
+<h2>光经过十字路口时</h2>
+<p>在直波导里，硅芯的折射率比两侧的二氧化硅高，光沿着波导传播，横向保持一定的场分布，这就是波导的一个<strong>导模</strong>。走到十字中心，上下两侧也变成了硅，原来约束这个模式的侧壁在这里中断。场可以横向展开，一部分光可能进入侧臂，也可能反射回入口或向外辐射。</p>
+<figure><svg width="360" height="156" viewBox="0 0 360 156" font-family="MiSans, sans-serif" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="原理示意：浅蓝色是同一层硅芯。两段灰虚线标出直波导侧壁中断的位置，箭头表示光可能传播的方向。">
+<title>普通十字交叉俯视图。侧壁在中央中断，入射光可直行，也可能耦入侧臂。</title>
+<rect width="360" height="156" fill="white"></rect>
+<path d="M12 58H152V9H198V58H348V95H198V145H152V95H12Z" fill="#E1EEF6"></path>
+<path d="M12 58H152V9 M198 9V58H348 M348 95H198V145 M152 145V95H12" fill="none" stroke="#6B93AB" stroke-width="1.5"></path>
+<path d="M152 58H198 M152 95H198" stroke="#879EAE" stroke-width="1" stroke-dasharray="3 3"></path>
+<path d="M22 76H331" stroke="#115EAA" stroke-width="3" fill="none"></path>
+<path d="M336 76l-9 -5v10Z" fill="#115EAA"></path>
+<path d="M147 76Q172 76 175 58V21 M147 76Q172 76 175 95V130" fill="none" stroke="#AE4C1C" stroke-width="2" stroke-dasharray="4 3"></path>
+<path d="M175 16l-4 8h8Z M175 135l-4 -8h8Z" fill="#AE4C1C"></path>
+<g font-size="13" font-weight="500">
+<text x="20" y="47" fill="#115EAA">左臂入射</text>
+<text x="340" y="47" text-anchor="end" fill="#115EAA">右臂直行</text>
+<text x="207" y="25" fill="#964119">上侧口</text>
+<text x="207" y="137" fill="#964119">下侧口</text>
+</g>
+<path d="M88 123H119L156 97" fill="none" stroke="#657F90" stroke-width="1"></path>
+<text x="13" y="128" font-size="12" fill="#456173">侧壁的开口</text>
+</svg><figcaption><span class="fig-tag">原理示意</span>浅蓝色是同一层硅芯。两段灰虚线标出直波导侧壁中断的位置，箭头表示光可能传播的方向。</figcaption></figure>
+<p>穿过中心只是第一步。光到了右臂入口，横向的<strong>振幅和相位分布</strong>越接近右臂目标模式，就越容易耦合进去。在多模波导里，光即使向右传播，也可能进入另一阶模式。所以，交叉点一方面要让走出路口的场与直行模式匹配，另一方面要尽量减少耦入上下侧臂的功率。</p>
+<p>两份 Notebook 从不同位置入手。<strong>余弦锥形</strong>在光到达路口前调整束形，让光束在两侧开口之间收拢。<strong>亚波长孔阵</strong>直接改变路口及侧臂的折射率分布，在开口处给水平传播的光提供横向约束。</p>
+<h3>用两个端口检验设计</h3>
+<p><strong>插入损耗</strong>（IL）用右臂收到的功率和入射功率比较，越接近 0 dB，直行保留的功率越多。<strong>单侧串扰</strong>（XT）用上臂收到的功率和右臂比较，侧漏越小，这个数越负。下式中的 in、thru、side 分别指入射、直行和上侧口。</p>
+<p class="eq"><svg width="325" height="39" viewBox="0 0 325 39" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="插损取直行功率与入射功率的比值，单侧串扰取上侧口功率与直行功率的比值。" font-family="MiSans, sans-serif">
+  <title>插损取直行功率与入射功率的比值，单侧串扰取上侧口功率与直行功率的比值。</title>
+  <desc>\mathrm{IL}=-10\log_{10}\frac{P_{\mathrm{thru}}}{P_{\mathrm{in}}},\quad \mathrm{XT}=10\log_{10}\frac{P_{\mathrm{side}}}{P_{\mathrm{thru}}}</desc>
+  <g transform="translate(4 4)" fill="#12263A">
+    <g transform="translate(0 20)">
+      <text>
+        <tspan x="0" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">I</tspan>
+        <tspan x="6.992996" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">L</tspan>
+        <tspan x="22.856387" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">=</tspan>
+        <tspan x="40.273779" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">−</tspan>
+        <tspan x="54.658774" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">1</tspan>
+        <tspan x="65.158759" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">0</tspan>
+        <tspan x="75.658743" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">l</tspan>
+        <tspan x="81.496741" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">o</tspan>
+        <tspan x="91.996725" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">g</tspan>
+        <tspan x="149.807058" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">,</tspan>
+        <tspan x="173.251443" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">X</tspan>
+        <tspan x="188.41343" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">T</tspan>
+        <tspan x="204.276821" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">=</tspan>
+        <tspan x="221.694213" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">1</tspan>
+        <tspan x="232.194198" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">0</tspan>
+        <tspan x="242.694183" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">l</tspan>
+        <tspan x="248.53218" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">o</tspan>
+        <tspan x="259.032165" y="-0.414062" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">g</tspan>
+        <tspan x="102.821007" y="2.365625" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">1</tspan>
+        <tspan x="110.170996" y="2.365625" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">0</tspan>
+        <tspan x="269.856446" y="2.365625" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">1</tspan>
+        <tspan x="277.206436" y="2.365625" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">0</tspan>
+        <tspan x="120.974597" y="-10.396875" font-style="italic" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">P</tspan>
+        <tspan x="124.974597" y="7.814062" font-style="italic" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">P</tspan>
+        <tspan x="288.010036" y="-10.396875" font-style="italic" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">P</tspan>
+        <tspan x="288.010036" y="7.814062" font-style="italic" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">P</tspan>
+        <tspan x="129.956292" y="-8.451094" font-size="10.29px" font-family="'STIXGeneral', 'Times New Roman', serif">t</tspan>
+        <tspan x="132.816911" y="-8.451094" font-size="10.29px" font-family="'STIXGeneral', 'Times New Roman', serif">h</tspan>
+        <tspan x="133.956292" y="9.759844" font-size="10.29px" font-family="'STIXGeneral', 'Times New Roman', serif">i</tspan>
+        <tspan x="136.816911" y="9.759844" font-size="10.29px" font-family="'STIXGeneral', 'Times New Roman', serif">n</tspan>
+        <tspan x="137.961903" y="-8.451094" font-size="10.29px" font-family="'STIXGeneral', 'Times New Roman', serif">r</tspan>
+        <tspan x="141.388472" y="-8.451094" font-size="10.29px" font-family="'STIXGeneral', 'Times New Roman', serif">u</tspan>
+        <tspan x="296.991731" y="-8.451094" font-size="10.29px" font-family="'STIXGeneral', 'Times New Roman', serif">s</tspan>
+        <tspan x="296.991731" y="9.759844" font-size="10.29px" font-family="'STIXGeneral', 'Times New Roman', serif">t</tspan>
+        <tspan x="299.85235" y="9.759844" font-size="10.29px" font-family="'STIXGeneral', 'Times New Roman', serif">h</tspan>
+        <tspan x="300.994537" y="-8.451094" font-size="10.29px" font-family="'STIXGeneral', 'Times New Roman', serif">i</tspan>
+        <tspan x="303.855156" y="-8.451094" font-size="10.29px" font-family="'STIXGeneral', 'Times New Roman', serif">d</tspan>
+        <tspan x="304.997343" y="9.759844" font-size="10.29px" font-family="'STIXGeneral', 'Times New Roman', serif">r</tspan>
+        <tspan x="308.423911" y="9.759844" font-size="10.29px" font-family="'STIXGeneral', 'Times New Roman', serif">u</tspan>
+        <tspan x="309.000148" y="-8.451094" font-size="10.29px" font-family="'STIXGeneral', 'Times New Roman', serif">e</tspan>
+      </text>
+      <rect x="120.974597" y="-4.101562" width="26.207461" height="1.3125"></rect>
+      <rect x="288.010036" y="-4.101562" width="26.207461" height="1.3125"></rect>
+    </g>
+  </g>
+</svg></p>
+
+<p>用这两个数读交叉点，还得知道端口收了哪些光。余弦例统计穿过监视面的净功率。孔阵例可以选出某个模式，单独计算它在输出端携带的功率。</p>
+<h2>案例一 · 余弦锥形交叉</h2>
+<p>这份 Notebook 从左臂送入基模。设计把焦点放在十字中心，使光束经过侧向开口时束宽较小，对面的对称锥形再把光接回窄波导。沿着左臂的轮廓，就能看出焦点前的束形是怎样调出来的。</p>
+<h3>一条锥形臂怎样定尺寸</h3>
+<p>锥形的<strong>半宽</strong>是从波导中心线到一侧硅壁的距离。在左臂上取传播方向为 x，交叉中心为原点。代码用余弦曲线画上边界，再沿中心线镜像得到下边界。全宽是图中两条边界之间的距离。<a href="https://www.lingcompute.com/photon/learning-center/examples/notebooks/WaveguideCrossing">余弦锥形 Notebook</a></p>
+<p class="eq"><svg width="325" height="27" viewBox="0 0 325 27" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="半宽 u 随位置 x 按余弦变化，全宽 W 等于两倍半宽。" font-family="MiSans, sans-serif">
+  <title>半宽 u 随位置 x 按余弦变化，全宽 W 等于两倍半宽。</title>
+  <desc>u(x)=w_{m}\cos(ax+b),\qquad W(x)=2u(x)</desc>
+  <g transform="translate(4 4)" fill="#12263A">
+    <g transform="translate(0 15)">
+      <text>
+        <tspan x="0" y="-0.65625" font-style="italic" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">u</tspan>
+        <tspan x="17.492981" y="-0.65625" font-style="italic" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">x</tspan>
+        <tspan x="54.259756" y="-0.65625" font-style="italic" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">w</tspan>
+        <tspan x="114.792661" y="-0.65625" font-style="italic" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">a</tspan>
+        <tspan x="125.313657" y="-0.65625" font-style="italic" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">x</tspan>
+        <tspan x="155.087436" y="-0.65625" font-style="italic" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">b</tspan>
+        <tspan x="211.186789" y="-0.65625" font-style="italic" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">W</tspan>
+        <tspan x="235.672781" y="-0.65625" font-style="italic" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">x</tspan>
+        <tspan x="282.939542" y="-0.65625" font-style="italic" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">u</tspan>
+        <tspan x="300.432523" y="-0.65625" font-style="italic" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">x</tspan>
+        <tspan x="10.499985" y="-0.65625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">(</tspan>
+        <tspan x="26.816971" y="-0.65625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">)</tspan>
+        <tspan x="36.842365" y="-0.65625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">=</tspan>
+        <tspan x="79.806699" y="-0.65625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">c</tspan>
+        <tspan x="89.130688" y="-0.65625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">o</tspan>
+        <tspan x="99.630673" y="-0.65625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">s</tspan>
+        <tspan x="107.799664" y="-0.65625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">(</tspan>
+        <tspan x="137.670044" y="-0.65625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">+</tspan>
+        <tspan x="165.587421" y="-0.65625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">)</tspan>
+        <tspan x="172.580417" y="-0.65625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">,</tspan>
+        <tspan x="228.679785" y="-0.65625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">(</tspan>
+        <tspan x="244.996771" y="-0.65625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">)</tspan>
+        <tspan x="255.022165" y="-0.65625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">=</tspan>
+        <tspan x="272.439557" y="-0.65625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">2</tspan>
+        <tspan x="293.439526" y="-0.65625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">(</tspan>
+        <tspan x="309.756512" y="-0.65625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">)</tspan>
+        <tspan x="68.266745" y="2.123438" font-style="italic" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">m</tspan>
+      </text>
+    </g>
+  </g>
+</svg></p>
+
+<p><strong>给定的尺寸</strong>有五个。硅层厚度 <code>h</code> 为 161 nm，锥形长度 <code>l_t</code> 为 5.3 μm。入口全宽 <code>w_in</code> 取 0.35 μm，接入中心方块时的全宽 <code>w_out</code> 取 1.10 μm，半宽函数的振幅 <code>w_m</code> 取 0.75 μm。</p>
+<p><strong>由此算出的轮廓</strong>在两端的半宽分别为 0.175 μm 和 0.55 μm。<code>fsolve</code> 用这两个边界条件求出系数 a 和 b。沿代码选出的这段余弦走，波导先鼓起，在距离交叉中心约 2.45 μm 处达到约 <strong>1.50 μm</strong> 全宽，再收至 <strong>1.10 μm</strong>。把这一臂的顶点镜像、交换坐标，就得到其余三臂。两侧锥形加中心方块共跨 11.7 μm。</p>
+<figure><svg width="360" height="295" viewBox="0 0 360 295" font-family="MiSans, sans-serif" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 1：上图的 11.70 μm 跨过两段锥形和中心方块。下图放大左臂，三条竖向尺寸线依次量出入口、最宽处和接入中心处的全宽。">
+<title>四臂余弦交叉与单臂的长度、入口宽度、峰值宽度和中心端宽度</title>
+<rect width="360" height="295" fill="white"></rect>
+<text x="10.00" y="19.00" text-anchor="start" fill="#12263A" font-size="15" font-weight="600">四臂交叉</text>
+<text x="350.00" y="19.00" text-anchor="end" fill="#456073" font-size="13" font-weight="400">硅层厚 161 nm</text>
+<polygon fill="#C7DFEF" points="50.35,82.42 51.99,81.96 53.64,81.50 55.28,81.06 56.93,80.63 58.57,80.22 60.22,79.83 61.86,79.46 63.51,79.11 65.15,78.79 66.80,78.49 68.44,78.23 70.09,77.99 71.73,77.79 73.38,77.61 75.02,77.47 76.67,77.37 78.31,77.29 79.96,77.26 81.60,77.25 83.25,77.28 84.89,77.35 86.54,77.45 88.18,77.59 89.83,77.75 91.47,77.95 93.12,78.18 94.76,78.44 96.41,78.73 98.05,79.05 98.05,88.95 96.41,89.27 94.76,89.56 93.12,89.82 91.47,90.05 89.83,90.25 88.18,90.41 86.54,90.55 84.89,90.65 83.25,90.72 81.60,90.75 79.96,90.74 78.31,90.71 76.67,90.63 75.02,90.53 73.38,90.39 71.73,90.21 70.09,90.01 68.44,89.77 66.80,89.51 65.15,89.21 63.51,88.89 61.86,88.54 60.22,88.17 58.57,87.78 56.93,87.37 55.28,86.94 53.64,86.50 51.99,86.04 50.35,85.58"></polygon>
+<polygon fill="#C7DFEF" points="155.65,82.42 154.01,81.96 152.36,81.50 150.72,81.06 149.07,80.63 147.43,80.22 145.78,79.83 144.14,79.46 142.49,79.11 140.85,78.79 139.20,78.49 137.56,78.23 135.91,77.99 134.27,77.79 132.62,77.61 130.98,77.47 129.33,77.37 127.69,77.29 126.04,77.26 124.40,77.25 122.75,77.28 121.11,77.35 119.46,77.45 117.82,77.59 116.17,77.75 114.53,77.95 112.88,78.18 111.24,78.44 109.59,78.73 107.95,79.05 107.95,88.95 109.59,89.27 111.24,89.56 112.88,89.82 114.53,90.05 116.17,90.25 117.82,90.41 119.46,90.55 121.11,90.65 122.75,90.72 124.40,90.75 126.04,90.74 127.69,90.71 129.33,90.63 130.98,90.53 132.62,90.39 134.27,90.21 135.91,90.01 137.56,89.77 139.20,89.51 140.85,89.21 142.49,88.89 144.14,88.54 145.78,88.17 147.43,87.78 149.07,87.37 150.72,86.94 152.36,86.50 154.01,86.04 155.65,85.58"></polygon>
+<polygon fill="#C7DFEF" points="104.58,136.65 105.04,135.01 105.50,133.36 105.94,131.72 106.37,130.07 106.78,128.43 107.17,126.78 107.54,125.14 107.89,123.49 108.21,121.85 108.51,120.20 108.77,118.56 109.01,116.91 109.21,115.27 109.39,113.62 109.53,111.98 109.63,110.33 109.71,108.69 109.74,107.04 109.75,105.40 109.72,103.75 109.65,102.11 109.55,100.46 109.41,98.82 109.25,97.17 109.05,95.53 108.82,93.88 108.56,92.24 108.27,90.59 107.95,88.95 98.05,88.95 97.73,90.59 97.44,92.24 97.18,93.88 96.95,95.53 96.75,97.17 96.59,98.82 96.45,100.46 96.35,102.11 96.28,103.75 96.25,105.40 96.26,107.04 96.29,108.69 96.37,110.33 96.47,111.98 96.61,113.62 96.79,115.27 96.99,116.91 97.23,118.56 97.49,120.20 97.79,121.85 98.11,123.49 98.46,125.14 98.83,126.78 99.22,128.43 99.63,130.07 100.06,131.72 100.50,133.36 100.96,135.01 101.42,136.65"></polygon>
+<polygon fill="#C7DFEF" points="104.58,31.35 105.04,32.99 105.50,34.64 105.94,36.28 106.37,37.93 106.78,39.57 107.17,41.22 107.54,42.86 107.89,44.51 108.21,46.15 108.51,47.80 108.77,49.44 109.01,51.09 109.21,52.73 109.39,54.38 109.53,56.02 109.63,57.67 109.71,59.31 109.74,60.96 109.75,62.60 109.72,64.25 109.65,65.89 109.55,67.54 109.41,69.18 109.25,70.83 109.05,72.47 108.82,74.12 108.56,75.76 108.27,77.41 107.95,79.05 98.05,79.05 97.73,77.41 97.44,75.76 97.18,74.12 96.95,72.47 96.75,70.83 96.59,69.18 96.45,67.54 96.35,65.89 96.28,64.25 96.25,62.60 96.26,60.96 96.29,59.31 96.37,57.67 96.47,56.02 96.61,54.38 96.79,52.73 96.99,51.09 97.23,49.44 97.49,47.80 97.79,46.15 98.11,44.51 98.46,42.86 98.83,41.22 99.22,39.57 99.63,37.93 100.06,36.28 100.50,34.64 100.96,32.99 101.42,31.35"></polygon>
+<rect x="98.05" y="79.05" width="9.90" height="9.90" fill="#C7DFEF"></rect>
+<rect x="24.00" y="82.42" width="160.00" height="3.15" fill="#C7DFEF"></rect>
+<rect x="101.42" y="25.00" width="3.15" height="118.00" fill="#C7DFEF"></rect>
+<line x1="28.00" y1="84.00" x2="177.00" y2="84.00" stroke="#195EA8" stroke-width="1.5" stroke-dasharray="none"></line>
+<polygon fill="#195EA8" points="177.00,84.00 171.00,81.00 171.00,87.00"></polygon>
+<text x="20.00" y="72.00" text-anchor="start" fill="#12263A" font-size="12" font-weight="400">入射</text>
+<text x="149.00" y="72.00" text-anchor="start" fill="#12263A" font-size="12" font-weight="400">直行</text>
+<text x="111.00" y="42.00" text-anchor="start" fill="#12263A" font-size="12" font-weight="400">侧口</text>
+<line x1="50.35" y1="88.00" x2="50.35" y2="127.00" stroke="#D4E1EA" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="155.65" y1="88.00" x2="155.65" y2="127.00" stroke="#D4E1EA" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="50.35" y1="126.00" x2="155.65" y2="126.00" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="50.35" y1="122.00" x2="50.35" y2="130.00" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="155.65" y1="122.00" x2="155.65" y2="130.00" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<text x="103.00" y="142.00" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">11.70 μm</text>
+<text x="205.00" y="70.00" text-anchor="start" fill="#456073" font-size="13" font-weight="400">从一端锥形入口</text>
+<text x="205.00" y="91.00" text-anchor="start" fill="#456073" font-size="13" font-weight="400">到对面锥形出口</text>
+<line x1="10.00" y1="153.00" x2="350.00" y2="153.00" stroke="#D4E1EA" stroke-width="1" stroke-dasharray="none"></line>
+<text x="10.00" y="174.00" text-anchor="start" fill="#12263A" font-size="15" font-weight="600">左臂放大</text>
+<text x="350.00" y="174.00" text-anchor="end" fill="#456073" font-size="13" font-weight="400">平面尺寸（μm）</text>
+<polygon fill="#C7DFEF" points="45.00,224.87 54.03,223.06 63.07,221.28 72.10,219.56 81.14,217.89 90.17,216.29 99.21,214.77 108.24,213.33 117.28,211.99 126.31,210.74 135.34,209.59 144.38,208.56 153.41,207.64 162.45,206.84 171.48,206.16 180.52,205.62 189.55,205.20 198.59,204.92 207.62,204.77 216.66,204.76 225.69,204.88 234.72,205.14 243.76,205.53 252.79,206.06 261.83,206.71 270.86,207.48 279.90,208.38 288.93,209.39 297.97,210.52 307.00,211.75 307.00,250.25 297.97,251.48 288.93,252.61 279.90,253.62 270.86,254.52 261.83,255.29 252.79,255.94 243.76,256.47 234.72,256.86 225.69,257.12 216.66,257.24 207.62,257.23 198.59,257.08 189.55,256.80 180.52,256.38 171.48,255.84 162.45,255.16 153.41,254.36 144.38,253.44 135.34,252.41 126.31,251.26 117.28,250.01 108.24,248.67 99.21,247.23 90.17,245.71 81.14,244.11 72.10,242.44 63.07,240.72 54.03,238.94 45.00,237.13"></polygon>
+<line x1="45.00" y1="224.88" x2="45.00" y2="237.12" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="42.00" y1="224.88" x2="48.00" y2="224.88" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="42.00" y1="237.12" x2="48.00" y2="237.12" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="45.00" y1="196.00" x2="45.00" y2="222.88" stroke="#65849A" stroke-width="0.9" stroke-dasharray="2 2"></line>
+<text x="15.00" y="192.00" text-anchor="start" fill="#12263A" font-size="12" font-weight="400">入口 0.35</text>
+<line x1="212.96" y1="204.75" x2="212.96" y2="257.25" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="209.96" y1="204.75" x2="215.96" y2="204.75" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="209.96" y1="257.25" x2="215.96" y2="257.25" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="212.96" y1="196.00" x2="212.96" y2="202.75" stroke="#65849A" stroke-width="0.9" stroke-dasharray="2 2"></line>
+<text x="212.96" y="192.00" text-anchor="middle" fill="#12263A" font-size="12" font-weight="400">最宽 1.50</text>
+<line x1="307.00" y1="211.75" x2="307.00" y2="250.25" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="304.00" y1="211.75" x2="310.00" y2="211.75" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="304.00" y1="250.25" x2="310.00" y2="250.25" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="307.00" y1="196.00" x2="307.00" y2="209.75" stroke="#65849A" stroke-width="0.9" stroke-dasharray="2 2"></line>
+<text x="346.00" y="192.00" text-anchor="end" fill="#12263A" font-size="12" font-weight="400">中心端 1.10</text>
+<line x1="45.00" y1="240.12" x2="45.00" y2="271.00" stroke="#D4E1EA" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="307.00" y1="253.25" x2="307.00" y2="271.00" stroke="#D4E1EA" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="45.00" y1="272.00" x2="307.00" y2="272.00" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="45.00" y1="268.00" x2="45.00" y2="276.00" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="307.00" y1="268.00" x2="307.00" y2="276.00" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<text x="176.00" y="287.00" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">单臂长 5.30</text>
+</svg><figcaption><span class="fig-tag">图 1</span>上图的 11.70 μm 跨过两段锥形和中心方块。下图放大左臂，三条竖向尺寸线依次量出入口、最宽处和接入中心处的全宽。</figcaption></figure>
+<h3>光在哪里收拢</h3>
+<p>先在图 2 找到十字中心，再向两边看。亮带从左侧宽区收拢，过了中心又展宽，说明焦斑落在两侧开口之间。原 Notebook 用 1310 nm 的电场幅值平方显示这一焦斑。这里用同一波长的场幅值显示束形，端口接住的功率由后面的通量监视器给出。</p>
+<figure><img alt="图 2：1310 nm、硅层中面的电场幅值。沿水平亮带从左往右看，光束在左侧锥形展宽，在十字中心收拢。右侧色标给出场幅值。" src="../../../../../assets/c5ef64c0eab5ea5398c214c87e0feb4b344ba627a6af76e92534bc5414ecfce0.png"><figcaption><span class="fig-tag">图 2</span>1310 nm、硅层中面的电场幅值。沿水平亮带从左往右看，光束在左侧锥形展宽，在十字中心收拢。右侧色标给出场幅值。</figcaption></figure>
+<figure><img alt="动画：1310 nm 的 Re(Ey) 随相位变化。沿水平臂观察光场穿过中心的位置。" src="../../../../../assets/fa35268042224ef965912f2d0328e9fd7a3fa573aced8abebff5368428f06562.gif"><figcaption><span class="fig-tag">动画</span>1310 nm 的 Re(Ey) 随相位变化。沿水平臂观察光场穿过中心的位置。</figcaption></figure>
+<p>功率要读两个通量监视器。<code>flux_through</code> 收集右臂的净通量，<code>flux_cross</code> 收集上臂的净通量。1310 nm 处，直行口收到归一化入射功率的 <strong>96.04%</strong>。原例把透射写成负 dB，本文取正值插损，得到 <strong>0.176 dB</strong>。再以上臂净通量除以右臂净通量，换算为 <strong>−27.89 dB</strong>。这个比值只算一个侧口。</p>
+<figure><svg width="360" height="189" viewBox="0 0 360 189" font-family="MiSans, sans-serif" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 3：沿 1310 nm 的竖虚线读数，蓝实线读左轴，直行插损为 0.176 dB。橙虚线读右轴，单侧串扰为 −27.89 dB。">
+<title>余弦交叉的两条端口谱。蓝实线读左轴，橙虚线读右轴</title>
+<rect width="360" height="189" fill="white"></rect>
+<line x1="10.00" y1="16.00" x2="29.00" y2="16.00" stroke="#195EA8" stroke-width="2.4" stroke-dasharray="none"></line>
+<text x="34.00" y="20.00" text-anchor="start" fill="#195EA8" font-size="13" font-weight="400">左轴  插损（dB）</text>
+<line x1="186.00" y1="16.00" x2="209.00" y2="16.00" stroke="#AC4717" stroke-width="2.4" stroke-dasharray="5 3"></line>
+<text x="215.00" y="20.00" text-anchor="start" fill="#AC4717" font-size="13" font-weight="400">右轴  单侧串扰（dB）</text>
+<line x1="46.00" y1="145.00" x2="314.00" y2="145.00" stroke="#D4E1EA" stroke-width="1" stroke-dasharray="none"></line>
+<text x="40.00" y="149.00" text-anchor="end" fill="#195EA8" font-size="12" font-weight="400">0.00</text>
+<text x="320.00" y="149.00" text-anchor="start" fill="#AC4717" font-size="12" font-weight="400">−30</text>
+<line x1="46.00" y1="96.50" x2="314.00" y2="96.50" stroke="#D4E1EA" stroke-width="1" stroke-dasharray="none"></line>
+<text x="40.00" y="100.50" text-anchor="end" fill="#195EA8" font-size="12" font-weight="400">0.15</text>
+<text x="320.00" y="100.50" text-anchor="start" fill="#AC4717" font-size="12" font-weight="400">−28</text>
+<line x1="46.00" y1="48.00" x2="314.00" y2="48.00" stroke="#D4E1EA" stroke-width="1" stroke-dasharray="none"></line>
+<text x="40.00" y="52.00" text-anchor="end" fill="#195EA8" font-size="12" font-weight="400">0.30</text>
+<text x="320.00" y="52.00" text-anchor="start" fill="#AC4717" font-size="12" font-weight="400">−26</text>
+<line x1="46.00" y1="48.00" x2="46.00" y2="145.00" stroke="#195EA8" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="314.00" y1="48.00" x2="314.00" y2="145.00" stroke="#AC4717" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="180.00" y1="48.00" x2="180.00" y2="145.00" stroke="#D4E1EA" stroke-width="1" stroke-dasharray="3 3"></line>
+<polyline points="46.00,104.10 48.68,104.10 51.36,104.08 54.04,104.04 56.72,103.98 59.40,103.89 62.08,103.76 64.76,103.60 67.44,103.40 70.12,103.16 72.80,102.88 75.48,102.55 78.16,102.18 80.84,101.77 83.52,101.33 86.20,100.86 88.88,100.37 91.56,99.88 94.24,99.36 96.92,98.87 99.60,98.39 102.28,97.94 104.96,97.54 107.64,97.18 110.32,96.87 113.00,96.63 115.68,96.44 118.36,96.32 121.04,96.24 123.72,96.22 126.40,96.24 129.08,96.28 131.76,96.34 134.44,96.39 137.12,96.43 139.80,96.43 142.48,96.38 145.16,96.26 147.84,96.08 150.52,95.81 153.20,95.45 155.88,95.00 158.56,94.45 161.24,93.83 163.92,93.12 166.60,92.36 169.28,91.56 171.96,90.71 174.64,89.87 177.32,89.03 180.00,88.22 182.68,87.47 185.36,86.78 188.04,86.19 190.72,85.68 193.40,85.30 196.08,85.02 198.76,84.85 201.44,84.80 204.12,84.84 206.80,84.99 209.48,85.21 212.16,85.48 214.84,85.79 217.52,86.12 220.20,86.44 222.88,86.74 225.56,86.98 228.24,87.14 230.92,87.22 233.60,87.20 236.28,87.06 238.96,86.78 241.64,86.40 244.32,85.88 247.00,85.24 249.68,84.49 252.36,83.65 255.04,82.73 257.72,81.75 260.40,80.73 263.08,79.69 265.76,78.67 268.44,77.68 271.12,76.74 273.80,75.87 276.48,75.09 279.16,74.42 281.84,73.87 284.52,73.44 287.20,73.13 289.88,72.95 292.56,72.88 295.24,72.91 297.92,73.03 300.60,73.22 303.28,73.45 305.96,73.72 308.64,73.99 311.32,74.22 314.00,74.41" fill="none" stroke="#195EA8" stroke-width="2.2" stroke-dasharray="none" stroke-linejoin="round"></polyline>
+<circle cx="180" cy="88.22" r="2.8" fill="#195EA8" stroke="white" stroke-width=".7"></circle>
+<polyline points="46.00,102.53 48.68,102.75 51.36,102.97 54.04,103.14 56.72,103.22 59.40,103.18 62.08,103.00 64.76,102.68 67.44,102.20 70.12,101.57 72.80,100.83 75.48,99.99 78.16,99.10 80.84,98.20 83.52,97.32 86.20,96.52 88.88,95.82 91.56,95.26 94.24,94.85 96.92,94.62 99.60,94.55 102.28,94.65 104.96,94.89 107.64,95.26 110.32,95.73 113.00,96.26 115.68,96.81 118.36,97.36 121.04,97.86 123.72,98.29 126.40,98.62 129.08,98.84 131.76,98.94 134.44,98.92 137.12,98.80 139.80,98.57 142.48,98.25 145.16,97.87 147.84,97.44 150.52,96.99 153.20,96.52 155.88,96.06 158.56,95.61 161.24,95.20 163.92,94.82 166.60,94.50 169.28,94.23 171.96,94.03 174.64,93.91 177.32,93.88 180.00,93.94 182.68,94.11 185.36,94.40 188.04,94.80 190.72,95.34 193.40,96.01 196.08,96.80 198.76,97.72 201.44,98.74 204.12,99.86 206.80,101.04 209.48,102.25 212.16,103.45 214.84,104.62 217.52,105.68 220.20,106.61 222.88,107.35 225.56,107.87 228.24,108.12 230.92,108.09 233.60,107.75 236.28,107.10 238.96,106.16 241.64,104.95 244.32,103.51 247.00,101.88 249.68,100.12 252.36,98.29 255.04,96.44 257.72,94.64 260.40,92.94 263.08,91.39 265.76,90.03 268.44,88.90 271.12,88.02 273.80,87.41 276.48,87.05 279.16,86.95 281.84,87.09 284.52,87.42 287.20,87.91 289.88,88.50 292.56,89.14 295.24,89.75 297.92,90.28 300.60,90.66 303.28,90.83 305.96,90.74 308.64,90.37 311.32,89.69 314.00,88.70" fill="none" stroke="#AC4717" stroke-width="2.2" stroke-dasharray="5 3" stroke-linejoin="round"></polyline>
+<circle cx="180" cy="93.94" r="2.8" fill="#AC4717" stroke="white" stroke-width=".7"></circle>
+<line x1="46.00" y1="145.00" x2="46.00" y2="149.00" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<text x="46.00" y="164.00" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">1260</text>
+<line x1="180.00" y1="145.00" x2="180.00" y2="149.00" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<text x="180.00" y="164.00" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">1310</text>
+<line x1="314.00" y1="145.00" x2="314.00" y2="149.00" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<text x="314.00" y="164.00" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">1360</text>
+<text x="180.00" y="183.00" text-anchor="middle" fill="#456073" font-size="13" font-weight="400">波长（nm）</text>
+</svg><figcaption><span class="fig-tag">图 3</span>沿 1310 nm 的竖虚线读数，蓝实线读左轴，直行插损为 0.176 dB。橙虚线读右轴，单侧串扰为 −27.89 dB。</figcaption></figure>
+<h2>案例二 · 多模孔阵交叉</h2>
+<p>第二份 Notebook 在 3.6 μm 宽的硅波导里排布小孔，让从左入射的 TE 光在穿过路口时仍受到侧向约束。这条波导能承载横向场分布不同的基模 TE0 和高阶模 TE1、TE2。案例逐个送入这三种模式，检验光在 1700–2200 nm 传到右臂后保留了多少同阶功率。<a href="https://www.lingcompute.com/photon/learning-center/examples/notebooks/SWGWaveguideCrossing">多模亚波长孔阵交叉 Notebook</a></p>
+<h3>从一个孔画出整个路口</h3>
+<p>亚波长光栅（SWG）的每个方形单元里有一个填二氧化硅的矩形孔。这里的<strong>硅占空比</strong>按方向定义。沿水平或竖直方向穿过孔中心，在一个周期内，硅占长度的比例记为 f。周期为 Λ，剩下的长度就是孔在该方向的边长。</p>
+<p class="eq"><svg width="312" height="28" viewBox="0 0 312 28" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="孔宽等于周期乘以一减去硅占空比。" font-family="MiSans, sans-serif">
+  <title>孔宽等于周期乘以一减去硅占空比。</title>
+  <desc>w_{\mathrm{hole}}=\Lambda(1-f)</desc>
+  <g transform="translate(92.5 4)" fill="#12263A">
+    <g transform="translate(0 15)">
+      <text>
+        <tspan x="0" y="-0.765625" font-style="italic" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">w</tspan>
+        <tspan x="113.38147" y="-0.765625" font-style="italic" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">f</tspan>
+        <tspan x="14.006989" y="2.014063" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">h</tspan>
+        <tspan x="21.356978" y="2.014063" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">o</tspan>
+        <tspan x="28.706967" y="2.014063" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">l</tspan>
+        <tspan x="32.793565" y="2.014063" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">e</tspan>
+        <tspan x="43.279318" y="-0.765625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">=</tspan>
+        <tspan x="60.69671" y="-0.765625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">Λ</tspan>
+        <tspan x="75.438699" y="-0.765625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">(</tspan>
+        <tspan x="82.431696" y="-0.765625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">1</tspan>
+        <tspan x="95.964078" y="-0.765625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">−</tspan>
+        <tspan x="119.219467" y="-0.765625" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">)</tspan>
+      </text>
+    </g>
+  </g>
+</svg></p>
+
+<p>先沿图 4 上半部走一遍。左侧直波导把光送到 A 区，孔在这里逐列变高，使光逐步进入 B 区的周期结构。光从 B 穿过中心方块 C，到右边的 E 区，再由 F 区过渡回直波导。上下侧臂的孔阵都记作 D。各区的孔贯穿 220 nm 厚的硅层。</p>
+<p>再看图中放大的单元。周期固定为 <strong>250 nm</strong>。B 区水平、竖直硅占空比分别取 0.70、0.24，算出的孔宽为 75 nm、高为 190 nm。C 区两个方向都取 0.70，得到方孔。D 区交换 B 区的两个占空比，相当于把长方孔转了 90°。A 区长 2 μm，刚好排八列孔。代码把孔宽固定在 75 nm，孔高从第一列的 70 nm 每列增加 15 nm，第八列达到 175 nm，下一列便接上 B 区的 190 nm。</p>
+<figure><svg width="360" height="369" viewBox="0 0 360 369" font-family="MiSans, sans-serif" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 4：上图颜色越深，水平入射 TE 光感受到的局部折射率越高。直臂取硅的材料折射率，孔阵取等效介质估算值。两端的 2 μm 是孔阵到光源或直行监视面的距离。下图按同一尺度放大一个周期，B 和 D 的长方孔相差 90°。">
+<title>水平入射 TE 光的局部折射率由浅至深表示。D 为 2.567，B 和 E 为 3.018，C 为 3.131，无孔硅直臂为 3.45。</title>
+<rect width="360" height="369" fill="white"></rect>
+<text x="10.00" y="20.00" text-anchor="start" fill="#12263A" font-size="15" font-weight="600">孔阵分区</text>
+<text x="351.00" y="20.00" text-anchor="end" fill="#456073" font-size="12" font-weight="400">平面尺寸（μm） · 硅厚 220 nm</text>
+<rect x="24.71" y="77.66" width="32.60" height="58.68" fill="#184970"></rect>
+<text x="41.01" y="105.00" text-anchor="middle" fill="white" font-size="12" font-weight="500">直臂</text>
+<text x="41.01" y="119.00" text-anchor="middle" fill="white" font-size="11" font-weight="400">3.45</text>
+<line x1="24.71" y1="145.34" x2="57.31" y2="145.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="24.71" y1="141.34" x2="24.71" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="57.31" y1="141.34" x2="57.31" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<text x="41.01" y="161.34" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">2</text>
+<rect x="57.310" y="77.66" width="4.075" height="58.68" fill="#699AC0"></rect>
+<rect x="61.385" y="77.66" width="4.075" height="58.68" fill="#72A1C5"></rect>
+<rect x="65.460" y="77.66" width="4.075" height="58.68" fill="#79A6CA"></rect>
+<rect x="69.535" y="77.66" width="4.075" height="58.68" fill="#7FABCD"></rect>
+<rect x="73.610" y="77.66" width="4.075" height="58.68" fill="#84AFD0"></rect>
+<rect x="77.685" y="77.66" width="4.075" height="58.68" fill="#88B2D2"></rect>
+<rect x="81.760" y="77.66" width="4.075" height="58.68" fill="#8CB5D4"></rect>
+<rect x="85.835" y="77.66" width="4.075" height="58.68" fill="#8FB8D6"></rect>
+<text x="73.61" y="111.00" text-anchor="middle" fill="#12263A" font-size="12" font-weight="400">A</text>
+<line x1="57.31" y1="145.34" x2="89.91" y2="145.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="57.31" y1="141.34" x2="57.31" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="89.91" y1="141.34" x2="89.91" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<text x="73.61" y="161.34" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">2</text>
+<rect x="89.91" y="77.66" width="40.75" height="58.68" fill="#92BAD8"></rect>
+<text x="110.28" y="105.00" text-anchor="middle" fill="#102739" font-size="12" font-weight="500">B</text>
+<text x="110.28" y="119.00" text-anchor="middle" fill="#102739" font-size="11" font-weight="400">3.018</text>
+<line x1="89.91" y1="145.34" x2="130.66" y2="145.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="89.91" y1="141.34" x2="89.91" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="130.66" y1="141.34" x2="130.66" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<text x="110.28" y="161.34" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">2.5</text>
+<rect x="130.66" y="77.66" width="58.68" height="58.68" fill="#6C9CC2"></rect>
+<text x="160.00" y="105.00" text-anchor="middle" fill="#102739" font-size="12" font-weight="500">C</text>
+<text x="160.00" y="119.00" text-anchor="middle" fill="#102739" font-size="11" font-weight="400">3.131</text>
+<rect x="189.34" y="77.66" width="40.75" height="58.68" fill="#92BAD8"></rect>
+<text x="209.72" y="105.00" text-anchor="middle" fill="#102739" font-size="12" font-weight="500">E</text>
+<text x="209.72" y="119.00" text-anchor="middle" fill="#102739" font-size="11" font-weight="400">3.018</text>
+<line x1="189.34" y1="145.34" x2="230.09" y2="145.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="189.34" y1="141.34" x2="189.34" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="230.09" y1="141.34" x2="230.09" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<text x="209.72" y="161.34" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">2.5</text>
+<rect x="230.090" y="77.66" width="4.075" height="58.68" fill="#92BAD8"></rect>
+<rect x="234.165" y="77.66" width="4.075" height="58.68" fill="#8FB8D6"></rect>
+<rect x="238.240" y="77.66" width="4.075" height="58.68" fill="#8CB5D4"></rect>
+<rect x="242.315" y="77.66" width="4.075" height="58.68" fill="#88B2D2"></rect>
+<rect x="246.390" y="77.66" width="4.075" height="58.68" fill="#84AFD0"></rect>
+<rect x="250.465" y="77.66" width="4.075" height="58.68" fill="#7FABCD"></rect>
+<rect x="254.540" y="77.66" width="4.075" height="58.68" fill="#79A6CA"></rect>
+<rect x="258.615" y="77.66" width="4.075" height="58.68" fill="#72A1C5"></rect>
+<text x="246.39" y="111.00" text-anchor="middle" fill="#12263A" font-size="12" font-weight="400">F</text>
+<line x1="230.09" y1="145.34" x2="262.69" y2="145.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="230.09" y1="141.34" x2="230.09" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="262.69" y1="141.34" x2="262.69" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<text x="246.39" y="161.34" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">2</text>
+<rect x="262.69" y="77.66" width="32.60" height="58.68" fill="#184970"></rect>
+<text x="278.99" y="105.00" text-anchor="middle" fill="white" font-size="12" font-weight="500">直臂</text>
+<text x="278.99" y="119.00" text-anchor="middle" fill="white" font-size="11" font-weight="400">3.45</text>
+<line x1="262.69" y1="145.34" x2="295.29" y2="145.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="262.69" y1="141.34" x2="262.69" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="295.29" y1="141.34" x2="295.29" y2="149.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<text x="278.99" y="161.34" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">2</text>
+<rect x="130.66" y="36.91" width="58.68" height="40.75" fill="#DFEFF9"></rect>
+<text x="160.00" y="55.29" text-anchor="middle" fill="#102739" font-size="12" font-weight="500">D</text>
+<text x="160.00" y="69.29" text-anchor="middle" fill="#102739" font-size="11" font-weight="400">2.567</text>
+<rect x="130.66" y="136.34" width="58.68" height="40.75" fill="#DFEFF9"></rect>
+<text x="160.00" y="154.72" text-anchor="middle" fill="#102739" font-size="12" font-weight="500">D</text>
+<text x="160.00" y="168.72" text-anchor="middle" fill="#102739" font-size="11" font-weight="400">2.567</text>
+<line x1="199.34" y1="36.91" x2="199.34" y2="77.66" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="196.34" y1="36.91" x2="202.34" y2="36.91" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="196.34" y1="77.66" x2="202.34" y2="77.66" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<text x="207.34" y="72.28" text-anchor="start" fill="#456073" font-size="12" font-weight="400">侧臂孔阵长 2.5</text>
+<line x1="304.29" y1="77.66" x2="304.29" y2="136.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="301.29" y1="77.66" x2="307.29" y2="77.66" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="301.29" y1="136.34" x2="307.29" y2="136.34" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<text x="310.29" y="112.00" text-anchor="start" fill="#456073" font-size="12" font-weight="400">3.6</text>
+<line x1="130.66" y1="32.91" x2="189.34" y2="32.91" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="130.66" y1="28.91" x2="130.66" y2="36.91" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="189.34" y1="28.91" x2="189.34" y2="36.91" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<text x="160.00" y="28.91" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">3.6</text>
+<text x="180" y="197" text-anchor="middle" font-size="12" fill="#344F63">水平入射 TE 光 · 蓝色越深，局部折射率越高</text>
+<g transform="translate(0 21)">
+<line x1="11.00" y1="189.00" x2="349.00" y2="189.00" stroke="#D4E1EA" stroke-width="1" stroke-dasharray="none"></line>
+<text x="10.00" y="211.00" text-anchor="start" fill="#12263A" font-size="15" font-weight="600">放大一个周期</text>
+<text x="350.00" y="211.00" text-anchor="end" fill="#456073" font-size="12" font-weight="400">深色为硅，浅色为二氧化硅</text>
+<text x="57.00" y="232.00" text-anchor="middle" fill="#195EA8" font-size="13" font-weight="600">B / E</text>
+<rect x="30.00" y="241.00" width="54.00" height="54.00" fill="#184970"></rect>
+<rect x="48.90" y="247.48" width="16.20" height="41.04" fill="#F5FAFE"></rect>
+<text x="57.00" y="316.00" text-anchor="middle" fill="#12263A" font-size="14" font-weight="400">75 × 190</text>
+<text x="180.00" y="232.00" text-anchor="middle" fill="#195EA8" font-size="13" font-weight="600">C</text>
+<rect x="153.00" y="241.00" width="54.00" height="54.00" fill="#184970"></rect>
+<rect x="171.90" y="259.90" width="16.20" height="16.20" fill="#F5FAFE"></rect>
+<text x="180.00" y="316.00" text-anchor="middle" fill="#12263A" font-size="14" font-weight="400">75 × 75</text>
+<text x="303.00" y="232.00" text-anchor="middle" fill="#195EA8" font-size="13" font-weight="600">D</text>
+<rect x="276.00" y="241.00" width="54.00" height="54.00" fill="#184970"></rect>
+<rect x="282.48" y="259.90" width="41.04" height="16.20" fill="#F5FAFE"></rect>
+<text x="303.00" y="316.00" text-anchor="middle" fill="#12263A" font-size="14" font-weight="400">190 × 75</text>
+<text x="180.00" y="339.00" text-anchor="middle" fill="#456073" font-size="12" font-weight="400">孔边长按水平 × 竖直标注（nm）</text>
+<line x1="26.00" y1="241.00" x2="26.00" y2="295.00" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="23.00" y1="241.00" x2="29.00" y2="241.00" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<line x1="23.00" y1="295.00" x2="29.00" y2="295.00" stroke="#65849A" stroke-width="1" stroke-dasharray="none"></line>
+<text x="18.00" y="268.00" text-anchor="middle" fill="#456073" font-size="10" font-weight="400">250</text>
+<text x="18.00" y="280.00" text-anchor="middle" fill="#456073" font-size="10" font-weight="400">nm</text>
+</g>
+</svg><figcaption><span class="fig-tag">图 4</span>上图颜色越深，水平入射 TE 光感受到的局部折射率越高。直臂取硅的材料折射率，孔阵取等效介质估算值。两端的 2 μm 是孔阵到光源或直行监视面的距离。下图按同一尺度放大一个周期，B 和 D 的长方孔相差 90°。</figcaption></figure>
+<h3>同样大小的孔，转向有何影响</h3>
+<p>B 和 D 每个单元挖去的硅一样多，长边方向却不同。对从左入射的 TE 光，电场相对于硅和二氧化硅界面的方向也随之改变。Notebook 先把许多小孔近似成一块均匀材料，按场平行、垂直于界面的两种响应，估算各区对这一偏振的<strong>等效折射率</strong>。</p>
+<p>沿直行路线，B、C、E 三区的估算值依次是 <strong>3.018、3.131、3.018</strong>，中心与前后两区只差约 0.11。向上看，紧邻中心的 D 区降到 <strong>2.567</strong>，相差约 0.56。普通十字路口在这里敞开了侧壁。孔阵让侧臂对水平入射的 TE 光呈现较低的等效折射率，因而在开口处仍能把场约束在水平通道附近。要知道实际漏走多少功率，原例随后在三维模型中逐个画出二氧化硅孔，按硅和二氧化硅随频率变化的材料参数求解。</p>
+<figure><img alt="图 5：TE0 入射时，场在孔阵内保持水平传播。场监视器取频率区间中点，对应约 1918 nm。" src="../../../../../assets/54d5e9b74adfb9d10e4bbdbbd21fc18696f62fbb3c7ed2c57386bee8b856cf29.png"><figcaption><span class="fig-tag">图 5</span>TE0 入射时，场在孔阵内保持水平传播。场监视器取频率区间中点，对应约 1918 nm。</figcaption></figure>
+<figure><img alt="动画：约 1918 nm、硅层中面的 Re(Ey)。可沿过渡区和中心孔阵观察同一个 TE0 激励。" src="../../../../../assets/5e5c9dcf10bd7f77641c48c8e0a3d1c985a9675c61404e06b042dbd5da3a5bc8.gif"><figcaption><span class="fig-tag">动画</span>约 1918 nm、硅层中面的 Re(Ey)。可沿过渡区和中心孔阵观察同一个 TE0 激励。</figcaption></figure>
+<h3>三种输入模式怎样验收</h3>
+<p>原例保持几何不变，只切换左端光源的模式，依次做三次仿真。右臂和上臂各有一个模式监视器，把收到的场分解为三个前向模式。读 TE1 那次仿真时，原例从两个端口都取 TE1 分量。另两次也各取与输入同阶的分量。</p>
+<p>下表是原 Notebook 的输出。每一列都以入射功率为基准。代码先在 <strong>101 个等间隔频率点</strong>上平均归一化的线性功率，最后才换算成 dB。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>输入与读出模式</th>
+<th>直行口（dB）</th>
+<th>上侧口（dB）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TE0 → TE0</td>
+<td>−0.265</td>
+<td>−45.245</td>
+</tr>
+<tr>
+<td>TE1 → TE1</td>
+<td>−0.331</td>
+<td>−43.630</td>
+</tr>
+<tr>
+<td>TE2 → TE2</td>
+<td>−0.413</td>
+<td>−38.256</td>
+</tr>
+</tbody>
+</table></div>
+<p>三次激励中，TE2 留在直行口的同阶平均功率最低，漏到上侧口的同阶平均功率最高。如果接收端还会收集其他阶的光，就要把那些模式带走的功率也算进去。</p>
+<h3>同一次激励，两种串扰读数</h3>
+<p>本地保存的是 <strong>TE0 入射</strong>这一次仿真。取 1950 nm，直行 TE0 的插损为 <strong>0.461 dB</strong>。把上侧口的 TE0 功率除以直行口的 TE0 功率，得到 <strong>−42.66 dB</strong>。如果在每个端口分别把 TE0、TE1、TE2 的前向功率相加，再用上侧口的和除以直行口的和，同一波长读到 <strong>−39.92 dB</strong>。这两个数都是单波长的侧口与直行口功率比，表中的两列则是带内平均的端口透射。</p>
+<figure><svg width="360" height="282" viewBox="0 0 360 282" font-family="MiSans, sans-serif" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 6：同一次 TE0 入射。沿 1950 nm 的竖虚线看，直行 TE0 插损为 0.461 dB。两端都只计 TE0 时，单侧串扰为 −42.66 dB，计入三个前向模式后为 −39.92 dB。">
+<title>TE0 入射的直行插损与两种单侧串扰。右栏为 1950 nm 的插值读数。</title>
+<rect width="360" height="282" fill="#fff"></rect>
+<rect x="247" y="7" width="107" height="235" rx="8" fill="#F1F6FA"></rect>
+<text x="11" y="26" text-anchor="start" fill="#152F45" font-size="15" font-weight="600">直行 TE0 插损</text>
+<text x="121" y="26" text-anchor="start" fill="#486274" font-size="12" font-weight="400">dB</text>
+<text x="11" y="135" text-anchor="start" fill="#152F45" font-size="15" font-weight="600">单侧串扰</text>
+<text x="80" y="135" text-anchor="start" fill="#486274" font-size="12" font-weight="400">dB</text>
+<text x="259" y="27" text-anchor="start" fill="#152F45" font-size="15" font-weight="600">1950 nm</text>
+<path d="M259 36 L342 36" fill="none" stroke="#CDDAE4" stroke-width="1"></path>
+<path d="M36 103.0 L226 103.0" fill="none" stroke="#DDE6EC" stroke-width="0.9"></path>
+<text x="30" y="107.0" text-anchor="end" fill="#486274" font-size="11.5" font-weight="400">0</text>
+<path d="M36 73.0 L226 73.0" fill="none" stroke="#DDE6EC" stroke-width="0.9"></path>
+<text x="30" y="77.0" text-anchor="end" fill="#486274" font-size="11.5" font-weight="400">0.5</text>
+<path d="M36 43.0 L226 43.0" fill="none" stroke="#DDE6EC" stroke-width="0.9"></path>
+<text x="30" y="47.0" text-anchor="end" fill="#486274" font-size="11.5" font-weight="400">1</text>
+<path d="M131.0 43 L131.0 103" fill="none" stroke="#94A8B6" stroke-width="1" stroke-dasharray="2 3"></path>
+<path d="M36 240.0 L226 240.0" fill="none" stroke="#DDE6EC" stroke-width="0.9"></path>
+<text x="30" y="244.0" text-anchor="end" fill="#486274" font-size="11.5" font-weight="400">−60</text>
+<path d="M36 196.5 L226 196.5" fill="none" stroke="#DDE6EC" stroke-width="0.9"></path>
+<text x="30" y="200.5" text-anchor="end" fill="#486274" font-size="11.5" font-weight="400">−45</text>
+<path d="M36 153.0 L226 153.0" fill="none" stroke="#DDE6EC" stroke-width="0.9"></path>
+<text x="30" y="157.0" text-anchor="end" fill="#486274" font-size="11.5" font-weight="400">−30</text>
+<path d="M131.0 153 L131.0 240" fill="none" stroke="#94A8B6" stroke-width="1" stroke-dasharray="2 3"></path>
+<polyline points="36.00,92.40 37.47,91.15 38.95,90.70 40.43,91.69 41.93,93.92 43.43,96.06 44.93,96.08 46.44,92.21 47.96,84.18 49.49,73.63 51.02,63.43 52.56,56.52 54.11,54.80 55.67,58.70 57.23,67.10 58.80,77.56 60.38,87.11 61.96,93.39 63.55,95.66 65.15,95.06 66.76,93.63 68.38,93.12 70.00,94.06 71.63,95.61 73.27,96.07 74.92,93.90 76.57,88.74 78.23,81.79 79.90,75.32 81.58,71.58 83.27,71.98 84.96,76.54 86.67,83.78 88.38,91.18 90.10,95.97 91.83,96.40 93.56,92.56 95.31,86.23 97.06,79.92 98.83,75.74 100.60,74.75 102.38,76.89 104.17,81.13 105.97,86.05 107.78,90.34 109.59,93.26 111.42,94.80 113.26,95.42 115.10,95.56 116.96,95.37 118.82,94.58 120.69,92.72 122.58,89.52 124.47,85.19 126.37,80.56 128.29,76.78 130.21,74.98 132.14,75.80 134.08,79.20 136.04,84.34 138.00,89.81 139.97,94.04 141.96,95.89 143.95,95.11 145.96,92.44 147.97,89.18 150.00,86.64 152.04,85.64 154.09,86.32 156.15,88.23 158.22,90.58 160.30,92.62 162.39,93.93 164.50,94.52 166.61,94.66 168.74,94.61 170.88,94.41 173.03,93.85 175.19,92.55 177.37,90.25 179.56,87.01 181.75,83.28 183.97,79.78 186.19,77.29 188.43,76.41 190.68,77.36 192.94,79.96 195.21,83.66 197.50,87.67 199.80,91.14 202.11,93.44 204.44,94.31 206.78,93.93 209.14,92.83 211.50,91.65 213.88,90.92 216.28,90.88 218.69,91.41 221.11,92.17 223.55,92.79 226.00,93.04" fill="none" stroke="#115EAA" stroke-width="1.85" stroke-linejoin="round"></polyline>
+<circle cx="131.00" cy="75.32" r="3.1" stroke="#115EAA" stroke-width="1.6" fill="#fff"></circle>
+<polyline points="36.00,226.97 37.47,225.88 38.95,224.69 40.43,223.50 41.93,222.40 43.43,221.41 44.93,220.54 46.44,219.80 47.96,219.24 49.49,218.91 51.02,218.88 52.56,219.24 54.11,220.04 55.67,221.30 57.23,222.95 58.80,224.79 60.38,226.52 61.96,227.84 63.55,228.62 65.15,228.91 66.76,228.88 68.38,228.68 70.00,228.44 71.63,228.26 73.27,228.24 74.92,228.44 76.57,228.94 78.23,229.81 79.90,231.09 81.58,232.79 83.27,234.83 84.96,236.97 86.67,238.79 88.38,239.68 90.10,239.12 91.83,237.02 93.56,233.71 95.31,229.67 97.06,225.32 98.83,221.00 100.60,216.97 102.38,213.43 104.17,210.49 105.97,208.20 107.78,206.51 109.59,205.32 111.42,204.47 113.26,203.81 115.10,203.18 116.96,202.46 118.82,201.55 120.69,200.39 122.58,198.92 124.47,197.17 126.37,195.15 128.29,192.96 130.21,190.67 132.14,188.36 134.08,186.12 136.04,184.01 138.00,182.08 139.97,180.40 141.96,179.02 143.95,178.01 145.96,177.41 147.97,177.26 150.00,177.56 152.04,178.25 154.09,179.24 156.15,180.40 158.22,181.58 160.30,182.70 162.39,183.67 164.50,184.50 166.61,185.22 168.74,185.88 170.88,186.56 173.03,187.30 175.19,188.16 177.37,189.19 179.56,190.40 181.75,191.82 183.97,193.45 186.19,195.24 188.43,197.16 190.68,199.11 192.94,201.03 195.21,202.85 197.50,204.53 199.80,206.05 202.11,207.42 204.44,208.61 206.78,209.59 209.14,210.29 211.50,210.63 213.88,210.59 216.28,210.21 218.69,209.64 221.11,209.05 223.55,208.53 226.00,208.11" fill="none" stroke="#AE4C1C" stroke-width="1.85" stroke-linejoin="round"></polyline>
+<circle cx="131.00" cy="189.72" r="3.1" stroke="#AE4C1C" stroke-width="1.6" fill="#fff"></circle>
+<polyline points="36.00,216.73 37.47,217.41 38.95,217.70 40.43,217.20 41.93,215.76 43.43,213.64 44.93,211.25 46.44,208.96 47.96,206.98 49.49,205.38 51.02,204.20 52.56,203.41 54.11,202.96 55.67,202.78 57.23,202.75 58.80,202.69 60.38,202.40 61.96,201.68 63.55,200.43 65.15,198.67 66.76,196.54 68.38,194.22 70.00,191.89 71.63,189.72 73.27,187.87 74.92,186.45 76.57,185.52 78.23,185.11 79.90,185.18 81.58,185.63 83.27,186.25 84.96,186.77 86.67,186.90 88.38,186.51 90.10,185.68 91.83,184.66 93.56,183.70 95.31,182.98 97.06,182.58 98.83,182.50 100.60,182.66 102.38,182.99 104.17,183.40 105.97,183.82 107.78,184.24 109.59,184.62 111.42,184.95 113.26,185.21 115.10,185.35 116.96,185.34 118.82,185.17 120.69,184.86 122.58,184.42 124.47,183.90 126.37,183.32 128.29,182.71 130.21,182.06 132.14,181.34 134.08,180.55 136.04,179.66 138.00,178.72 139.97,177.80 141.96,176.99 143.95,176.40 145.96,176.13 147.97,176.21 150.00,176.68 152.04,177.48 154.09,178.52 156.15,179.64 158.22,180.69 160.30,181.53 162.39,182.09 164.50,182.35 166.61,182.37 168.74,182.20 170.88,181.94 173.03,181.65 175.19,181.40 177.37,181.24 179.56,181.20 181.75,181.30 183.97,181.54 186.19,181.93 188.43,182.43 190.68,183.00 192.94,183.59 195.21,184.16 197.50,184.67 199.80,185.11 202.11,185.48 204.44,185.80 206.78,186.10 209.14,186.41 211.50,186.77 213.88,187.22 216.28,187.76 218.69,188.37 221.11,189.01 223.55,189.61 226.00,190.11" fill="none" stroke="#08746F" stroke-width="1.85" stroke-linejoin="round" stroke-dasharray="4 2.6"></polyline>
+<path d="M131.00 178.27l3.5 3.5 -3.5 3.5 -3.5 -3.5Z" fill="#08746F" stroke="white" stroke-width="0.8"></path>
+<text x="36.0" y="256" text-anchor="middle" fill="#486274" font-size="11.5" font-weight="400">1700</text>
+<text x="131.0" y="256" text-anchor="middle" fill="#486274" font-size="11.5" font-weight="400">1950</text>
+<text x="226.0" y="256" text-anchor="middle" fill="#486274" font-size="11.5" font-weight="400">2200</text>
+<text x="131" y="274" text-anchor="middle" fill="#486274" font-size="12" font-weight="400">波长（nm）</text>
+<path d="M258 53 L273 53" fill="none" stroke="#115EAA" stroke-width="1.8"></path>
+<circle cx="265.00" cy="53.00" r="3.1" stroke="#115EAA" stroke-width="1.6" fill="#fff"></circle>
+<text x="278" y="57" text-anchor="start" fill="#486274" font-size="12" font-weight="400">直行 TE0</text>
+<text x="258" y="80" text-anchor="start" fill="#115EAA" font-size="18" font-weight="600">0.461</text>
+<text x="341" y="79" text-anchor="end" fill="#486274" font-size="11" font-weight="400">dB</text>
+<path d="M258 147 L273 147" fill="none" stroke="#AE4C1C" stroke-width="1.8"></path>
+<circle cx="265.00" cy="147.00" r="3.1" stroke="#AE4C1C" stroke-width="1.6" fill="#fff"></circle>
+<text x="278" y="151" text-anchor="start" fill="#486274" font-size="12" font-weight="400">仅计 TE0</text>
+<text x="258" y="174" text-anchor="start" fill="#AE4C1C" font-size="18" font-weight="600">−42.66</text>
+<text x="341" y="173" text-anchor="end" fill="#486274" font-size="11" font-weight="400">dB</text>
+<path d="M258 202 L273 202" fill="none" stroke="#08746F" stroke-width="1.8" stroke-dasharray="4 2"></path>
+<path d="M265.00 198.50l3.5 3.5 -3.5 3.5 -3.5 -3.5Z" fill="#08746F" stroke="white" stroke-width="0.8"></path>
+<text x="278" y="206" text-anchor="start" fill="#486274" font-size="12" font-weight="400">三模合计</text>
+<text x="258" y="229" text-anchor="start" fill="#08746F" font-size="18" font-weight="600">−39.92</text>
+<text x="341" y="228" text-anchor="end" fill="#486274" font-size="11" font-weight="400">dB</text>
+</svg><figcaption><span class="fig-tag">图 6</span>同一次 TE0 入射。沿 1950 nm 的竖虚线看，直行 TE0 插损为 0.461 dB。两端都只计 TE0 时，单侧串扰为 −42.66 dB，计入三个前向模式后为 −39.92 dB。</figcaption></figure>
+<p>回看两幅场图，余弦锥形要找的是开口中央的焦斑，孔阵要看的是水平通道中的场能否保持约束。端口该读哪条谱，取决于接收端使用的模式。如果只接收 TE0，就读 TE0 的插损和串扰。如果也接收高阶模式，就要把相应模式的功率计入。要比较两种交叉，还需统一工作波段、接收模式和端口定义。</p></main><footer class="brand"><img src="../../../../../assets/510b9dc6fc4142dea696bba38799a59fbad636eb6dee1e46604eca8aaa5271d0.png" alt="灵算科技 LingCompute"><p>自有文章及插图：CC BY-NC 4.0；商用请另行联系。商标与另有标注的第三方材料除外。</p><p>默认系统字体；备用字体：<a href="https://hyperos.mi.com/font/en/download/">MiSans（小米）</a>，按其字体许可使用。</p><p>新稿审核以对应GitHub PR记录为准；预览本身不代表审核通过。</p><p><a href="https://github.com/LingCompute/lingcompute-content/blob/ec2ad85ad825a80684537aac299bde981ae869c5/content/photon/03-waveguide-routing/SOURCES.md">来源、指标口径与素材说明</a></p></footer><nav aria-label="文章导航"><a href="../../index.html">返回文章目录</a></nav></article></body></html>

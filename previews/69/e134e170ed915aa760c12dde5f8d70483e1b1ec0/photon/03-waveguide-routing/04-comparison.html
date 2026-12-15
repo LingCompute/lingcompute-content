@@ -1,0 +1,131 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>片上布线怎么选？一个交叉，值得绕四个弯吗？</title><link rel="stylesheet" href="../../../../../assets/18c77b82e131d1122ae49e96cd85d7aa80be653e3a1c822ce796329ed8ba7f71.css"><meta name="robots" content="noindex,nofollow"></head><body><article><aside class="meta"><p><strong>待审预览 · PR #69</strong> · <a href="https://github.com/LingCompute/lingcompute-content/pull/69">GitHub 记录</a></p><p>此版本尚待人审，不能作为发布批准。</p><details><summary>版本信息 · 源稿 e134e17</summary><p>源稿版本：<code>e134e170ed915aa760c12dde5f8d70483e1b1ec0</code></p><p>排版工具版本：<code>45bbec338eeb63d5708e51368754fc1ab0f9b3ae</code>。工具改动合并后生效。</p></details></aside><header class="meta"><p>构建预览 · 正式收录以主分支及PR审核记录为准</p><p>灵算光子 · 图解无源光子器件 · 片上布线</p><p>适合：具有光学基础、需要理解和选择集成光子器件的工程师与科研人员</p><p>本文解决：绕开一个交叉要多走四个弯，主路能省多少损耗，邻路会收到多少光？用四份 Notebook、工艺库和芯片实测核算两条走法。</p><p>预计阅读 6–10 分钟，实操另计 · 4.4 参考屏</p><p>阅读时长为编辑模型估计；参考视口390×844 CSS像素，不同设备会有差异。</p></header><main id="article-body"><h1>片上布线怎么选？一个交叉，值得绕四个弯吗？</h1>
+<p>假设要在芯片上把一束 1310 nm 的光从左端送到右端。直走会遇到一个十字交叉，绕过旁边的器件要多走一段直线、多转四个 90° 弯。哪条路能把更多光送到出口？如果出口前还有一根波导贴着它走，邻路又会收到多少光？</p>
+<figure><svg width="360" height="291" viewBox="0 0 360 291" font-family="MiSans, sans-serif" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 1：两图按相同比例绘制，输入和输出对齐。上图圆圈标出主路与器件引线的交叉，下图四段橙色圆弧各转 90°。两条路线在出口前与邻路并行的长度相同。">
+  <title>同一对端口之间的两种布线路径</title>
+  <desc>上图的主光路穿过器件引线，交叉处用圆圈标记。下图主光路从器件上方绕过，四段橙色圆弧各转向九十度。两图右侧的邻路、并行长度和输出位置相同。</desc>
+  <defs>
+    <g id="figure-1bc27d97ca07-1-fixed-layout">
+      <g stroke="#859BAC" stroke-width="3.5" fill="none">
+        <path d="M153 69 V113"></path>
+        <path d="M230 115 H233 C247 115 253 99 267 99 H342"></path>
+      </g>
+      <rect x="129" y="46" width="48" height="23" rx="3" fill="#EDF2F5" stroke="#9AACBA"></rect>
+      <text x="153" y="62.5" text-anchor="middle" font-size="12" font-weight="400" fill="#364F61">器件</text>
+      <g fill="#3A5468" font-size="12" font-weight="400">
+        <text x="16" y="79">输入</text>
+        <text x="319" y="79">输出</text>
+        <text x="304.5" y="130" text-anchor="middle">并行段</text>
+      </g>
+      <path d="M267 105 V110 H342 V105" fill="none" stroke="#788E9E" stroke-width="1"></path>
+    </g>
+    <path id="figure-1bc27d97ca07-1-direction" d="M335 82 L345 87 L335 92 Z" fill="#145891"></path>
+  </defs>
+  <rect width="360" height="291" fill="#FFFFFF"></rect>
+  <g transform="translate(0 4)">
+    <text x="16" y="22" font-size="16" font-weight="600" fill="#173447">直穿</text>
+    <text x="60" y="22" font-size="13" font-weight="400" fill="#455F72">保留一个同层交叉</text>
+    <use href="#figure-1bc27d97ca07-1-fixed-layout"></use>
+    <circle cx="153" cy="87" r="9" fill="none" stroke="#B85620" stroke-width="1.5"></circle>
+    <path d="M16 87 H338" stroke="#145891" stroke-width="4" fill="none"></path>
+    <use href="#figure-1bc27d97ca07-1-direction"></use>
+  </g>
+  <path d="M16 143 H344" stroke="#D8E1E7" stroke-width="1"></path>
+  <g transform="translate(0 149)">
+    <text x="16" y="22" font-size="16" font-weight="600" fill="#173447">绕行</text>
+    <text x="60" y="22" font-size="13" font-weight="400" fill="#455F72">增加四个 90° 弯</text>
+    <use href="#figure-1bc27d97ca07-1-fixed-layout"></use>
+    <path d="M16 87 H71 A13 13 0 0 0 84 74 V47 A13 13 0 0 1 97 34 H204 A13 13 0 0 1 217 47 V74 A13 13 0 0 0 230 87 H338" fill="none" stroke="#145891" stroke-width="4"></path>
+    <path d="M71 87 A13 13 0 0 0 84 74 M84 47 A13 13 0 0 1 97 34 M204 34 A13 13 0 0 1 217 47 M217 74 A13 13 0 0 0 230 87" fill="none" stroke="#B85620" stroke-width="4"></path>
+    <use href="#figure-1bc27d97ca07-1-direction"></use>
+  </g>
+</svg><figcaption><span class="fig-tag">图 1</span>两图按相同比例绘制，输入和输出对齐。上图圆圈标出主路与器件引线的交叉，下图四段橙色圆弧各转 90°。两条路线在出口前与邻路并行的长度相同。</figcaption></figure>
+<p>前三篇的四份 Notebook 恰好能回答这个问题的不同部分。先看主路的插入损耗（插损），它衡量从输入到指定输出损失了多少功率。再看串扰，它衡量另一个端口收到多少光。两项都用 dB 表示，读数时却要找不同的端口。</p>
+<h2>一个交叉能换几个弯</h2>
+<p>余弦交叉的四条臂在路口附近逐渐展宽，让入射光穿过侧壁中断的区域后仍能接入对面的波导。1310 nm 时，直行端的净通量约为入射功率的 96.0%，对应 <strong>0.176 dB 插损</strong>。对图 1 的绕行路线来说，这就是省下一个交叉后可用的预算。<a href="https://www.lingcompute.com/photon/learning-center/examples/notebooks/WaveguideCrossing">余弦交叉 Notebook</a></p>
+<p>把两条路线共有的部分扣掉。假设四个新增弯道相同、彼此独立，直段每单位长度的损耗为 α，器件参考面以外新增的直段总长为 ΔL。用相同的端口模式和参考面取数，绕行路线的插损更小，需要满足</p>
+<p class="eq"><svg width="312" height="27" viewBox="0 0 312 27" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="附加直段的传播损耗与四个弯的插损之和，小于单个交叉的插损。" font-family="MiSans, sans-serif">
+  <title>附加直段的传播损耗与四个弯的插损之和，小于单个交叉的插损。</title>
+  <desc>\alpha\,\Delta L+4\,\mathrm{IL}_{90}&lt;\mathrm{IL}_{\times}</desc>
+  <g transform="translate(75 4)" fill="#12263A">
+    <g transform="translate(0 15)">
+      <text>
+        <tspan x="0" y="-0.796875" font-style="italic" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">α</tspan>
+        <tspan x="29.281031" y="-0.796875" font-style="italic" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">L</tspan>
+        <tspan x="14.119044" y="-0.796875" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">Δ</tspan>
+        <tspan x="43.989423" y="-0.796875" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">+</tspan>
+        <tspan x="61.406815" y="-0.796875" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">4</tspan>
+        <tspan x="74.433848" y="-0.796875" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">I</tspan>
+        <tspan x="81.426845" y="-0.796875" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">L</tspan>
+        <tspan x="113.241074" y="-0.796875" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">&lt;</tspan>
+        <tspan x="130.658466" y="-0.796875" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">I</tspan>
+        <tspan x="137.651462" y="-0.796875" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">L</tspan>
+        <tspan x="94.582135" y="1.982813" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">9</tspan>
+        <tspan x="101.932124" y="1.982813" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">0</tspan>
+        <tspan x="150.806752" y="1.982813" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">×</tspan>
+      </text>
+    </g>
+  </g>
+</svg></p>
+
+<p><strong>每个弯最多能花多少？</strong> 即使多出的直段损耗可以忽略，单弯也要低于约 <strong>0.044 dB</strong>。直段越长，留给每个弯的余量越小。要决定是否绕行，还得查同一工艺、同一截面在 <strong>1310 nm</strong> 的单弯插损。如果出口只接收基模，交叉和弯道都应按出口基模功率重取。</p>
+<p>弯道 Notebook 演示了怎样取这个数。它让两个 90° 弯占用相同的 4 μm 有效半径，比较出口基模。<strong>在 1550 nm</strong>，圆弧弯和 Euler 弯的单弯插损分别约为 0.0200 dB 和 0.0081 dB。Euler 弯让曲率在入口逐渐增大、出口逐渐减小，最紧处半径为 2.95 μm。选用它时，版图既要放得下，也要满足工艺对局部弯曲半径的要求。<a href="https://www.lingcompute.com/photon/learning-center/examples/notebooks/EulerWaveguideBend">弯道 Notebook</a></p>
+<p class="eq"><svg width="312" height="25" viewBox="0 0 312 25" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="独立且相同的弯道串联，累计插损约等于弯数乘以单弯插损，插损均以 dB 表示。" font-family="MiSans, sans-serif">
+  <title>独立且相同的弯道串联，累计插损约等于弯数乘以单弯插损，插损均以 dB 表示。</title>
+  <desc>\mathrm{IL}_{N}\approx N\,\mathrm{IL}_{1}</desc>
+  <g transform="translate(107.5 4)" fill="#12263A">
+    <g transform="translate(0 14)">
+      <text>
+        <tspan x="0" y="-0.09375" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">I</tspan>
+        <tspan x="6.992996" y="-0.09375" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">L</tspan>
+        <tspan x="33.912139" y="-0.09375" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">≈</tspan>
+        <tspan x="67.863568" y="-0.09375" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">I</tspan>
+        <tspan x="74.856564" y="-0.09375" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">L</tspan>
+        <tspan x="20.148287" y="2.685938" font-style="italic" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">N</tspan>
+        <tspan x="51.329531" y="-0.09375" font-style="italic" font-size="21px" font-family="'STIXGeneral', 'Times New Roman', serif">N</tspan>
+        <tspan x="88.011854" y="2.685938" font-size="14.7px" font-family="'STIXGeneral', 'Times New Roman', serif">1</tspan>
+      </text>
+    </g>
+  </g>
+</svg></p>
+
+<figure><svg width="360" height="104" viewBox="0 0 360 104" font-family="MiSans, sans-serif" xmlns="http://www.w3.org/2000/svg" class="vector-image" role="img" aria-label="图 2：按 1550 nm 的未取整读数估算，100 个独立的圆弧弯损耗约 2.00 dB，换成 Euler 弯约 0.81 dB。两条路线只计弯道。">
+<rect width="360" height="104" fill="white"></rect>
+<text x="12" y="21" text-anchor="start" fill="#12263A" font-size="15" font-weight="500">100 个弯 · 1550 nm</text>
+<text x="12" y="52" text-anchor="start" fill="#12263A" font-size="14" font-weight="400">圆弧弯</text>
+<path d="M88 48 h168" fill="none" stroke="#175CA8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="268" y="53" text-anchor="start" fill="#175CA8" font-size="14" font-weight="400">2.00 dB</text>
+<text x="12" y="83" text-anchor="start" fill="#12263A" font-size="14" font-weight="400">Euler 弯</text>
+<path d="M88 79 h68.55" fill="none" stroke="#B34D16" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="171" y="84" text-anchor="start" fill="#B34D16" font-size="14" font-weight="400">0.81 dB</text>
+</svg><figcaption><span class="fig-tag">图 2</span>按 1550 nm 的未取整读数估算，100 个独立的圆弧弯损耗约 2.00 dB，换成 Euler 弯约 0.81 dB。两条路线只计弯道。</figcaption></figure>
+<h2>邻路会收到哪些光</h2>
+<p>在十字交叉处，先看从侧臂出去的功率。余弦交叉在 1310 nm 的单侧串扰为 −27.89 dB，分子是一个侧臂的净通量，分母是直行端的净通量。第二份交叉 Notebook 用长方孔和方孔排成的亚波长阵列引导光穿过路口，输出波导可以支持多个模式。要给这个交叉定串扰指标，还得说明接收端能收哪些模式。<a href="https://www.lingcompute.com/photon/learning-center/examples/notebooks/WaveguideCrossing">余弦交叉 Notebook</a> · <a href="https://www.lingcompute.com/photon/learning-center/examples/notebooks/SWGWaveguideCrossing">孔阵交叉 Notebook</a></p>
+<p>以 1950 nm 的孔阵为例，送入 TE₀ 基模，直行 TE₀ 插损为 0.461 dB。假设单侧串扰上限是 −40 dB，只取侧臂和直行端各自的 TE₀，算得 <strong>−42.66 dB</strong>，在限值以内。若两端都先把记录到的三个模式功率相加，再求侧臂与直行端的比值，得到 <strong>−39.92 dB</strong>，略高于限值。同一次仿真，仅改变接收模式的范围，判断就变了。</p>
+<p>图 1 右侧的风险又不同。两条波导即使没有相交，延伸到芯外的场也能沿并行段持续耦合。第三篇固定芯间净距 550 nm、并行长度 100 μm，在出口取邻路与主路的基模功率比。1550 nm 时，裸波导为 −11.06 dB，加入细栅包层后降到 <strong>−63.84 dB</strong>。如果要求整个 1500–1600 nm 波段都低于 −40 dB，细栅在 1600 nm 的读数 <strong>−35.83 dB</strong> 已经超限。设计允许时，可把两条线提前分开，再按新的并行长度检查全带串扰。<a href="https://www.lingcompute.com/photon/learning-center/examples/notebooks/ZeroCrossTalkTE">并行串扰 Notebook</a></p>
+<h2>工艺库和实测能补上哪些数</h2>
+<p><strong>先查长度的代价。</strong> AIM Photonics 公布的 Spark 元件库列有直波导、90° 弯和 S 弯。在 1000–1300 nm 波段，目录给出的传播损耗为 0.2–0.5 dB/cm。按这个范围估算，2 mm 直段就要分去 <strong>0.04–0.10 dB</strong>。回到开头的 1310 nm 选线，已经超出这组数据的适用范围，需要另查目标工艺的传播损耗和单弯模型。<a href="https://www.aimphotonics.com/spark-photonics-component-library">Spark 元件库</a></p>
+<p><strong>再查交叉的占位。</strong> Chandran 等人在 GlobalFoundries 45 CLO 硅光平台做了两种尺寸的余弦交叉。较大版型的锥长为 5.3 μm，接入中心方块处全宽为 1.1 μm，与本期余弦 Notebook 的这两项尺寸一致。论文给出了两种版型的芯片实测结果。<a href="https://opg.optica.org/ol/abstract.cfm?uri=ol-45-22-6230">原论文表 1、表 2</a></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>交叉占位</th>
+<th>实测插损</th>
+<th>实测串扰</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.7 × 4.7 μm²</td>
+<td>0.197 ± 0.017 dB</td>
+<td>&lt; −35 dB</td>
+</tr>
+<tr>
+<td>11.7 × 11.7 μm²</td>
+<td>0.138 ± 0.058 dB</td>
+<td>&lt; −40 dB</td>
+</tr>
+</tbody>
+</table></div>
+<p>较大版型用了约 <strong>6.2 倍面积</strong>，平均插损少了约 <strong>0.06 dB</strong>。若交叉周围已经排满波导，这多出的空间可能迫使邻线改道。若一条主路串了很多个交叉，每处省下的插损又会累积。图纸上要留多少面积，可以和链路里能省多少 dB 放在一起权衡。<a href="https://opg.optica.org/ol/abstract.cfm?uri=ol-45-22-6230">Chandran 等，Optics Letters</a></p>
+<p>最后查图形能否加工。孔阵周期有 250 nm，孔的短边却只有 75 nm。并行波导之间的硅栅更窄，栅条和缝隙各为 50 nm。把这些尺寸分别对照目标工艺设计套件（PDK）的层定义、最小线宽和间距规则，才能判断原例的版图能否直接画进去。<a href="https://www.aimphotonics.com/pdk">AIM Photonics PDK 说明</a></p>
+<p>回到开头，在 1310 nm 取得同一工艺下的弯道和直段损耗，就能用 <strong>0.176 dB</strong> 这笔预算判断四个弯值不值得绕。随后沿候选路线走到每个邻路接收端，按实际接收模式核对工作波段里最差的串扰。有多处漏光进入同一个端口时，还要考虑各路光的相位，直接相加串扰的 dB 值会算错。</p></main><footer class="brand"><img src="../../../../../assets/510b9dc6fc4142dea696bba38799a59fbad636eb6dee1e46604eca8aaa5271d0.png" alt="灵算科技 LingCompute"><p>自有文章及插图：CC BY-NC 4.0；商用请另行联系。商标与另有标注的第三方材料除外。</p><p>默认系统字体；备用字体：<a href="https://hyperos.mi.com/font/en/download/">MiSans（小米）</a>，按其字体许可使用。</p><p>新稿审核以对应GitHub PR记录为准；预览本身不代表审核通过。</p><p><a href="https://github.com/LingCompute/lingcompute-content/blob/e134e170ed915aa760c12dde5f8d70483e1b1ec0/content/photon/03-waveguide-routing/SOURCES.md">来源、指标口径与素材说明</a></p></footer><nav aria-label="文章导航"><a href="../../index.html">返回文章目录</a></nav></article></body></html>
