@@ -1,18 +1,11 @@
 {
-  "main": "d317d88f46fc3ca524ed0be3a9ea8e24ab124046",
-  "renderer": "d317d88f46fc3ca524ed0be3a9ea8e24ab124046",
+  "main": "d6020745ed9c29edd6263fa26af746a79ddc7e75",
+  "renderer": "d6020745ed9c29edd6263fa26af746a79ddc7e75",
   "pulls": [
     {
       "number": 69,
       "sha": "e134e170ed915aa760c12dde5f8d70483e1b1ec0",
       "path": "previews/69/e134e170ed915aa760c12dde5f8d70483e1b1ec0/",
-      "state": "success",
-      "articles": 1
-    },
-    {
-      "number": 68,
-      "sha": "6e991db1c5ba69c863115e9d682ebbca9f78db2d",
-      "path": "previews/68/6e991db1c5ba69c863115e9d682ebbca9f78db2d/",
       "state": "success",
       "articles": 1
     }
