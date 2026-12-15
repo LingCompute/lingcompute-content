@@ -1,6 +1,6 @@
 {
-  "main": "45bbec338eeb63d5708e51368754fc1ab0f9b3ae",
-  "renderer": "45bbec338eeb63d5708e51368754fc1ab0f9b3ae",
+  "main": "d317d88f46fc3ca524ed0be3a9ea8e24ab124046",
+  "renderer": "d317d88f46fc3ca524ed0be3a9ea8e24ab124046",
   "pulls": [
     {
       "number": 69,
@@ -15,13 +15,6 @@
       "path": "previews/68/6e991db1c5ba69c863115e9d682ebbca9f78db2d/",
       "state": "success",
       "articles": 1
-    },
-    {
-      "number": 66,
-      "sha": "ec2ad85ad825a80684537aac299bde981ae869c5",
-      "path": "previews/66/ec2ad85ad825a80684537aac299bde981ae869c5/",
-      "state": "success",
-      "articles": 2
     }
   ]
 }
