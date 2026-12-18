@@ -1,0 +1,25 @@
+{
+  "product": "photon",
+  "title": "图解无源光子器件 · 光纤端面耦合器",
+  "audience": "具有光学基础、需要理解和选择集成光子器件的工程师与科研人员",
+  "articles": [
+    {
+      "slug": "01-inverse-taper",
+      "summary": "跟着 Notebook 比较三种轮廓和三种锥长，用出口基模插损选倒锥，再查光斑偏移带来的附加损耗。",
+      "authors": [
+        "Frank-DingYC"
+      ],
+      "sources": [
+        "https://www.lingcompute.com/photon/learning-center/examples/notebooks/EdgeCoupler",
+        "https://www.flexcompute.com/tidy3d/examples/notebooks/EdgeCoupler/",
+        "https://www.lingcompute.com/photon/learning-center/example-library",
+        "https://tidy3d.fangzhen.cloud/"
+      ],
+      "case": {
+        "title": "硅倒锥",
+        "url": "https://www.lingcompute.com/photon/learning-center/examples/notebooks/EdgeCoupler",
+        "qr": "qr/01-inverse-taper.png"
+      }
+    }
+  ]
+}

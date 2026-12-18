@@ -12,7 +12,7 @@
 
 | 产品 | 系列 | 产品入口 |
 | --- | --- | --- |
-| 灵算光子 | [图解无源光子器件 · 功率分配](#series-photon-01-power-splitters)、[图解无源光子器件 · 光栅耦合器](#series-photon-02-grating-couplers)、[图解无源光子器件 · 片上布线](#series-photon-03-waveguide-routing) | [产品介绍](https://www.lingcompute.com/products/photon) |
+| 灵算光子 | [图解无源光子器件 · 功率分配](#series-photon-01-power-splitters)、[图解无源光子器件 · 光栅耦合器](#series-photon-02-grating-couplers)、[图解无源光子器件 · 片上布线](#series-photon-03-waveguide-routing)、[图解无源光子器件 · 光纤端面耦合器](#series-photon-04-edge-couplers) | [产品介绍](https://www.lingcompute.com/products/photon) |
 | 灵算流体 | 待首篇审核后收录 | [产品介绍](https://www.lingcompute.com/products/fluid) |
 | 灵算射频 | 待首篇审核后收录 | [产品介绍](https://www.lingcompute.com/products/rf) |
 | 灵算洞察 | 待首篇审核后收录 | [产品介绍](https://www.lingcompute.com/products/insight) |
@@ -88,6 +88,17 @@
 4. [片上布线怎么选？一个交叉，值得绕四个弯吗？](content/photon/03-waveguide-routing/04-comparison.md) — 绕开一个交叉要多走四个弯，主路能省多少损耗，邻路会收到多少光？用四份 Notebook、工艺库和芯片实测核算两条走法。
 
    预计阅读 **6–10 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/03-waveguide-routing/SOURCES.md)。
+
+
+<a id="series-photon-04-edge-couplers"></a>
+
+### 图解无源光子器件 · 光纤端面耦合器
+
+适合：具有光学基础、需要理解和选择集成光子器件的工程师与科研人员。
+
+1. [50 μm 硅倒锥怎样把光送进基模？](content/photon/04-edge-couplers/01-inverse-taper.md) — 跟着 Notebook 比较三种轮廓和三种锥长，用出口基模插损选倒锥，再查光斑偏移带来的附加损耗。
+
+   预计阅读 **9–17 分钟**，实操另计。 [来源、定量口径与素材说明](content/photon/04-edge-couplers/SOURCES.md)。
 
 阅读时长为编辑模型估计；参考视口为390×844 CSS像素，不同设备会有差异。
 
